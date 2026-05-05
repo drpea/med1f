@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renal & Electrolyte High-Yield Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1eb;
+    --card: #fffef9;
+    --navy: #1a2744;
+    --teal: #2a7f7f;
+    --teal-light: #e0f0f0;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --rose: #be3455;
+    --rose-light: #fde8ed;
+    --sage: #4a7c59;
+    --sage-light: #e8f4ec;
+    --lavender: #5b4fcf;
+    --lavender-light: #ede9fb;
+    --text: #1c1c1e;
+    --text-muted: #5a5a6a;
+    --border: #d8d4cc;
+    --shadow: 0 2px 12px rgba(26,39,68,0.08);
+    --shadow-lg: 0 8px 32px rgba(26,39,68,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+  .site-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.02em;
+  }
+  .site-header span {
+    font-size: 0.82rem;
+    opacity: 0.7;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* NAV TABS */
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    padding: 12px 32px 0;
+    background: var(--navy);
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px 8px 0 0;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.2); color: white; }
+  .tab-btn.active { background: var(--bg); color: var(--navy); }
+
+  /* MAIN LAYOUT */
+  .main { padding: 28px 32px 60px; max-width: 1300px; margin: 0 auto; }
+
+  /* TAB CONTENT */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* SECTION HEADERS */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    color: var(--navy);
+    margin-bottom: 6px;
+    border-left: 5px solid var(--teal);
+    padding-left: 14px;
+  }
+  .section-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    padding-left: 19px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .badge-hy { background: var(--rose); color: white; }
+  .badge-tx { background: var(--sage); color: white; }
+  .badge-dx { background: var(--lavender); color: white; }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .col-span-2 { grid-column: span 2; }
+
+  /* TABLES */
+  .hy-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .hy-table th {
+    background: var(--navy);
+    color: white;
+    padding: 9px 13px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hy-table td { padding: 8px 13px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.45; }
+  .hy-table tr:last-child td { border-bottom: none; }
+  .hy-table tr:nth-child(even) td { background: #faf9f5; }
+  .hy-table tr:hover td { background: var(--teal-light); transition: background 0.15s; }
+
+  .teal-header th { background: var(--teal); }
+  .rose-header th { background: var(--rose); }
+  .amber-header th { background: var(--amber); }
+  .sage-header th { background: var(--sage); }
+  .lavender-header th { background: var(--lavender); }
+
+  /* HIGHLIGHT BOXES */
+  .hy-box {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    border-left: 4px solid;
+  }
+  .hy-box.danger { background: var(--rose-light); border-color: var(--rose); }
+  .hy-box.info { background: var(--teal-light); border-color: var(--teal); }
+  .hy-box.warn { background: var(--amber-light); border-color: var(--amber); }
+  .hy-box.success { background: var(--sage-light); border-color: var(--sage); }
+  .hy-box.purple { background: var(--lavender-light); border-color: var(--lavender); }
+  .hy-box strong { display: block; margin-bottom: 4px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ALGORITHM FLOWCHART */
+  .flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 16px 0;
+    font-size: 0.82rem;
+  }
+  .flow-node {
+    border-radius: 8px;
+    padding: 9px 20px;
+    text-align: center;
+    font-weight: 600;
+    min-width: 220px;
+    max-width: 340px;
+    line-height: 1.35;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .flow-node.start { background: var(--navy); color: white; border-radius: 24px; }
+  .flow-node.decision { background: var(--amber-light); border: 2px solid var(--amber); color: var(--navy); transform: perspective(200px); }
+  .flow-node.action { background: var(--teal-light); border: 2px solid var(--teal); color: var(--navy); }
+  .flow-node.result { background: var(--rose-light); border: 2px solid var(--rose); color: var(--navy); }
+  .flow-node.end { background: var(--sage); color: white; border-radius: 24px; }
+  .flow-arrow {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin: 4px 0;
+    line-height: 1;
+  }
+  .flow-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+    justify-content: center;
+  }
+  .flow-branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex: 1;
+  }
+  .flow-label {
+    font-size: 0.72rem;
+    color: var(--amber);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 2px 0;
+  }
+
+  /* ECG VISUAL */
+  .ecg-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8f4e8;
+    border-radius: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+  }
+  .ecg-label {
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    min-width: 80px;
+    color: var(--navy);
+    font-size: 0.78rem;
+  }
+  .ecg-finding {
+    flex: 1;
+    color: var(--text);
+  }
+  .ecg-range {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    background: var(--navy);
+    color: white;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* MNEMONIC BOX */
+  .mnemonic {
+    background: linear-gradient(135deg, var(--navy) 0%, #2a4080 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .mnemonic-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+  .mnemonic-letters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mnemonic-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 6px 10px;
+    min-width: 50px;
+  }
+  .mnemonic-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #fbbf24;
+    line-height: 1;
+  }
+  .mnemonic-word {
+    font-size: 0.62rem;
+    text-align: center;
+    opacity: 0.85;
+    margin-top: 3px;
+    line-height: 1.2;
+  }
+
+  /* MCQ SECTION */
+  .mcq-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .mcq-q {
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    font-size: 0.9rem;
+  }
+  .mcq-num {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--navy);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-right: 6px;
+  }
+  .mcq-options { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .mcq-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: white;
+  }
+  .mcq-opt:hover { border-color: var(--teal); background: var(--teal-light); }
+  .mcq-opt.correct { background: var(--sage-light); border-color: var(--sage); }
+  .mcq-opt.wrong { background: var(--rose-light); border-color: var(--rose); }
+  .mcq-opt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 0.8rem;
+    min-width: 18px;
+    color: var(--navy);
+  }
+  .mcq-reveal-btn {
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 0.83rem;
+    transition: background 0.15s;
+  }
+  .mcq-reveal-btn:hover { background: var(--navy); }
+  .mcq-explanation {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--amber-light);
+    border-left: 3px solid var(--amber);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+  .mcq-explanation.show { display: block; }
+
+  /* BUZZWORDS */
+  .buzzword-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .buzzword-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .buzzword-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+  .buzzword-def {
+    font-size: 0.82rem;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  /* PILL TAGS */
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin: 2px;
+  }
+  .pill-teal { background: var(--teal-light); color: var(--teal); }
+  .pill-rose { background: var(--rose-light); color: var(--rose); }
+  .pill-amber { background: var(--amber-light); color: #92400e; }
+  .pill-sage { background: var(--sage-light); color: var(--sage); }
+  .pill-navy { background: #e8eaf6; color: var(--navy); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .main { padding: 16px; }
+    .tab-nav { padding: 8px 16px 0; }
+  }
+
+  ul.hy-list { padding-left: 18px; }
+  ul.hy-list li { padding: 3px 0; font-size: 0.875rem; line-height: 1.45; }
+  ul.hy-list li::marker { color: var(--teal); }
+
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--teal-light);
+    color: var(--teal);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 0.82em;
+  }
+
+  .star { color: var(--amber); font-size: 0.9em; }
+
+  /* scroll to top */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    transition: background 0.2s;
+  }
+  .scroll-top:hover { background: var(--teal); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>⚕ Renal & Electrolyte · High-Yield Reviewer</h1>
+  <span>MED 2.06 · 2.07 · 2.08 · 2.09</span>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('overview')">📋 Overview</button>
+  <button class="tab-btn" onclick="showTab('electrolytes')">⚡ Electrolytes</button>
+  <button class="tab-btn" onclick="showTab('sodium')">🧂 Na⁺ Disorders</button>
+  <button class="tab-btn" onclick="showTab('potassium')">🔋 K⁺ Disorders</button>
+  <button class="tab-btn" onclick="showTab('edema')">💧 Edema</button>
+  <button class="tab-btn" onclick="showTab('renal')">🫘 Renal Disease</button>
+  <button class="tab-btn" onclick="showTab('uti')">🦠 UTI / Dysuria</button>
+  <button class="tab-btn" onclick="showTab('algorithms')">🔄 Algorithms</button>
+  <button class="tab-btn" onclick="showTab('mcq')">📝 MCQ</button>
+  <button class="tab-btn" onclick="showTab('buzzwords')">⚡ Buzzwords</button>
+</nav>
+
+<main class="main">
+
+<!-- ═══════════════════════════════════════════════════ OVERVIEW ═══ -->
+<div id="tab-overview" class="tab-content active">
+  <div class="section-title">High-Yield Overview</div>
+  <div class="section-subtitle">Quick-reference master table of key syndromes and definitions</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Body Fluid Compartments</div>
+      <table class="hy-table teal-header">
+        <tr><th>Compartment</th><th>% Body Weight</th><th>Key Solutes</th></tr>
+        <tr><td><strong>Total Body Water</strong></td><td>60% ♂ / 50% ♀</td><td>—</td></tr>
+        <tr><td>Intracellular (ICF)</td><td>55–75% of TBW</td><td>K⁺, Organic phosphates (ATP, creatine)</td></tr>
+        <tr><td>Extracellular (ECF)</td><td>25–45% of TBW</td><td>Na⁺, Cl⁻, HCO₃⁻</td></tr>
+        <tr><td>↳ Intravascular</td><td>~8% BW (plasma)</td><td>Albumin</td></tr>
+        <tr><td>↳ Interstitial</td><td>~25% BW</td><td>—</td></tr>
+      </table>
+      <div class="hy-box info" style="margin-top:12px">
+        <strong>⭐ Key Concept</strong>
+        Intravascular : Interstitial ratio = <strong>1:3</strong>. Osmolality maintained at ~285 mOsm/kg. Urea = <strong>ineffective osmole</strong> (no water shift).
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Renal Syndrome Master Table <span class="badge badge-hy">High Yield</span></div>
+      <table class="hy-table">
+        <tr><th>Syndrome</th><th>Diagnostic Clues</th><th>Key Finding</th></tr>
+        <tr><td>Acute Nephritis / RPGN</td><td>↓ GFR, Edema, HTN</td><td>RBC casts, HTN, Proteinuria</td></tr>
+        <tr><td>Nephrotic Syndrome</td><td>Proteinuria >3.5 g/d, Edema</td><td>Fatty casts, Lipiduria</td></tr>
+        <tr><td>Chronic Renal Failure</td><td>>3 months azotemia</td><td>Hypocalcemia, Hyperparathyroidism</td></tr>
+        <tr><td>Asymptomatic Urinary Abn.</td><td>Incidental hematuria/proteinuria</td><td>Sterile pyuria, Casts</td></tr>
+        <tr><td>UTI</td><td>Bacteriuria >10⁵ cfu/mL</td><td>Pyuria, Fever, Frequency</td></tr>
+        <tr><td>Nephrolithiasis</td><td>Renal colic, Hematuria</td><td>Sterile pyuria, Crystals</td></tr>
+        <tr><td>Urinary Tract Obstruction</td><td>Oliguria, Polyuria, Retention</td><td>Hydronephrosis on US</td></tr>
+        <tr><td>Renal Tubular Defects</td><td>Electrolyte disorders, Polyuria</td><td>Acid-base abnormalities</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Urinary Cast Interpretation <span class="badge badge-hy">High Yield</span></div>
+    <table class="hy-table rose-header">
+      <tr><th>Cast Type</th><th>Interpretation</th><th>Think Of</th></tr>
+      <tr><td><strong>Hyaline</strong></td><td>Normal or mild proteinuria</td><td>Normal, dehydration</td></tr>
+      <tr><td><strong>Granular</strong></td><td>Renal parenchymal disease</td><td>Any significant renal disease</td></tr>
+      <tr><td><strong>Muddy Brown</strong></td><td>Tubular cell injury</td><td>ATN ⭐ (classic)</td></tr>
+      <tr><td><strong>RBC Cast</strong></td><td>Glomerulitis / nephritic</td><td>Glomerulonephritis ⭐</td></tr>
+      <tr><td><strong>WBC Cast</strong></td><td>Tubulointerstitial inflammation</td><td>Pyelonephritis, Interstitial nephritis</td></tr>
+      <tr><td><strong>Fatty Cast</strong></td><td>Lipiduria</td><td>Nephrotic Syndrome ⭐</td></tr>
+      <tr><td><strong>Epithelial</strong></td><td>Tubular injury/necrosis</td><td>ATN, nephrotoxins</td></tr>
+      <tr><td><strong>Waxy / Broad</strong></td><td>CKD, dilated tubules</td><td>Chronic kidney disease</td></tr>
+      <tr><td><strong>Hemoglobin</strong></td><td>Hemolysis</td><td>Rhabdomyolysis, hemolysis</td></tr>
+    </table>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-title">GFR Categories (CKD Staging)</div>
+      <table class="hy-table sage-header">
+        <tr><th>Stage</th><th>eGFR (mL/min/1.73m²)</th><th>Description</th></tr>
+        <tr><td>G1</td><td>≥90</td><td>Normal/High</td></tr>
+        <tr><td>G2</td><td>60–89</td><td>Mildly ↓</td></tr>
+        <tr><td>G3a</td><td>45–59</td><td>Mild–Moderate ↓</td></tr>
+        <tr><td>G3b</td><td>30–44</td><td>Mod–Severe ↓</td></tr>
+        <tr><td>G4</td><td>15–29</td><td>Severely ↓</td></tr>
+        <tr><td><strong>G5</strong></td><td><strong>&lt;15</strong></td><td><strong>Kidney Failure</strong></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Albuminuria Grading</div>
+      <table class="hy-table amber-header">
+        <tr><th>Grade</th><th>AER (mg/day)</th><th>ACR (mg/g)</th></tr>
+        <tr><td>A1 – Normal</td><td>&lt;30</td><td>&lt;30</td></tr>
+        <tr><td>A2 – Moderate</td><td>30–300</td><td>30–300</td></tr>
+        <tr><td>A3 – Severe</td><td>&gt;300</td><td>&gt;300</td></tr>
+        <tr><td><strong>NR – Nephrotic</strong></td><td><strong>&gt;3500</strong></td><td><strong>&gt;3500</strong></td></tr>
+      </table>
+      <div class="hy-box warn" style="margin-top:12px"><strong>NR Causes</strong>DM, Amyloidosis, MCD, FSGS, Membranous GN, IgA Nephropathy</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">GFR Estimation Equations</div>
+      <table class="hy-table lavender-header">
+        <tr><th>Equation</th><th>Use For</th><th>Key Limitation</th></tr>
+        <tr><td>Cockcroft–Gault</td><td>Drug dosing</td><td>Overestimates (tubular secretion)</td></tr>
+        <tr><td>MDRD</td><td>eGFR estimation</td><td>Less accurate at high GFR</td></tr>
+        <tr><td>CKD-EPI ⭐ PH standard</td><td>Widest GFR range</td><td>Race modifier controversial</td></tr>
+        <tr><td>Schwartz</td><td>Pediatrics</td><td>Not for adults</td></tr>
+        <tr><td>Cystatin C</td><td>Early GFR decline</td><td>Affected by inflammation</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ ELECTROLYTES ═══ -->
+<div id="tab-electrolytes" class="tab-content">
+  <div class="section-title">Body Fluid & AVP Physiology</div>
+  <div class="section-subtitle">Foundation concepts for all electrolyte disorders</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">AVP (Vasopressin) Mechanism <span class="badge badge-hy">High Yield</span></div>
+      <ul class="hy-list">
+        <li>Synthesized in hypothalamic magnocellular neurons → released from posterior pituitary</li>
+        <li>Half-life: <strong>10–20 min</strong> → rapid response to osmolality changes</li>
+        <li>AVP binds <strong>V2 receptor</strong> → ↑ cAMP → PKA activation → phosphorylates AQP2 → inserts into luminal membrane → water reabsorption</li>
+        <li>↑ AVP → concentrated urine (up to <strong>1200 mOsm/kg</strong>)</li>
+        <li>↓ AVP → dilute urine (<strong>30–50 mOsm/kg</strong>)</li>
+      </ul>
+      <div class="hy-box warn" style="margin-top:12px">
+        <strong>Non-osmotic AVP release triggers</strong>
+        Nausea · Intracerebral angiotensin II · Serotonin · ↓ Effective arterial volume (hypovolemia, HF, cirrhosis)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">TALH &amp; Countercurrent Mechanism</div>
+      <ul class="hy-list">
+        <li>NKCC2 pump: reabsorbs Na⁺-Cl⁻ and K⁺ in the thick ascending limb</li>
+        <li>Creates <strong>medullary hypertonicity</strong> → drives water absorption in collecting duct</li>
+        <li>ROMK channels: recycle K⁺ to maintain NKCC2 function</li>
+        <li>Loop diuretics (furosemide) block NKCC2 → blunt concentrating ability</li>
+      </ul>
+      <div class="hy-box info" style="margin-top:10px">
+        <strong>Renal NaCl Reabsorption Sites</strong>
+        PCT: 2/3 · TALH: 25–30% (NKCC2) · DCT: 5–10% (NCC, thiazide-sensitive) · Collecting duct: ENaC (fine-tuning, aldosterone-regulated)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Hypovolemia: Diagnosis &amp; Treatment <span class="badge badge-hy">High Yield</span></div>
+    <div class="grid-2">
+      <div>
+        <table class="hy-table teal-header">
+          <tr><th>Lab</th><th>Non-renal Cause</th><th>Renal Cause</th></tr>
+          <tr><td>Urine Na⁺</td><td><strong>&lt;20 mM</strong></td><td><strong>&gt;20 mM</strong></td></tr>
+          <tr><td>Urine Osmolality</td><td>&gt;450 mOsm/kg</td><td>Variable</td></tr>
+          <tr><td>Urine pH (w/ hypochloremic alk.)</td><td colspan="2">&gt;7.0</td></tr>
+          <tr><td>Urine Cl⁻ (w/ hypochloremic alk.)</td><td colspan="2">&lt;25 mM (best indicator)</td></tr>
+          <tr><td>BUN/Creatinine</td><td colspan="2">Both ↑ (↓ GFR)</td></tr>
+        </table>
+      </div>
+      <div>
+        <table class="hy-table rose-header">
+          <tr><th>Condition</th><th>IV Fluid of Choice</th></tr>
+          <tr><td>Normonatremic / Hyponatremic + severe hypovolemia</td><td><strong>0.9% NaCl (Isotonic)</strong></td></tr>
+          <tr><td>Hypernatremia (water loss – DI)</td><td>5% Dextrose (D5W)</td></tr>
+          <tr><td>Hypernatremia (NaCl loss)</td><td>½ or ¼ NS (Hypotonic saline)</td></tr>
+          <tr><td>Metabolic acidosis + hypovolemia (diarrhea)</td><td>NaHCO₃ 150 mEq in D5W</td></tr>
+          <tr><td>Severe hemorrhage / anemia</td><td>pRBC (Hct &lt;35%)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ SODIUM ═══ -->
+<div id="tab-sodium" class="tab-content">
+  <div class="section-title">Sodium Disorders</div>
+  <div class="section-subtitle">Hyponatremia (&lt;135 mM) · Hypernatremia (&gt;145 mM)</div>
+
+  <div class="hy-box danger">
+    <strong>⭐ Master Concept</strong>
+    Na⁺ disorders = <strong>water homeostasis abnormalities</strong>, not sodium concentration per se. Absolute Na⁺ concentration tells you NOTHING about volume status. Almost all hyponatremia = ↑ AVP + free water intake (exception: low solute intake).
+  </div>
+
+  <div class="card">
+    <div class="card-title">Hyponatremia Classification <span class="badge badge-hy">High Yield</span></div>
+    <table class="hy-table teal-header">
+      <tr><th>Type</th><th>Volume Status</th><th>Urine Na⁺</th><th>Causes</th><th>Mechanism</th></tr>
+      <tr>
+        <td><strong>Hypovolemic</strong></td>
+        <td>↓ TBW & Na⁺ (Na⁺ loss &gt; water loss)</td>
+        <td>Non-renal: <span class="pill pill-teal">&lt;20 mM</span><br>Renal: <span class="pill pill-rose">&gt;20 mM</span></td>
+        <td>
+          <em>Non-renal:</em> Vomiting, Diarrhea, Burns, Sweating<br>
+          <em>Renal:</em> Diuretics, Hypoaldosteronism, Salt-losing nephropathy, Cerebral salt wasting
+        </td>
+        <td>Hypovolemia → ↑ AVP (V1A for BP, V2 for water reabsorption)</td>
+      </tr>
+      <tr>
+        <td><strong>Hypervolemic</strong></td>
+        <td>↑ TBW &gt; ↑ Na⁺</td>
+        <td>Renal failure: <span class="pill pill-rose">&gt;20 mM</span><br>CHF/Cirrhosis/NS: <span class="pill pill-teal">&lt;20 mM</span> (often &lt;10)</td>
+        <td>CHF, Cirrhosis, Nephrotic Syndrome, Acute/Chronic Renal Failure</td>
+        <td>Arterial underfilling → RAAS + ↑ AVP → Na⁺ & water retention</td>
+      </tr>
+      <tr>
+        <td><strong>Euvolemic</strong></td>
+        <td>↑ TBW, normal Na⁺</td>
+        <td><span class="pill pill-rose">&gt;20 mM</span></td>
+        <td>SIAD (most common!), Hypothyroidism (mod-severe), Secondary adrenal insufficiency</td>
+        <td>Inappropriate AVP secretion → water retention without Na⁺ retention</td>
+      </tr>
+      <tr style="background:#fffbf0">
+        <td><strong>Low Solute Intake</strong></td>
+        <td>Euvolemic (exception!)</td>
+        <td>&lt;10–20 mM</td>
+        <td>"Beer Potomania," Extreme vegetarian diets</td>
+        <td>Insufficient solute → cannot excrete free water despite suppressed AVP</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">SIAD – Syndrome of Inappropriate Antidiuresis</div>
+      <div class="hy-box info">
+        <strong>Common Causes (memorize!)</strong>
+        <ul class="hy-list">
+          <li>Pulmonary disease (pneumonia, TB, malignancy)</li>
+          <li>CNS disease (trauma, meningitis, SAH, stroke)</li>
+          <li>Malignancy (small cell lung CA)</li>
+          <li>Drugs: <strong>SSRIs</strong> (most common), antiepileptics, antipsychotics, chemo</li>
+          <li>Postoperative (hypotonic IVF + ↑ AVP)</li>
+        </ul>
+      </div>
+      <div class="hy-box success">
+        <strong>Diagnostic Clue</strong>
+        Serum uric acid &lt;4 mg/dL in SIAD (vs hyperuricemia in hypovolemia). Urine Na⁺ &gt;30 mM. Urine Osm &gt;400 mOsm/kg.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hyponatremia: Clinical Features</div>
+      <table class="hy-table">
+        <tr><th>Onset</th><th>Mechanism</th><th>Symptoms</th></tr>
+        <tr>
+          <td><strong>Acute (&lt;48h)</strong></td>
+          <td>↓ Tonicity → water into brain → acute cerebral edema</td>
+          <td>Headache, N/V, Seizures, Brainstem herniation, <strong>Neurogenic pulmonary edema</strong>, Death</td>
+        </tr>
+        <tr>
+          <td><strong>Chronic (&gt;48h)</strong></td>
+          <td>Brain adapts: ↓ organic osmolytes (glutamate, taurine, myoinositol)</td>
+          <td>N/V, Confusion, Seizures (usually &lt;125 mM). "Asymptomatic" = subtle gait/cognitive deficits</td>
+        </tr>
+      </table>
+      <div class="hy-box danger" style="margin-top:10px">
+        <strong>⭐ Osmotic Demyelination Syndrome (ODS)</strong>
+        From <strong>rapid correction</strong> of chronic hyponatremia. Overcorrection = &gt;8–10 mM/24h or &gt;18 mM/48h. Pontine myelinolysis → paresis, dysarthria, dysphagia, diplopia, "locked-in" syndrome.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Hyponatremia Treatment <span class="badge badge-tx">Treatment</span></div>
+    <div class="grid-2">
+      <div>
+        <table class="hy-table sage-header">
+          <tr><th>Scenario</th><th>Treatment</th><th>Rate</th></tr>
+          <tr><td>Acute symptomatic (seizures, herniation)</td><td><strong>3% Hypertonic Saline</strong><br>100 mL bolus or 1–2 mM/h</td><td>Target ↑ 4–6 mM then switch to chronic protocol</td></tr>
+          <tr><td>Chronic symptomatic</td><td>Slow correction protocol</td><td>&lt;6–8 mM/24h; &lt;6 mM each subsequent day</td></tr>
+          <tr><td>Hypovolemic</td><td>Isotonic saline (0.9% NaCl)</td><td>Rapid ↓ AVP → brisk water diuresis</td></tr>
+          <tr><td>CHF (hypervolemic)</td><td>Treat underlying HF (ACEi); fluid restrict</td><td>—</td></tr>
+          <tr><td>SIAD (euvolemic)</td><td>Fluid restriction; oral salt; urea; furosemide + salt tabs</td><td>Careful titration</td></tr>
+          <tr><td>Beer potomania</td><td>IV saline + normal diet</td><td>⚠️ HIGH ODS risk! Go slow</td></tr>
+          <tr><td>Overcorrection occurred</td><td>Desmopressin (DDAVP) + D5W</td><td>Re-lower Na⁺ to prevent ODS</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="hy-box danger">
+          <strong>⭐ Na⁺ Deficit Formula</strong>
+          <code>Na deficit = 0.6 × BW × (Target Na⁺ − Current Na⁺)</code>
+        </div>
+        <div class="hy-box warn">
+          <strong>High ODS Risk Patients</strong>
+          Alcoholics · Hypokalemic patients · Malnutrition · Beer potomania patients
+          → Use extra caution, lower correction targets
+        </div>
+        <div class="hy-box info">
+          <strong>Potassium repletion raises Na⁺!</strong>
+          Aggressive K⁺ replacement shifts K⁺ intracellularly, moving water out of cells → ↑ plasma Na⁺. Monitor carefully to avoid overcorrection.
+        </div>
+        <div class="hy-box success">
+          <strong>Hypertonic Saline Monitoring</strong>
+          Check plasma Na⁺ every <strong>2–4 hours</strong> during treatment.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="section-title" style="font-size:1.3rem; margin-top:8px">Hypernatremia (&gt;145 mM)</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Hypernatremia: Causes <span class="badge badge-hy">High Yield</span></div>
+      <table class="hy-table rose-header">
+        <tr><th>Category</th><th>Examples</th></tr>
+        <tr><td><strong>Non-renal (insensible loss)</strong></td><td>Fever, exercise, burns, mechanical ventilation, diarrhea</td></tr>
+        <tr><td><strong>Renal – Osmotic diuresis</strong></td><td>Hyperglycemia, excess urea, mannitol, post-obstructive diuresis</td></tr>
+        <tr><td><strong>Renal – Central DI</strong></td><td>↓ AVP production (trauma, tumor, surgery). Good response to DDAVP. Low AVP & copeptin.</td></tr>
+        <tr><td><strong>Renal – Nephrogenic DI</strong></td><td>↑ AVP/copeptin but kidney resistant (lithium, hypercalcemia, hypokalemia). Poor DDAVP response.</td></tr>
+        <tr><td><strong>Adipsic DI</strong></td><td>↓ thirst + ↓ AVP (hypothalamic osmoreceptor defect)</td></tr>
+        <tr><td><strong>Gestational DI</strong></td><td>Late pregnancy, placental vasopressinase → ↓ AVP</td></tr>
+      </table>
+      <div class="hy-box danger" style="margin-top:10px">
+        <strong>⭐ Most at Risk</strong>
+        Elderly with reduced thirst or limited fluid access. Mortality 40–60%!
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hypernatremia Treatment <span class="badge badge-tx">Treatment</span></div>
+      <table class="hy-table sage-header">
+        <tr><th>Aspect</th><th>Approach</th></tr>
+        <tr><td>Correction rate</td><td><strong>≤10 mM/day</strong> (even if >48h). Acute (&lt;48h, sodium loading): up to 1 mM/h.</td></tr>
+        <tr><td>Free water deficit</td><td><code>FWD = [(Na⁺ − 140)/140] × TBW</code> (TBW: 0.6×BW ♂, 0.5×BW ♀)</td></tr>
+        <tr><td>Preferred route</td><td>Oral / NGT (direct free water)</td></tr>
+        <tr><td>IV – pure water loss</td><td>D5W (monitor hyperglycemia)</td></tr>
+        <tr><td>IV – hypovolemic/hypotensive</td><td>¼ or ½ NS (hypotonic saline)</td></tr>
+        <tr><td>Normal saline (0.9%)</td><td>Avoid unless <strong>severe hypernatremia + hypotension</strong></td></tr>
+        <tr><td>Central DI</td><td>DDAVP (IV, intranasal, or oral)</td></tr>
+        <tr><td>Lithium-induced NDI</td><td>Amiloride 2.5–10 mg/day</td></tr>
+        <tr><td>NDI (general)</td><td>Thiazides + low-sodium diet; NSAIDs (cautiously)</td></tr>
+      </table>
+      <div class="hy-box warn" style="margin-top:10px">
+        <strong>⭐ Symptomatic Hallmark</strong>
+        <strong>Altered mental status</strong> = most common. Acute brain shrinkage → parenchymal/subarachnoid hemorrhage, subdural hematomas. Rhabdomyolysis (osmotic muscle damage).
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">DI Differentiation <span class="badge badge-dx">Diagnosis</span></div>
+    <table class="hy-table lavender-header">
+      <tr><th>Parameter</th><th>Central DI</th><th>Nephrogenic DI</th><th>Normal Response</th></tr>
+      <tr><td>AVP / Copeptin</td><td><strong>↓</strong></td><td><strong>↑</strong></td><td>Normal or ↑ with dehydration</td></tr>
+      <tr><td>Response to DDAVP</td><td><strong>Good</strong> (Urine Osm ↑ &gt;50% or &gt;150 mOsm/kg, often &gt;800)</td><td><strong>Poor/None</strong> (&lt;50% or &lt;150 rise)</td><td>—</td></tr>
+      <tr><td>Serum Osm &gt;295 (normal response)</td><td colspan="2">↑ AVP, low urine volume (&lt;500 mL/d), max concentrated urine (&gt;800 mOsm/kg)</td><td>If absent → extrarenal water loss or osmotic diuresis</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ POTASSIUM ═══ -->
+<div id="tab-potassium" class="tab-content">
+  <div class="section-title">Potassium Disorders</div>
+  <div class="section-subtitle">Normal range: 3.5–5.0 mM | 98% intracellular (mainly muscle)</div>
+
+  <div class="hy-box danger">
+    <strong>⭐ Key Concept</strong>
+    Small plasma pool vs large intracellular pool → even small shifts cause significant dyskalemia. Aldosterone activates ENaC → ↑ Na⁺ reabsorption → lumen-negative potential → passive K⁺ secretion via ROMK/BK channels.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Hypokalemia (&lt;3.5 mM) — Causes <span class="badge badge-hy">High Yield</span></div>
+    <table class="hy-table teal-header">
+      <tr><th>Category</th><th>Cause</th><th>Mechanism</th></tr>
+      <tr>
+        <td rowspan="4"><strong>Redistribution</strong><br><em>(Most important)</em></td>
+        <td>Insulin, β₂-agonists, alkalosis</td>
+        <td>↑ Na⁺/K⁺-ATPase → K⁺ into cells</td>
+      </tr>
+      <tr>
+        <td>Albuterol (bronchodilator)</td>
+        <td>β₂ stimulation → K⁺ shift into cells (also used to TREAT hyperkalemia)</td>
+      </tr>
+      <tr>
+        <td>Hyperthyroidism / Thyrotoxic Periodic Paralysis</td>
+        <td>Direct + indirect Na⁺/K⁺-ATPase activation; more common in Asians/Hispanics</td>
+      </tr>
+      <tr>
+        <td>Theophylline / Caffeine overdose</td>
+        <td>Xanthine-dependent ↑ cAMP signaling → K⁺ shift</td>
+      </tr>
+      <tr>
+        <td rowspan="3"><strong>Non-renal Loss</strong></td>
+        <td>Diarrhea, Ileostomy, VIPoma, Celiac disease</td>
+        <td>Direct GI K⁺ loss; upregulated colonic BK channels</td>
+      </tr>
+      <tr>
+        <td>Vomiting (hypochloremic alkalosis)</td>
+        <td>Kaliuresis from secondary hyperaldosteronism + bicarbonaturia (RENAL loss actually!)</td>
+      </tr>
+      <tr>
+        <td>Sweating</td>
+        <td>Insensible (usually low)</td>
+      </tr>
+      <tr>
+        <td rowspan="5"><strong>Renal Loss</strong></td>
+        <td>Thiazide &gt; Loop diuretics</td>
+        <td>↑ Distal Na⁺ delivery → ↑ ENaC-mediated Na⁺ reabsorption → K⁺ secretion</td>
+      </tr>
+      <tr>
+        <td>Primary/Secondary Hyperaldosteronism</td>
+        <td>↑ ENaC → ↑ K⁺ secretion</td>
+      </tr>
+      <tr>
+        <td>Gitelman syndrome (↓ NCC)</td>
+        <td>Hypokalemic alkalosis + hypocalciuria</td>
+      </tr>
+      <tr>
+        <td>Bartter syndrome (↓ NKCC2)</td>
+        <td>Hypokalemic alkalosis + hypercalciuria, ↓ concentrating ability</td>
+      </tr>
+      <tr>
+        <td>Renal tubular toxins (aminoglycosides, amphotericin B, cisplatin)</td>
+        <td>K⁺ + Mg²⁺ wasting</td>
+      </tr>
+      <tr>
+        <td><strong>Magnesium Deficiency</strong></td>
+        <td>Any cause of low Mg²⁺</td>
+        <td>↓ Mg²⁺ → ↓ intracellular block of ROMK → exaggerated K⁺ secretion → treatment-resistant hypokalemia</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Hypokalemia: Clinical Features</div>
+      <table class="hy-table rose-header">
+        <tr><th>System</th><th>Effect</th></tr>
+        <tr><td><strong>Cardiac</strong></td><td>Ventricular/atrial arrhythmias; digoxin toxicity ↑; HTN; HF</td></tr>
+        <tr><td><strong>ECG (&lt;2.7 mM)</strong></td><td>Broad flat T waves, ST depression, QT prolongation, prominent U waves</td></tr>
+        <tr><td><strong>Skeletal muscle</strong></td><td>Weakness, paralysis, hyperpolarization; rhabdomyolysis</td></tr>
+        <tr><td><strong>Intestinal muscle</strong></td><td>Paralytic ileus</td></tr>
+        <tr><td><strong>Kidney</strong></td><td>Polyuria, HCO₃⁻ retention (metabolic alkalosis), vacuolizing tubular injury, AKI → ESRD</td></tr>
+      </table>
+      <div class="hy-box warn" style="margin-top:10px">
+        <strong>⭐ Cannot correct K⁺ without correcting Mg²⁺!</strong>
+        Always check and replete Mg²⁺ simultaneously.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Hypokalemia Treatment <span class="badge badge-tx">Treatment</span></div>
+      <ul class="hy-list">
+        <li><strong>Mainstay:</strong> Oral KCl replacement (preferred if tolerating PO)</li>
+        <li><strong>Metabolic acidosis:</strong> Potassium bicarbonate / citrate</li>
+        <li><strong>Hypophosphatemia:</strong> Potassium phosphate</li>
+        <li><strong>IV route:</strong> Only for severe (&lt;2.5 mM) or unable to take oral</li>
+        <li>IV KCl in <strong>saline</strong> ONLY — never in dextrose (insulin → worsens hypokalemia)</li>
+        <li>Peripheral IV: 20–40 mEq/L; Central IV (severe): 10–20 mEq/h with cardiac monitoring</li>
+        <li>Replace Mg²⁺ concurrently or K⁺ replacement will fail</li>
+        <li>Arrhythmia patients: continuous cardiac telemetry</li>
+      </ul>
+      <div class="hy-box info" style="margin-top:8px">
+        <strong>Serum K⁺ Deficit Estimate</strong>
+        K⁺ drops ~0.27 mM per 100 mmol reduction in total body K⁺. A drop of 2.0 mM ≈ 400–800 mmol total body deficit.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Hyperkalemia (&gt;5.5 mM) — Causes & ECG <span class="badge badge-hy">High Yield</span></div>
+    <div class="grid-2">
+      <div>
+        <table class="hy-table rose-header">
+          <tr><th>Category</th><th>Examples</th></tr>
+          <tr><td><strong>Redistribution</strong></td><td>Acidemia (H⁺ in → K⁺ out); Succinylcholine (depolarizes muscle); Digoxin/Fluoride (↓ Na⁺/K⁺-ATPase); Hypertonic solutions (solvent drag)</td></tr>
+          <tr><td><strong>Increased intake</strong></td><td>CKD patients on high K⁺ diet; massive transfusion</td></tr>
+          <tr><td><strong>Tissue necrosis</strong></td><td>Rhabdomyolysis, tumor lysis syndrome</td></tr>
+          <tr><td><strong>Hypoaldosteronism</strong></td><td>Primary adrenal insufficiency, hyporeninemic hypoaldosteronism (DM!), heparin, ketoconazole, HIV, TB</td></tr>
+          <tr><td><strong>Renal Disease</strong></td><td>AKI (esp. oliguric), CKD; PHA type I (↓ ENaC/MR), PHA type II (↑ NCC)</td></tr>
+          <tr><td><strong>Medications</strong></td><td>ACEi, ARBs, renin inhibitors, MR antagonists (spironolactone), amiloride (↓ ENaC), NSAIDs/COX-2 (↓ renin), cyclosporine/tacrolimus</td></tr>
+        </table>
+        <div class="hy-box warn" style="margin-top:8px">
+          <strong>Pseudohyperkalemia</strong>
+          Hemolysis during venipuncture · Severe leukocytosis · Excessive muscle activity · Cooling of blood. Rule out before treating!
+        </div>
+      </div>
+      <div>
+        <div class="card-title" style="font-size:0.95rem; margin-bottom:10px">ECG Progression with ↑ K⁺</div>
+        <div class="ecg-strip">
+          <div class="ecg-label">Mild ↑</div>
+          <div class="ecg-finding">Peaked (tall, narrow, symmetric) T waves</div>
+          <div class="ecg-range">5.5–6.5 mM</div>
+        </div>
+        <div class="ecg-strip">
+          <div class="ecg-label">Moderate ↑</div>
+          <div class="ecg-finding">Loss of P waves, ↑ PR interval, widened QRS</div>
+          <div class="ecg-range">6.5–7.5 mM</div>
+        </div>
+        <div class="ecg-strip">
+          <div class="ecg-label">Severe ↑</div>
+          <div class="ecg-finding">Wide QRS, deepened S waves, fusion with T wave</div>
+          <div class="ecg-range">7.0–8.0 mM</div>
+        </div>
+        <div class="ecg-strip" style="background: var(--rose-light); border: 1px solid var(--rose)">
+          <div class="ecg-label">Critical</div>
+          <div class="ecg-finding"><strong>Sine wave pattern</strong> → VT/VF → Asystole</div>
+          <div class="ecg-range">&gt;8.0 mM</div>
+        </div>
+        <div class="hy-box danger" style="margin-top:8px">
+          <strong>⭐ Emergency Threshold</strong>
+          K⁺ ≥6.0 mM OR any ECG changes = MEDICAL EMERGENCY
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Hyperkalemia Treatment — 3-Step Protocol <span class="badge badge-tx">Treatment</span></div>
+    <div class="mnemonic">
+      <div class="mnemonic-title">Mnemonic: C-BIG-K</div>
+      <div class="mnemonic-letters">
+        <div class="mnemonic-item"><div class="mnemonic-letter">C</div><div class="mnemonic-word">Calcium Gluconate</div></div>
+        <div class="mnemonic-item"><div class="mnemonic-letter">B</div><div class="mnemonic-word">Bicarbonate</div></div>
+        <div class="mnemonic-item"><div class="mnemonic-letter">I</div><div class="mnemonic-word">Insulin + glucose</div></div>
+        <div class="mnemonic-item"><div class="mnemonic-letter">G</div><div class="mnemonic-word">Glucose (D50W)</div></div>
+        <div class="mnemonic-item"><div class="mnemonic-letter">K</div><div class="mnemonic-word">Kayexalate / Patiromer</div></div>
+      </div>
+    </div>
+    <table class="hy-table teal-header">
+      <tr><th>Step</th><th>Agent</th><th>Dose</th><th>Onset / Duration</th><th>Mechanism</th><th>Key Point</th></tr>
+      <tr>
+        <td><strong>1 – Cardiac Protection</strong></td>
+        <td>10% Calcium Gluconate</td>
+        <td>10 mL IV over 2–3 min with cardiac monitoring</td>
+        <td>Onset: 1–3 min; Duration: 30–60 min. Repeat if no ECG change.</td>
+        <td>↑ Action potential threshold → ↓ cardiac excitability (doesn't lower K⁺)</td>
+        <td>⭐ Protects heart ONLY; repeat if needed</td>
+      </tr>
+      <tr>
+        <td><strong>2 – Redistribute K⁺</strong></td>
+        <td>Regular Insulin + D50W</td>
+        <td>10 units regular insulin IV + 50 mL D50W immediately after</td>
+        <td>Onset: 10–20 min; Peak: 30–60 min; Duration: 4–6h</td>
+        <td>Stimulates Na⁺/K⁺-ATPase → K⁺ into cells</td>
+        <td>SE: Hypoglycemia. If glucose ≥200–250, give insulin alone with close glucose monitoring</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>Albuterol (β₂-agonist)</td>
+        <td>10–20 mg nebulized in 4 mL NS over 10 min</td>
+        <td>Onset: ~30 min; Peak: ~90 min; Duration: 2–6h</td>
+        <td>β₂ → Na⁺/K⁺-ATPase → K⁺ into cells (additive to insulin)</td>
+        <td>SE: Hyperglycemia, tachycardia. Not available in PH!</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>IV Bicarbonate (NaHCO₃)</td>
+        <td>150 mEq in 1L D5W</td>
+        <td>Delayed (4–6h with isotonic infusion)</td>
+        <td>↑ pH → H⁺ exits cells → K⁺ enters cells</td>
+        <td>No role in immediate rescue. Best with metabolic acidosis.</td>
+      </tr>
+      <tr style="background: #f0fff4">
+        <td><strong>3 – Remove K⁺ ⭐ MOST IMPORTANT</strong></td>
+        <td>Hemodialysis</td>
+        <td>Standard session</td>
+        <td>Most effective and RELIABLE</td>
+        <td>Direct K⁺ removal from body</td>
+        <td>⭐ Go-to for severe/refractory hyperkalemia</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>Patiromer ⭐ preferred</td>
+        <td>Oral suspension</td>
+        <td>Slow; sustained effect</td>
+        <td>Non-absorbed polymer; binds K⁺ in exchange for Ca²⁺ in colon</td>
+        <td>Safer than SPS; no intestinal necrosis risk</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td>SPS (Kayexalate)</td>
+        <td>15–30 g PO with sorbitol</td>
+        <td>Up to 24h; q4–6h dosing</td>
+        <td>Exchanges Na⁺ for K⁺ in GIT → ↑ fecal K⁺ excretion</td>
+        <td>⚠️ Rare but FATAL intestinal necrosis. Avoid if possible.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ EDEMA ═══ -->
+<div id="tab-edema" class="tab-content">
+  <div class="section-title">Edema</div>
+  <div class="section-subtitle">Excess interstitial fluid — visible when ~3–4L accumulated</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Starling Forces & Edema Mechanisms <span class="badge badge-hy">High Yield</span></div>
+      <table class="hy-table teal-header">
+        <tr><th>Mechanism</th><th>Direction</th><th>Causes Edema When</th><th>Clinical Example</th></tr>
+        <tr><td>Capillary Hydrostatic Pressure (Pc)</td><td>Outward (filtration)</td><td>↑ Pc</td><td>HTN, Venous obstruction, HF</td></tr>
+        <tr><td>Capillary Oncotic Pressure (πc)</td><td>Inward (reabsorption)</td><td>↓ πc</td><td>Hypoalbuminemia (NS, Cirrhosis, Malnutrition)</td></tr>
+        <tr><td>Interstitial Oncotic Pressure (πi)</td><td>Outward (filtration)</td><td>↑ πi</td><td>Protein leakage + poor lymphatic clearance</td></tr>
+        <tr><td>Capillary Permeability</td><td>Outward (filtration)</td><td>↑ Permeability</td><td>Inflammation, Burns, Sepsis, Anaphylaxis</td></tr>
+        <tr><td>Lymphatic Drainage</td><td>Inward (drainage)</td><td>Impaired drainage</td><td>Filariasis, Tumor, Post-surgical (lymph node removal)</td></tr>
+      </table>
+      <div class="hy-box info" style="margin-top:10px">
+        <strong>At Arterial End:</strong> Pc + πi push fluid OUT<br>
+        <strong>At Venous End:</strong> πc pulls fluid IN (concentrated after filtration)<br>
+        <strong>Excess returns via lymphatics</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Neurohormonal Mediators in Edema</div>
+      <table class="hy-table amber-header">
+        <tr><th>Factor</th><th>Role in Edema</th></tr>
+        <tr><td><strong>RAAS / Aldosterone</strong></td><td>↓ Renal blood flow → Renin → Ang II → Aldosterone → Na⁺ & water retention (proximal tubule + collecting duct)</td></tr>
+        <tr><td><strong>Angiotensin II</strong></td><td>Efferent arteriole vasoconstriction → ↑ filtration fraction → ↑ colloid osmotic pressure → ↑ Na⁺ reabsorption</td></tr>
+        <tr><td><strong>AVP (Arginine Vasopressin)</strong></td><td>↑ Free water reabsorption (V2 receptors → AQP2) → edema + hyponatremia. Non-osmotic in HF/cirrhosis.</td></tr>
+        <tr><td><strong>Endothelin-1</strong></td><td>Potent vasoconstrictor → Na⁺ retention. Elevated in severe HF.</td></tr>
+        <tr><td><strong>ANP / BNP</strong></td><td>Counter-regulatory: natriuresis, diuresis, vasodilation. Elevated in HF but INSUFFICIENT to prevent edema.</td></tr>
+        <tr><td><strong>SNS activation</strong></td><td>Renal vasoconstriction + ↑ proximal tubule Na⁺ absorption</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Clinical Causes of Generalized Edema <span class="badge badge-hy">High Yield</span></div>
+    <table class="hy-table rose-header">
+      <tr><th>Cause</th><th>Key Mechanism</th><th>Characteristic Features</th></tr>
+      <tr>
+        <td><strong>Heart Failure</strong></td>
+        <td>↓ CO → arterial underfilling → RAAS + SNS + AVP activation → Na⁺/water retention → ↑ venous pressure</td>
+        <td>Dependent edema (legs, worse in evening); JVP ↑; S3 gallop; orthopnea; bibasilar rales</td>
+      </tr>
+      <tr>
+        <td><strong>Nephrotic Syndrome</strong></td>
+        <td>Massive proteinuria → ↓ plasma oncotic pressure → fluid shifts to interstitium → RAAS activation</td>
+        <td>Periorbital edema, diffuse symmetric. Frothy urine. Hypoalbuminemia + hyperlipidemia.</td>
+      </tr>
+      <tr>
+        <td><strong>Hepatic Cirrhosis</strong></td>
+        <td>Portal HTN (intrahepatic obstruction) + splanchnic vasodilation + ↓ albumin synthesis + secondary hyperaldosteronism</td>
+        <td>Ascites (portal HTN), peripheral edema, jaundice. Elevated circulating aldosterone (liver fails to metabolize).</td>
+      </tr>
+      <tr>
+        <td><strong>Renal Disease / AKI</strong></td>
+        <td>Impaired Na⁺ & water excretion (renal dysfunction)</td>
+        <td>May have normal CO (unlike HF). Acute GN: hematuria + proteinuria + HTN.</td>
+      </tr>
+      <tr>
+        <td><strong>Nutritional / Starvation</strong></td>
+        <td>Protein-calorie malnutrition → hypoproteinemia. Beriberi → peripheral AV fistulae → ↓ effective arterial volume.</td>
+        <td>Starvation edema; Refeeding edema (↑ insulin → Na⁺ reabsorption)</td>
+      </tr>
+      <tr>
+        <td><strong>Localized (thrombophlebitis)</strong></td>
+        <td>Venous obstruction → ↑ upstream hydrostatic pressure</td>
+        <td>Unilateral, painful, warm. DVT. Varicose veins.</td>
+      </tr>
+      <tr>
+        <td><strong>Drug-Induced</strong></td>
+        <td>Various</td>
+        <td>NSAIDs/Cyclosporine: renal vasoconstriction. Vasodilators: arteriolar dilation. Steroids: Na⁺ reabsorption.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Approach to the Patient with Edema <span class="badge badge-dx">Algorithm</span></div>
+    <div class="flowchart">
+      <div class="flow-node start">EDEMA PRESENT</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node decision">Localized or Generalized?</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-branch">
+          <div class="flow-label">Localized</div>
+          <div class="flow-node action">Identify local cause<br>(DVT, lymphedema, cellulitis)</div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-label">Generalized</div>
+          <div class="flow-node decision">Serum Albumin &lt;3.0 g/dL?</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-row">
+            <div class="flow-branch">
+              <div class="flow-label">YES</div>
+              <div class="flow-node action">H&P, UA, Labs<br>→ Cirrhosis, Malnutrition, Nephrotic Syndrome?</div>
+            </div>
+            <div class="flow-branch">
+              <div class="flow-label">NO</div>
+              <div class="flow-node decision">Evidence of Heart Failure?<br>(Dyspnea, JVP ↑, S3)</div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-row">
+                <div class="flow-branch">
+                  <div class="flow-label">YES</div>
+                  <div class="flow-node end">Treat underlying HF</div>
+                </div>
+                <div class="flow-branch">
+                  <div class="flow-label">NO</div>
+                  <div class="flow-node action">Check urine output<br>Oliguria/Anuria?<br>→ Renal cause</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ RENAL DISEASE ═══ -->
+<div id="tab-renal" class="tab-content">
+  <div class="section-title">Approach to Renal Disease</div>
+  <div class="section-subtitle">AKI · Nephritic/Nephrotic · Hematuria · CKD</div>
+
+  <div class="card">
+    <div class="card-title">AKI — Pre/Intra/Post-Renal Comparison <span class="badge badge-hy">High Yield</span></div>
+    <table class="hy-table teal-header">
+      <tr><th>Feature</th><th>Prerenal</th><th>Renal (Intrinsic)</th><th>Postrenal</th></tr>
+      <tr><td><strong>Context</strong></td><td>HF, hepatic failure, burns, hypovolemia, shock, renal vasoconstrictors</td><td>ATN (sepsis, ischemia, nephrotoxins), GN, AIN, rhabdomyolysis</td><td>BPH, bilateral ureteral obstruction, bladder outlet obstruction, pelvic tumor</td></tr>
+      <tr><td><strong>Urine Output</strong></td><td>Oliguria (usually &lt;500 mL/d), Anuria</td><td>Oliguria, Normal, or Polyuria</td><td>Anuria (complete) or Polyuria (partial)</td></tr>
+      <tr><td><strong>BUN:Cr Ratio</strong></td><td><strong>&gt;20:1</strong> (↑ urea reabsorption)</td><td>10–15:1</td><td>Early: like prerenal; Late: like renal</td></tr>
+      <tr><td><strong>Urine Na⁺</strong></td><td><strong>&lt;20 mEq/L</strong></td><td><strong>&gt;40 mEq/L</strong></td><td>Variable</td></tr>
+      <tr><td><strong>Urine Osmolality</strong></td><td><strong>&gt;500 mOsm/kg</strong></td><td>&lt;350 mOsm/kg (isosthenuric)</td><td>Variable</td></tr>
+      <tr><td><strong>FENa</strong></td><td><strong>&lt;1%</strong></td><td><strong>&gt;2%</strong></td><td>Variable</td></tr>
+      <tr><td><strong>Urine:Plasma Cr</strong></td><td><strong>≥40</strong></td><td>&lt;20</td><td>—</td></tr>
+      <tr><td><strong>Urinalysis</strong></td><td>Concentrated, hyaline casts, crystalluria</td><td>Muddy brown/granular casts, RBC casts (GN), WBC casts (AIN)</td><td>Bland; mild hematuria, pyuria late</td></tr>
+      <tr><td><strong>Imaging</strong></td><td>Normal kidneys</td><td>Variable</td><td>Hydronephrosis on ultrasound</td></tr>
+    </table>
+    <div class="hy-box info" style="margin-top:10px">
+      <strong>Exception to low FENa (&lt;1%) in prerenal:</strong>
+      Hyperchloremic metabolic alkalosis → Cl⁻ conserved, Na⁺ excreted with HCO₃⁻ → Na⁺ may be falsely elevated. Use FEUrea (&lt;35%) instead.
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Nephritic vs Nephrotic Syndrome <span class="badge badge-hy">High Yield</span></div>
+      <table class="hy-table">
+        <tr><th></th><th>Nephritic</th><th>Nephrotic</th></tr>
+        <tr><td><strong>Proteinuria</strong></td><td>&lt;3.5 g/day (sub-nephrotic)</td><td><strong>&gt;3.5 g/day</strong></td></tr>
+        <tr><td><strong>Hematuria</strong></td><td>Yes — RBC casts ⭐</td><td>No (or minimal)</td></tr>
+        <tr><td><strong>HTN</strong></td><td>Yes (Na⁺ & water retention)</td><td>May occur</td></tr>
+        <tr><td><strong>Albumin</strong></td><td>Normal or mildly ↓</td><td><strong>&lt;3.5 g/dL (hypoalbuminemia)</strong></td></tr>
+        <tr><td><strong>Lipids</strong></td><td>Normal</td><td>↑ LDL, ↑ cholesterol, lipiduria</td></tr>
+        <tr><td><strong>Edema</strong></td><td>Volume overload (dependent)</td><td>Generalized — periorbital, pitting</td></tr>
+        <tr><td><strong>Urine Sediment</strong></td><td>RBC casts, WBC, cellular casts</td><td>Fatty casts, oval fat bodies, Maltese crosses</td></tr>
+        <tr><td><strong>Classic Causes</strong></td><td>PIGN, IgA nephropathy, RPGN, SLE, HBV/HCV</td><td>MCD (children), FSGS, Membranous, Diabetic nephropathy (adults)</td></tr>
+        <tr><td><strong>Hallmark Lab</strong></td><td>Low C3 (PIGN, SLE, cryo). Normal C3 (ANCA, anti-GBM, IgA)</td><td>Hypoalbuminemia + Hyperlipidemia + Heavy proteinuria</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Major Nephrotic Syndrome Causes</div>
+      <table class="hy-table amber-header">
+        <tr><th>Disease</th><th>Key Features</th><th>Buzzword</th></tr>
+        <tr><td><strong>Minimal Change Disease (MCD)</strong></td><td>Common in children; abrupt onset; post-infection/allergy/vaccine; podocytopathy</td><td>Foot process effacement on EM</td></tr>
+        <tr><td><strong>FSGS</strong></td><td>Primary or secondary (obesity, sickle cell, remnant kidney). Collapsing variant = HIVAN</td><td>Often therapy-resistant</td></tr>
+        <tr><td><strong>Membranous GN</strong></td><td>Anti-PLA2R Ab ~70%. Secondary: SLE, NSAIDs, gold, HBV, solid tumors. High RVT risk.</td><td>Anti-PLA2R + granular deposits</td></tr>
+        <tr><td><strong>Diabetic Nephropathy</strong></td><td>Most common NS cause in adults. Large kidneys. Associated with retinopathy.</td><td>Kimmelstiel-Wilson nodules</td></tr>
+        <tr><td><strong>Amyloidosis</strong></td><td>Fanconi's syndrome + nephrogenic DI + RTA</td><td>Congo red staining, apple-green birefringence</td></tr>
+      </table>
+
+      <div class="hy-box danger" style="margin-top:10px">
+        <strong>Nephrotic Syndrome Complications</strong>
+        Hypercoagulability (↓ AT-III, plasminogen; ↑ fibrinogen) → DVT, PE, Renal vein thrombosis (esp. Membranous). Infection (↓ IgG). Malnutrition.
+      </div>
+
+      <div class="hy-box info" style="margin-top:8px">
+        <strong>Muehrcke's Lines</strong>
+        White parallel lines on nails = rapid/severe hypoalbuminemia → classic NS finding
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">RPGN — Etiologic Classification <span class="badge badge-hy">High Yield</span></div>
+    <table class="hy-table lavender-header">
+      <tr><th>Type</th><th>Mechanism</th><th>Immunofluorescence</th><th>Key Examples</th><th>Serology</th></tr>
+      <tr>
+        <td><strong>Type I — Anti-GBM</strong></td>
+        <td>Antibodies against glomerular basement membrane</td>
+        <td>Linear IgG deposits</td>
+        <td>Goodpasture's syndrome (renal + pulmonary hemorrhage)</td>
+        <td>Anti-GBM antibodies (+)</td>
+      </tr>
+      <tr>
+        <td><strong>Type II — Immune Complex</strong></td>
+        <td>Complement-mediated immune complex deposition</td>
+        <td>Granular deposits</td>
+        <td>SLE (low C3, C4); Post-strep GN (low C3); Cryoglobulinemia (low C4); IgA/HSP (normal complement)</td>
+        <td>ANA, dsDNA, cryoglobulins, ASLO</td>
+      </tr>
+      <tr>
+        <td><strong>Type III — Pauci-immune (ANCA)</strong></td>
+        <td>Small vessel vasculitis, no immune deposits</td>
+        <td>No deposits</td>
+        <td>Granulomatosis with polyangiitis (c-ANCA/PR3); Microscopic polyangiitis (p-ANCA/MPO); Eosinophilic GPA (Churg-Strauss)</td>
+        <td>ANCA (+)</td>
+      </tr>
+    </table>
+    <div class="hy-box warn" style="margin-top:8px">
+      <strong>Management</strong>
+      Urgent! Corticosteroids + Cyclophosphamide. Plasmapheresis for anti-GBM (removes antibodies) or severe ANCA + pulmonary hemorrhage. Renal biopsy = gold standard (shows crescents in Bowman's space).
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Hematuria Interpretation <span class="badge badge-dx">Diagnosis</span></div>
+    <div class="grid-2">
+      <div>
+        <table class="hy-table rose-header">
+          <tr><th>Finding</th><th>Suggests</th></tr>
+          <tr><td>Dysmorphic RBCs (acanthocytes) + RBC casts</td><td>Glomerulonephritis (upper tract) ⭐</td></tr>
+          <tr><td>Isomorphic (normal) RBCs, no casts</td><td>Non-glomerular (lower tract)</td></tr>
+          <tr><td>Hematuria + dysmorphic RBCs + RBC casts + proteinuria &gt;500 mg/day</td><td>Virtually diagnostic of GN ⭐</td></tr>
+          <tr><td>Painless gross hematuria + isomorphic RBCs</td><td>Urogenital malignancy until proven otherwise (esp. &gt;40 y/o)</td></tr>
+          <tr><td>Gross hematuria with clots</td><td>Lower tract / bladder source</td></tr>
+          <tr><td>Hematuria + pyuria + bacteriuria</td><td>UTI</td></tr>
+          <tr><td>Flank pain + hematuria + hypertension</td><td>Occlusive vascular event (embolus, thrombosis)</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="hy-box danger">
+          <strong>Persistent Hematuria Definition</strong>
+          3 RBCs/HPF on 3 urinalyses, OR single UA with &gt;100 RBCs, OR gross hematuria
+        </div>
+        <div class="hy-box warn">
+          <strong>Patients &gt;40 y/o with NEW hematuria</strong>
+          Requires urologic evaluation with cystoscopy
+        </div>
+        <div class="hy-box info">
+          <strong>Post-strep GN Hallmark</strong>
+          Low C3 complement. Presents 10 days–3 weeks after strep pharyngitis or impetigo. Cola-colored urine, periorbital edema, HTN.
+        </div>
+        <div class="hy-box success">
+          <strong>IgA Nephropathy vs PIGN</strong>
+          IgA: NORMAL C3; synpharyngitic (concurrent with URI); Asians more common. PIGN: LOW C3; post-infectious (10d–3wk delay).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Chronic Renal Syndromes — High-Yield Differentials <span class="badge badge-hy">High Yield</span></div>
+    <table class="hy-table sage-header">
+      <tr><th>Syndrome</th><th>Key Features</th><th>Differentiating Point</th></tr>
+      <tr><td><strong>Fanconi's Syndrome</strong></td><td>↓K, ↓P, proximal RTA, hypokalemic acidosis, glycosuria, aminoaciduria, phosphaturia</td><td>Glucose loss = distinguishes from late RTA (no glucose loss)</td></tr>
+      <tr><td><strong>Bartter's Syndrome</strong></td><td>Hypokalemic alkalosis, volume depletion, hypercalciuria, cannot concentrate urine</td><td>Like chronic loop diuretic use; loss of function NKCC2</td></tr>
+      <tr><td><strong>Gitelman's Syndrome</strong></td><td>Hypokalemic metabolic alkalosis, <em>hypo</em>calciuria, preserved concentrating ability</td><td>Like chronic thiazide use; loss of function NCC</td></tr>
+      <tr><td><strong>Nephrogenic DI</strong></td><td>Polyuria, insensitivity to ADH (↑ AVP but no response), defects in K⁺/H⁺ secretion</td><td>Distinguish from central DI: poor DDAVP response; ↑ copeptin</td></tr>
+      <tr><td><strong>Type 4 RTA (Hyporenin-Hypoaldo)</strong></td><td>Hyperkalemia + metabolic acidosis. DM, amyloidosis, Addison's, obstruction</td><td>Hyperkalemia with acidosis — opposite of most other RTAs</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ UTI ═══ -->
+<div id="tab-uti" class="tab-content">
+  <div class="section-title">Flank Pain, Dysuria & UTI</div>
+  <div class="section-subtitle">Most common pathogen: E. coli (>80% of uncomplicated UTI)</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Types of UTI <span class="badge badge-hy">High Yield</span></div>
+      <table class="hy-table teal-header">
+        <tr><th>Type</th><th>Location</th><th>Classic Symptoms</th></tr>
+        <tr><td><strong>Urethritis</strong></td><td>Urethra</td><td>Burning with urination, urethral discharge</td></tr>
+        <tr><td><strong>Cystitis</strong></td><td>Bladder</td><td>Pelvic pressure, suprapubic pain/tenderness, dysuria, frequency, urgency, hematuria</td></tr>
+        <tr><td><strong>Pyelonephritis</strong></td><td>Kidney (renal parenchyma)</td><td>Fever, flank pain, CVA tenderness, N/V, chills + lower UTI symptoms (urgency, dysuria, frequency)</td></tr>
+        <tr><td><strong>Prostatitis</strong> (men)</td><td>Prostate</td><td>Chronic reservoir; risk for recurrent UTIs in men</td></tr>
+      </table>
+
+      <div class="hy-box warn" style="margin-top:10px">
+        <strong>Chronic/Recurrent Bladder Pain — think:</strong>
+        LUT stones · Malignancy · Urethral diverticulum · TB cystitis · Radiation cystitis · BPH · Neurogenic bladder · Urogenital prolapse → If absent: Interstitial Cystitis / Bladder Pain Syndrome (IC/BPS)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">E. coli Virulence — Mannose-Sensitive vs Resistant <span class="badge badge-hy">High Yield</span></div>
+      <table class="hy-table rose-header">
+        <tr><th></th><th>Type 1 (Mannose-Sensitive)</th><th>Type P (Mannose-Resistant)</th></tr>
+        <tr><td><strong>Pili</strong></td><td>Type 1 fimbriae</td><td>P-fimbriae (attach to Galα(1-4)Gal receptors)</td></tr>
+        <tr><td><strong>Defense</strong></td><td>Uromodulin (Tamm-Horsfall protein) blocks binding → bacteria washed out in urine</td><td>Binds urothelial cells despite defense mechanisms</td></tr>
+        <tr><td><strong>Virulence</strong></td><td>Less virulent; causes asymptomatic bacteriuria</td><td>Virulent! — causes symptomatic UTI, pyelonephritis</td></tr>
+        <tr><td><strong>Special toxin</strong></td><td>—</td><td>α-Hemolysin: destroys urothelial cells → ↑ virulence; can cause hemolytic anemia</td></tr>
+        <tr><td><strong>Other factors</strong></td><td>—</td><td>Iron-sequestration system (aerobactin), mannose-resistance</td></tr>
+        <tr><td><strong>Treatment of bacteriuria</strong></td><td>No treatment needed. Water therapy → ↑ Uromodulin → flushes bacteria</td><td>Requires antibiotics</td></tr>
+      </table>
+
+      <div class="hy-box info" style="margin-top:10px">
+        <strong>Uromodulin (Tamm-Horsfall Protein)</strong>
+        Normal glycoprotein generated by kidneys. Binds type 1 fimbriae → prevents E. coli attachment to M-receptors of urothelial cells → bacteria washed out in urine.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">UTI Risk Factors</div>
+      <table class="hy-table amber-header">
+        <tr><th>Factor</th><th>Women</th><th>Men</th></tr>
+        <tr><td>Shared</td><td colspan="2" style="text-align:center">Urinary tract instrumentation · DM · Immunosuppression · Urologic abnormalities</td></tr>
+        <tr><td>Unique</td><td>History of UTI, Sexual intercourse, Pregnancy, Postmenopausal status, Short urethra, Proximity to perineal flora</td><td>Recurrent UTI (complicated), Anal-insertive intercourse, Lack of circumcision, Prostatitis as reservoir</td></tr>
+      </table>
+      <div class="hy-box info" style="margin-top:10px">
+        <strong>Prevalence facts</strong>
+        Women: Up to 60% have ≥1 episode cystitis lifetime. Peak incidence 18–24 y/o sexually active. Men: &lt;0.1% — usually complicated (further workup needed!).
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">UTI Diagnosis <span class="badge badge-dx">Diagnosis</span></div>
+      <table class="hy-table sage-header">
+        <tr><th>Test</th><th>Criteria / Notes</th></tr>
+        <tr><td><strong>Pyuria (presumptive)</strong></td><td>10 WBC/μL (counting chamber) or 5–10 WBC/HPF (centrifuged sample)</td></tr>
+        <tr><td><strong>Dipstick – Leukocyte esterase</strong></td><td>Sensitivity 75–96%; Specificity 94–98%. Detects even lysed PMNs.</td></tr>
+        <tr><td><strong>Dipstick – Nitrites</strong></td><td>Indicates gram-negative bacteria converting nitrates to nitrites</td></tr>
+        <tr><td><strong>Urine culture</strong> ⭐ Gold standard</td><td>Women: &gt;10⁵ bacteria/mL; Men: &gt;10³ bacteria/mL</td></tr>
+        <tr><td><strong>Gram stain (uncentrifuged)</strong></td><td>1 organism/microscopic field ≈ 10⁵ organisms/mL</td></tr>
+        <tr><td><strong>Midstream sample</strong></td><td>Vaginal/penile skin must NOT touch it</td></tr>
+      </table>
+      <div class="hy-box warn" style="margin-top:10px">
+        <strong>Microscopic Hematuria + UTI</strong>
+        If positive for UTI → treat first. Investigate underlying cause of hematuria only if it PERSISTS after treating the infection.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Imaging Indications for UTI <span class="badge badge-dx">Diagnosis</span></div>
+    <div class="hy-box danger">
+      <strong>NOT everyone with fever, dysuria, and bladder pain needs imaging!</strong>
+    </div>
+    <div class="grid-2">
+      <table class="hy-table lavender-header">
+        <tr><th>Indication for Imaging</th></tr>
+        <tr><td>Complicated pyelonephritis</td></tr>
+        <tr><td>Suspicion of structural urologic abnormality</td></tr>
+        <tr><td>Doubt in diagnosis requiring confirmation</td></tr>
+        <tr><td>Unusually severe illness</td></tr>
+        <tr><td>Immunocompromised patient</td></tr>
+        <tr><td>Failure to improve after appropriate antibiotics (esp. men with recurrent infections)</td></tr>
+      </table>
+      <table class="hy-table teal-header">
+        <tr><th>Modality</th><th>Detects</th></tr>
+        <tr><td>Plain Film / KUB</td><td>Calculi, Calcification, Soft tissue masses</td></tr>
+        <tr><td>KUB Ultrasound</td><td>Kidney, Ureter, Bladder structure</td></tr>
+        <tr><td>CT Scan (non-contrast)</td><td>Intrarenal / Perinephric abscess — gold standard for stones</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ ALGORITHMS ═══ -->
+<div id="tab-algorithms" class="tab-content">
+  <div class="section-title">Diagnostic Algorithms & Flowcharts</div>
+  <div class="section-subtitle">Quick-reference decision trees for exam scenarios</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Approach to Hyponatremia</div>
+      <div class="flowchart">
+        <div class="flow-node start">Hyponatremia (Na⁺ &lt;135 mM)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node action">Check Serum Osmolality<br><small>Exclude pseudohyponatremia (normal/↑ Osm)</small></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node decision">Assess Volume Status</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-branch">
+            <div class="flow-label">Hypovolemic</div>
+            <div class="flow-node action">Check Urine Na⁺</div>
+            <div class="flow-row">
+              <div class="flow-branch">
+                <div class="flow-label">&lt;20 mM</div>
+                <div class="flow-node result">GI/Skin losses<br>(Vomiting, Diarrhea)</div>
+              </div>
+              <div class="flow-branch">
+                <div class="flow-label">&gt;20 mM</div>
+                <div class="flow-node result">Renal losses<br>(Diuretics, Cerebral salt wasting, Hypoaldo)</div>
+              </div>
+            </div>
+          </div>
+          <div class="flow-branch">
+            <div class="flow-label">Euvolemic</div>
+            <div class="flow-node result">UNa &gt;20 mM<br>→ SIAD, Hypothyroidism<br>Secondary adrenal insufficiency</div>
+          </div>
+          <div class="flow-branch">
+            <div class="flow-label">Hypervolemic</div>
+            <div class="flow-row">
+              <div class="flow-branch">
+                <div class="flow-label">&gt;20 mM</div>
+                <div class="flow-node result">Renal Failure (AKI/CKD)</div>
+              </div>
+              <div class="flow-branch">
+                <div class="flow-label">&lt;20 mM</div>
+                <div class="flow-node result">CHF, Cirrhosis<br>Nephrotic Syndrome</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Approach to Hypernatremia</div>
+      <div class="flowchart">
+        <div class="flow-node start">Hypernatremia (Na⁺ &gt;145 mM)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node action">Assess ECF Volume</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-row">
+          <div class="flow-branch">
+            <div class="flow-label">Increased ECF</div>
+            <div class="flow-node result">Hypertonic NaCl/NaHCO₃ administration<br>(Iatrogenic)</div>
+          </div>
+          <div class="flow-branch">
+            <div class="flow-label">Normal ECF</div>
+            <div class="flow-node decision">Min. volume of concentrated urine?</div>
+            <div class="flow-row">
+              <div class="flow-branch">
+                <div class="flow-label">YES</div>
+                <div class="flow-node result">Insensible/GI/Renal<br>extrarenal water loss</div>
+              </div>
+              <div class="flow-branch">
+                <div class="flow-label">NO → Urine Osm excretion &gt;750?</div>
+                <div class="flow-row">
+                  <div class="flow-branch">
+                    <div class="flow-label">YES</div>
+                    <div class="flow-node result">Osmotic diuresis<br>(Glucose, Urea, Mannitol)</div>
+                  </div>
+                  <div class="flow-branch">
+                    <div class="flow-label">NO → Give DDAVP</div>
+                    <div class="flow-row">
+                      <div class="flow-branch">
+                        <div class="flow-label">Urine Osm ↑</div>
+                        <div class="flow-node end">Central DI<br>(↓ AVP)</div>
+                      </div>
+                      <div class="flow-branch">
+                        <div class="flow-label">Urine Osm unchanged</div>
+                        <div class="flow-node result">Nephrogenic DI<br>(↑ AVP, resistant)</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Approach to Hypokalemia</div>
+      <div class="flowchart">
+        <div class="flow-node start">Hypokalemia (K⁺ &lt;3.5 mM)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node decision">Emergency? (K⁺ &lt;2.5 or arrhythmia?)</div>
+        <div class="flow-row">
+          <div class="flow-branch">
+            <div class="flow-label">YES</div>
+            <div class="flow-node end">Treat immediately<br>IV KCl + cardiac monitoring</div>
+          </div>
+          <div class="flow-branch">
+            <div class="flow-label">NO</div>
+            <div class="flow-node decision">Evidence of transcellular shift?<br>(Insulin, β₂-agonists, alkalosis, thyrotoxicosis)</div>
+            <div class="flow-row">
+              <div class="flow-branch">
+                <div class="flow-label">YES</div>
+                <div class="flow-node result">Treat underlying cause<br>Correct shift</div>
+              </div>
+              <div class="flow-branch">
+                <div class="flow-label">NO</div>
+                <div class="flow-node action">Check Urine K⁺</div>
+                <div class="flow-row">
+                  <div class="flow-branch">
+                    <div class="flow-label">&lt;15 mmol/day</div>
+                    <div class="flow-node result">Extrarenal loss<br>(Diarrhea, sweating, vomiting)</div>
+                  </div>
+                  <div class="flow-branch">
+                    <div class="flow-label">&gt;15 mmol/day</div>
+                    <div class="flow-node result">Renal loss<br>Check BP + Acid-Base<br>(Diuretics, Hyperaldo, Tubular disorders)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Approach to Hyperkalemia</div>
+      <div class="flowchart">
+        <div class="flow-node start">Hyperkalemia (K⁺ &gt;5.5 mM)</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node decision">K⁺ ≥6.0 mM OR ECG changes?</div>
+        <div class="flow-row">
+          <div class="flow-branch">
+            <div class="flow-label">YES → EMERGENCY</div>
+            <div class="flow-node action">1. Ca gluconate IV<br>2. Insulin + D50W<br>3. Albuterol (if available)<br>4. NaHCO₃ (if acidosis)</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node end">Remove K⁺:<br>Hemodialysis ⭐ or Patiromer or SPS</div>
+          </div>
+          <div class="flow-branch">
+            <div class="flow-label">NO (K⁺ 5.5–6.0)</div>
+            <div class="flow-node action">Comprehensive workup:<br>H&amp;P, Meds, Renal function, TTKG</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node decision">Pseudohyperkalemia?<br>Recheck properly collected sample</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node result">Treat underlying cause:<br>Stop offending drugs<br>Dietary K⁺ restriction<br>Correct hypoaldosteronism</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Approach to Azotemia (AKI)</div>
+    <div class="flowchart">
+      <div class="flow-node start">Azotemia: ↑ BUN + Creatinine</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node action">Urinalysis + Renal Ultrasound</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-row">
+        <div class="flow-branch">
+          <div class="flow-label">Hydronephrosis on US</div>
+          <div class="flow-node result">POSTRENAL<br>Relieve obstruction<br>(Catheter, Stent)</div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-label">Normal US</div>
+          <div class="flow-node decision">Urine Na⁺, Osmolality, FENa</div>
+          <div class="flow-row">
+            <div class="flow-branch">
+              <div class="flow-label">FENa &lt;1%<br>UNa &lt;20<br>UOsm &gt;500</div>
+              <div class="flow-node result">PRERENAL<br>Volume replete<br>Treat underlying cause</div>
+            </div>
+            <div class="flow-branch">
+              <div class="flow-label">FENa &gt;2%<br>UNa &gt;40<br>UOsm &lt;350<br>Muddy brown casts</div>
+              <div class="flow-node result">INTRINSIC RENAL<br>ATN most common<br>→ Consider renal biopsy if unclear</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hy-box info" style="margin-top:10px">
+      <strong>Prerenal → ATN Continuum</strong>
+      Prolonged prerenal hypovolemia → tubular ischemia → ATN. Once ATN: FENa &gt;2%, isosthenuric urine, muddy brown casts.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Approach to Hematuria</div>
+    <div class="flowchart">
+      <div class="flow-node start">Hematuria (2–5 RBCs/HPF)</div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-node decision">Proteinuria &gt;500 mg/24h OR Dysmorphic RBCs OR RBC casts?</div>
+      <div class="flow-row">
+        <div class="flow-branch">
+          <div class="flow-label">YES — Upper Tract / Glomerular</div>
+          <div class="flow-node action">Serologic workup:<br>C3, C4, ANA, ANCA, Anti-GBM, ASLO, Cryoglobulins, HBV/HCV</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node end">Renal Biopsy if indicated</div>
+        </div>
+        <div class="flow-branch">
+          <div class="flow-label">NO — Lower Tract / Non-glomerular</div>
+          <div class="flow-node action">Pyuria + WBC casts?<br>→ Urine culture (UTI/pyelonephritis)</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node action">Ultrasound + CT if indicated<br>(Stones, mass, cyst)</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node end">Cystoscopy if &gt;40y/o or suspicion of malignancy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ MCQ ═══ -->
+<div id="tab-mcq" class="tab-content">
+  <div class="section-title">MCQ Practice Questions</div>
+  <div class="section-subtitle">Click "Show Answer" to reveal explanation</div>
+
+  <!-- Q1 -->
+  <div class="mcq-card">
+    <div class="mcq-q"><span class="mcq-num">Q1</span> A 55-year-old man with advanced cirrhosis presents with ascites, peripheral edema, and Na⁺ = 126 mEq/L. His urine Na⁺ = 7 mEq/L and urine Osm = 490 mOsm/kg. Which best explains his hyponatremia?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">A</span> Primary renal Na⁺ wasting from diuretics</div>
+      <div class="mcq-opt" onclick="selectOpt(this, true)"><span class="mcq-opt-letter">B</span> Arterial underfilling from splanchnic vasodilation → RAAS + AVP → water retention</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">C</span> Low solute intake (beer potomania)</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">D</span> SIAD from hepatic AVP production</div>
+    </div>
+    <button class="mcq-reveal-btn" onclick="revealExpl(this)">Show Answer</button>
+    <div class="mcq-explanation">
+      <strong>Answer: B.</strong> Cirrhosis causes portal HTN → splanchnic vasodilation → ↓ effective arterial volume (despite total body fluid overload) → RAAS + SNS + AVP activation → Na⁺ and water retention. Low UNa⁺ (&lt;10 mEq/L) confirms sodium-avid state. High urine Osm confirms AVP-mediated water retention. This is hypervolemic hyponatremia.
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="mcq-card">
+    <div class="mcq-q"><span class="mcq-num">Q2</span> A 68-year-old woman with hyponatremia (Na⁺ = 118 mM, chronic) is started on hypertonic saline. After 12 hours, her Na⁺ is 132 mM (+14 mM). What is the MOST important next step?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">A</span> Continue hypertonic saline at same rate to normalize sodium</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">B</span> Switch to isotonic saline only</div>
+      <div class="mcq-opt" onclick="selectOpt(this, true)"><span class="mcq-opt-letter">C</span> Give desmopressin + free water (D5W) to lower Na⁺ back</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">D</span> Start furosemide to promote diuresis</div>
+    </div>
+    <button class="mcq-reveal-btn" onclick="revealExpl(this)">Show Answer</button>
+    <div class="mcq-explanation">
+      <strong>Answer: C.</strong> The Na⁺ was overcorrected — 14 mM in 12 hours exceeds the safe limit of 8–10 mM/24h. Overcorrection of chronic hyponatremia → Osmotic Demyelination Syndrome (ODS). The correct action is to REVERSE the overcorrection: give DDAVP (AVP agonist to retain water) + free water (IV D5W) to bring Na⁺ back down to the safe range.
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="mcq-card">
+    <div class="mcq-q"><span class="mcq-num">Q3</span> A patient with hyperkalemia (K⁺ = 6.8 mM) and peaked T waves on ECG receives calcium gluconate. Which statement best describes the mechanism?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">A</span> Calcium shifts K⁺ into cells, lowering plasma K⁺</div>
+      <div class="mcq-opt" onclick="selectOpt(this, true)"><span class="mcq-opt-letter">B</span> Calcium raises the action potential threshold, reducing cardiac excitability without changing plasma K⁺</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">C</span> Calcium promotes renal K⁺ excretion</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">D</span> Calcium blocks ROMK channels, preventing K⁺ secretion</div>
+    </div>
+    <button class="mcq-reveal-btn" onclick="revealExpl(this)">Show Answer</button>
+    <div class="mcq-explanation">
+      <strong>Answer: B.</strong> Calcium gluconate is cardiac PROTECTION only — it does NOT lower serum K⁺. It works by raising the action potential threshold, which restores the difference between resting and threshold potential, reversing the depolarization blockade. Additional steps (insulin + glucose, albuterol) are needed to actually redistribute K⁺ into cells, and removal (hemodialysis) eliminates K⁺ from the body.
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="mcq-card">
+    <div class="mcq-q"><span class="mcq-num">Q4</span> A 42-year-old man with hypertension treated with hydrochlorothiazide presents with K⁺ = 2.7 mM and Mg²⁺ = 0.5 mM. KCl supplementation for 3 days has not improved his hypokalemia. What is the most likely reason?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">A</span> Insufficient KCl dose</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">B</span> Ongoing thiazide-induced renal K⁺ wasting</div>
+      <div class="mcq-opt" onclick="selectOpt(this, true)"><span class="mcq-opt-letter">C</span> Hypomagnesemia impairing cellular K⁺ uptake and enhancing renal K⁺ secretion</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">D</span> Secondary hyperaldosteronism from volume depletion</div>
+    </div>
+    <button class="mcq-reveal-btn" onclick="revealExpl(this)">Show Answer</button>
+    <div class="mcq-explanation">
+      <strong>Answer: C.</strong> Hypomagnesemia causes treatment-resistant hypokalemia by two mechanisms: (1) ↓ intracellular Mg²⁺ reduces the Mg²⁺-dependent intracellular block of K⁺ efflux through ROMK channels → exaggerated renal K⁺ secretion; (2) ↓ cellular K⁺ uptake. You CANNOT correct K⁺ without first correcting Mg²⁺. Administer oral or IV Mg²⁺ repletion simultaneously.
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="mcq-card">
+    <div class="mcq-q"><span class="mcq-num">Q5</span> A 14-year-old boy presents with cola-colored urine, periorbital edema, and HTN after strep throat 2 weeks ago. C3 is low, C4 is normal. Which is the MOST likely diagnosis?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">A</span> IgA nephropathy</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">B</span> Goodpasture's syndrome</div>
+      <div class="mcq-opt" onclick="selectOpt(this, true)"><span class="mcq-opt-letter">C</span> Post-infectious glomerulonephritis (PIGN)</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">D</span> SLE nephritis</div>
+    </div>
+    <button class="mcq-reveal-btn" onclick="revealExpl(this)">Show Answer</button>
+    <div class="mcq-explanation">
+      <strong>Answer: C.</strong> Classic PIGN: 10 days–3 weeks after streptococcal pharyngitis or impetigo → nephritic syndrome (hematuria, edema, HTN, azotemia) + LOW C3 (complement-mediated immune complex response), C4 usually NORMAL (alternative pathway activation). IgA nephropathy occurs synpharyngitically (concurrent with URI) and has NORMAL complement. SLE would have both low C3 and C4.
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="mcq-card">
+    <div class="mcq-q"><span class="mcq-num">Q6</span> A 72-year-old woman with Na⁺ = 158 mM, low urine output, and Osm = 312 mOsm/kg is given DDAVP. Her urine Osm rises from 180 to 280 mOsm/kg (↑ &lt;50%). What is the diagnosis?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">A</span> Central Diabetes Insipidus</div>
+      <div class="mcq-opt" onclick="selectOpt(this, true)"><span class="mcq-opt-letter">B</span> Nephrogenic Diabetes Insipidus</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">C</span> Primary polydipsia</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">D</span> Osmotic diuresis</div>
+    </div>
+    <button class="mcq-reveal-btn" onclick="revealExpl(this)">Show Answer</button>
+    <div class="mcq-explanation">
+      <strong>Answer: B.</strong> Nephrogenic DI: kidney is RESISTANT to AVP. Endogenous AVP and copeptin are HIGH, but kidneys cannot respond. DDAVP response: &lt;50% increase in urine Osm or &lt;150 mOsm/kg rise from baseline = NEPHROGENIC. Central DI: ↓ AVP and copeptin; GOOD response to DDAVP (Urine Osm ↑ &gt;50%, often &gt;800 mOsm/kg). Common causes of NDI: lithium, hypercalcemia, hypokalemia, chronic obstruction.
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="mcq-card">
+    <div class="mcq-q"><span class="mcq-num">Q7</span> A 60-year-old woman with 15 years of poorly controlled DM presents with progressive facial and leg edema, frothy urine, and creatinine = 1.8 mg/dL. Urinalysis shows 4+ protein, few RBCs, no casts. Serum albumin = 2.1 g/dL. What is the urinary cast most likely to be found?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">A</span> RBC cast</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">B</span> WBC cast</div>
+      <div class="mcq-opt" onclick="selectOpt(this, true)"><span class="mcq-opt-letter">C</span> Fatty cast (oval fat bodies, Maltese crosses)</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">D</span> Muddy brown cast</div>
+    </div>
+    <button class="mcq-reveal-btn" onclick="revealExpl(this)">Show Answer</button>
+    <div class="mcq-explanation">
+      <strong>Answer: C.</strong> This is Nephrotic Syndrome from Diabetic Nephropathy — the most common cause of NS in adults. Key features: massive proteinuria (&gt;3.5 g/day), hypoalbuminemia, hyperlipidemia, edema. The hallmark urinary finding is fatty casts, oval fat bodies, and Maltese crosses under polarized light (due to lipiduria from hyperlipidemia + protein loss). RBC casts → GN; WBC casts → pyelonephritis/AIN; Muddy brown → ATN.
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="mcq-card">
+    <div class="mcq-q"><span class="mcq-num">Q8</span> A 29-year-old woman presents with dysuria, urgency, and suprapubic pain for 2 days. Temperature 37.2°C. No CVA tenderness. Urinalysis: 15 WBC/HPF, 3+ nitrites, positive leukocyte esterase, culture pending. What is the BEST initial management?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">A</span> Renal ultrasound to rule out pyelonephritis</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">B</span> IV antibiotics and hospitalization</div>
+      <div class="mcq-opt" onclick="selectOpt(this, true)"><span class="mcq-opt-letter">C</span> Empiric oral antibiotics for uncomplicated cystitis</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">D</span> CT abdomen/pelvis to exclude structural abnormality</div>
+    </div>
+    <button class="mcq-reveal-btn" onclick="revealExpl(this)">Show Answer</button>
+    <div class="mcq-explanation">
+      <strong>Answer: C.</strong> This is uncomplicated acute bacterial cystitis — symptoms limited to lower urinary tract, afebrile, no CVA tenderness (ruling out pyelonephritis). Imaging is NOT routinely indicated for uncomplicated UTI. Treatment is empiric oral antibiotics (nitrofurantoin, trimethoprim-sulfamethoxazole, or fosfomycin). Indications for imaging: complicated pyelonephritis, structural abnormality, immunocompromised, severe illness, failure to improve.
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="mcq-card">
+    <div class="mcq-q"><span class="mcq-num">Q9</span> A 79-year-old woman in septic shock develops AKI with only 20 mL urine in 6 hours. Urine is amber-brown and hazy. CBC shows leukocytosis. Which urinary sediment finding is MOST expected?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">A</span> RBC casts</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">B</span> WBC casts</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">C</span> Fatty casts</div>
+      <div class="mcq-opt" onclick="selectOpt(this, true)"><span class="mcq-opt-letter">D</span> Muddy brown (coarse granular) casts</div>
+    </div>
+    <button class="mcq-reveal-btn" onclick="revealExpl(this)">Show Answer</button>
+    <div class="mcq-explanation">
+      <strong>Answer: D.</strong> This is Acute Tubular Necrosis (ATN) from ischemia (septic shock → hypoperfusion → tubular injury). ATN = Intrinsic renal AKI. Classic finding: muddy brown casts (= coarse granular casts from sloughed tubular epithelial cells). FENa &gt;2%, urine Osm &lt;350 (isosthenuric), UNa &gt;40. RBC casts → GN; WBC casts → pyelonephritis/AIN; Fatty casts → nephrotic syndrome.
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="mcq-card">
+    <div class="mcq-q"><span class="mcq-num">Q10</span> A patient receiving an antibiotic for cellulitis develops sudden ↑ creatinine, fever, rash, and eosinophilia 10 days into therapy. Urinalysis shows sterile pyuria, WBC casts, and mild proteinuria. What is the MOST likely diagnosis?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">A</span> Acute Tubular Necrosis</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">B</span> Post-infectious glomerulonephritis</div>
+      <div class="mcq-opt" onclick="selectOpt(this, true)"><span class="mcq-opt-letter">C</span> Acute Interstitial Nephritis (AIN)</div>
+      <div class="mcq-opt" onclick="selectOpt(this, false)"><span class="mcq-opt-letter">D</span> IgA nephropathy</div>
+    </div>
+    <button class="mcq-reveal-btn" onclick="revealExpl(this)">Show Answer</button>
+    <div class="mcq-explanation">
+      <strong>Answer: C.</strong> Classic AIN triad: Fever + Rash + Eosinophilia (not always complete). Onset 1 day–2 weeks after drug exposure. Most common cause: drugs (penicillins, fluoroquinolones, NSAIDs, PPIs). Key findings: sterile pyuria, WBC casts, eosinophiluria (Hansel's stain), sub-nephrotic proteinuria. Treatment: STOP the offending drug; corticosteroids if not improving. ATN lacks the systemic hypersensitivity features and has muddy brown casts.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════ BUZZWORDS ═══ -->
+<div id="tab-buzzwords" class="tab-content">
+  <div class="section-title">Buzzwords & High-Yield Summary</div>
+  <div class="section-subtitle">Key associations for quick recall — the "if you see this, think that" table</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Electrolyte Buzzwords</div>
+      <div class="buzzword-grid">
+        <div class="buzzword-card">
+          <div class="buzzword-term">Beer Potomania</div>
+          <div class="buzzword-def">Hyponatremia from very low solute intake (beer = low protein/salt). Low urine Osm (&lt;100–200). High ODS risk.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Osmotic Demyelination (ODS)</div>
+          <div class="buzzword-def">Rapid correction of chronic hyponatremia &gt;8–10 mM/24h → pontine myelinolysis → "locked-in" syndrome</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Sine Wave Pattern</div>
+          <div class="buzzword-def">Severe hyperkalemia (&gt;8 mM) ECG finding → pre-cardiac arrest. Immediate emergency.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Peaked T-waves</div>
+          <div class="buzzword-def">First ECG change in hyperkalemia (5.5–6.5 mM). Tall, narrow, symmetric.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Treatment-Resistant Hypokalemia</div>
+          <div class="buzzword-def">Think hypomagnesemia! Cannot correct K⁺ without correcting Mg²⁺.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Adipsic DI</div>
+          <div class="buzzword-def">↓ Thirst + ↓ AVP (hypothalamic damage). Hyperosmolality without thirst response.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Thyrotoxic Periodic Paralysis</div>
+          <div class="buzzword-def">Hypokalemia + weakness (1–6 AM). Asians/Hispanics. ↑ Na⁺/K⁺-ATPase → K⁺ into cells.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Patiromer</div>
+          <div class="buzzword-def">Novel K⁺ binder. Exchanges Ca²⁺ for K⁺ in colon. NO intestinal necrosis risk (unlike SPS/Kayexalate).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Renal Disease Buzzwords</div>
+      <div class="buzzword-grid">
+        <div class="buzzword-card">
+          <div class="buzzword-term">RBC Cast</div>
+          <div class="buzzword-def">Pathognomonic for glomerulonephritis. ALWAYS means glomerular disease.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Muddy Brown Cast</div>
+          <div class="buzzword-def">ATN (intrinsic AKI). From sloughed tubular epithelial cells. Isosthenuric urine. FENa &gt;2%.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Muehrcke's Lines</div>
+          <div class="buzzword-def">White parallel lines on nails = rapid hypoalbuminemia → Nephrotic Syndrome</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Isosthenuria</div>
+          <div class="buzzword-def">Fixed urine SG → CKD (kidney cannot concentrate or dilute urine)</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Crescentic GN</div>
+          <div class="buzzword-def">RPGN. &gt;50% glomeruli with crescents → renal failure. Urgent treatment needed.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Frothy Urine</div>
+          <div class="buzzword-def">Proteinuria → Nephrotic Syndrome</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Livedo Reticularis + Eosinophilia + AKI post-aortic surgery</div>
+          <div class="buzzword-def">Atheroembolic Renal Failure. Cholesterol emboli to kidneys. Normal urinalysis (may show eosinophils).</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Low C3, Normal C4</div>
+          <div class="buzzword-def">PIGN, partial lipodystrophy. Alternate complement pathway activation.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Low C3 + Low C4</div>
+          <div class="buzzword-def">SLE nephritis, Cryoglobulinemia. Classic pathway activation.</div>
+        </div>
+        <div class="buzzword-card">
+          <div class="buzzword-term">Normal C3</div>
+          <div class="buzzword-def">Anti-GBM disease, ANCA vasculitis, IgA nephropathy/HSP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">UTI Buzzwords</div>
+    <div class="buzzword-grid">
+      <div class="buzzword-card">
+        <div class="buzzword-term">Uromodulin (Tamm-Horsfall)</div>
+        <div class="buzzword-def">Natural defense against Type 1 E. coli. Binds fimbriae → bacteria washed out. Increased by water intake.</div>
+      </div>
+      <div class="buzzword-card">
+        <div class="buzzword-term">P-fimbriae</div>
+        <div class="buzzword-def">Mannose-resistant E. coli → virulent. Attach to Galα(1-4)Gal receptors. Cause pyelonephritis.</div>
+      </div>
+      <div class="buzzword-card">
+        <div class="buzzword-term">α-Hemolysin</div>
+        <div class="buzzword-def">Virulence factor of mannose-resistant E. coli. Destroys urothelial cells. Can cause hemolytic anemia.</div>
+      </div>
+      <div class="buzzword-card">
+        <div class="buzzword-term">Sterile Pyuria</div>
+        <div class="buzzword-def">WBCs in urine but negative culture → think TB (urogenital), interstitial nephritis, treated UTI</div>
+      </div>
+      <div class="buzzword-card">
+        <div class="buzzword-term">Gold Standard UTI Diagnosis</div>
+        <div class="buzzword-def">Urine culture: ≥10⁵ bacteria/mL (women), ≥10³ bacteria/mL (men)</div>
+      </div>
+      <div class="buzzword-card">
+        <div class="buzzword-term">Asymptomatic Bacteriuria</div>
+        <div class="buzzword-def">Don't treat (except pregnancy, prior to urologic procedures). Water therapy = management.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Master Quick-Reference: IF YOU SEE → THINK</div>
+    <table class="hy-table rose-header">
+      <tr><th>Clue / Finding</th><th>Think First</th><th>Key Differentiator</th></tr>
+      <tr><td>RBC casts</td><td>Glomerulonephritis ⭐</td><td>Always indicates glomerular disease</td></tr>
+      <tr><td>Muddy brown casts</td><td>ATN (ischemic or nephrotoxic)</td><td>FENa &gt;2%, isosthenuric</td></tr>
+      <tr><td>WBC casts</td><td>Pyelonephritis, AIN</td><td>With bacteria = pyelo; without = AIN</td></tr>
+      <tr><td>Fatty casts / Maltese crosses</td><td>Nephrotic Syndrome</td><td>Oval fat bodies under polarized light</td></tr>
+      <tr><td>Waxy/Broad casts</td><td>CKD (dilated hypertrophied tubules)</td><td>Chronic, advanced disease</td></tr>
+      <tr><td>Peaked T-waves → Sine wave</td><td>Hyperkalemia progression</td><td>ECG emergency threshold: ≥6 mM or any change</td></tr>
+      <tr><td>Flat T-waves, ST depression, U waves</td><td>Hypokalemia</td><td>Most marked at K⁺ &lt;2.7 mM</td></tr>
+      <tr><td>Frothy urine + periorbital edema</td><td>Nephrotic Syndrome</td><td>Proteinuria &gt;3.5 g/day</td></tr>
+      <tr><td>Cola-colored urine + HTN + strep 2–3 wks ago</td><td>PIGN (low C3!)</td><td>vs IgA = concurrent with illness, normal C3</td></tr>
+      <tr><td>Hemoptysis + hematuria + anti-GBM Ab</td><td>Goodpasture's Syndrome</td><td>Linear IgG deposits on IF</td></tr>
+      <tr><td>Fever + Rash + Eosinophilia + AKI after drug</td><td>Acute Interstitial Nephritis</td><td>Stop drug; steroids if no improvement</td></tr>
+      <tr><td>Painless gross hematuria in &gt;40 y/o</td><td>Urogenital malignancy until proven otherwise</td><td>Needs cystoscopy</td></tr>
+      <tr><td>Urine Na⁺ &lt;20, UOsm &gt;500, FENa &lt;1%</td><td>Prerenal AKI</td><td>Kidneys concentrating maximally</td></tr>
+      <tr><td>Hydronephrosis on ultrasound</td><td>Postrenal obstruction</td><td>Rule out early (before 4 days)</td></tr>
+      <tr><td>Hypokalemia + hypomagnesemia + resistant to K replacement</td><td>Treat Mg²⁺ first!</td><td>Mg²⁺ blocks ROMK → K⁺ wasting</td></tr>
+      <tr><td>Hypokalemia + alkalosis + hypocalciuria</td><td>Gitelman Syndrome</td><td>Like thiazide use; preserves concentrating ability</td></tr>
+      <tr><td>Hypokalemia + alkalosis + hypercalciuria</td><td>Bartter Syndrome</td><td>Like loop diuretic use; cannot concentrate urine</td></tr>
+      <tr><td>Locked-in syndrome after rapid Na⁺ correction</td><td>Osmotic Demyelination Syndrome (ODS)</td><td>Pontine myelinolysis from overcorrection</td></tr>
+      <tr><td>Altered mental status + hypernatremia</td><td>Most common symptom of hypernatremia ⭐</td><td>Elderly + ↓ thirst access = highest risk</td></tr>
+      <tr><td>Synpharyngitic gross hematuria + normal C3 + Asian patient</td><td>IgA Nephropathy</td><td>vs PIGN: concurrent (not post-), normal complement</td></tr>
+    </table>
+  </div>
+</div>
+
+</main>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function selectOpt(el, isCorrect) {
+    const parent = el.closest('.mcq-options');
+    parent.querySelectorAll('.mcq-opt').forEach(o => {
+      o.classList.remove('correct', 'wrong');
+    });
+    if (isCorrect) {
+      el.classList.add('correct');
+    } else {
+      el.classList.add('wrong');
+      // Find and highlight correct one
+      const opts = parent.querySelectorAll('.mcq-opt');
+      opts.forEach(o => {
+        if (o.getAttribute('onclick').includes('true')) o.classList.add('correct');
+      });
+    }
+  }
+
+  function revealExpl(btn) {
+    const expl = btn.nextElementSibling;
+    expl.classList.toggle('show');
+    btn.textContent = expl.classList.contains('show') ? 'Hide Answer' : 'Show Answer';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine 1 — High-Yield Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #e0dbd0;
+    --accent: #2d6a8f;
+    --accent2: #1a4a6e;
+    --accent3: #e07b39;
+    --accent4: #4a9e6e;
+    --accent5: #9b4dca;
+    --danger: #c0392b;
+    --text: #1a1a1a;
+    --text2: #4a4a4a;
+    --text3: #7a7a7a;
+    --highlight: #fff3cd;
+    --highlight2: #d4edda;
+    --highlight3: #cce5ff;
+    --highlight4: #f8d7da;
+    --nav-w: 220px;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: var(--nav-w);
+    background: var(--accent2);
+    color: white;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    padding: 0 0 20px;
+  }
+
+  #sidebar .logo {
+    padding: 22px 16px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+  }
+  #sidebar .logo span { font-size: 11px; font-family: 'DM Sans', sans-serif; font-weight: 300; opacity: 0.7; display: block; margin-top: 2px; }
+
+  .nav-section { padding: 14px 0 4px 14px; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.45; font-weight: 600; }
+
+  .nav-item {
+    display: block;
+    padding: 9px 16px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 400;
+    opacity: 0.75;
+    transition: all 0.18s;
+    border-left: 3px solid transparent;
+    line-height: 1.4;
+  }
+  .nav-item:hover { opacity: 1; background: rgba(255,255,255,0.08); }
+  .nav-item.active { opacity: 1; background: rgba(255,255,255,0.12); border-left-color: #7ec8e3; color: #7ec8e3; font-weight: 600; }
+  .nav-item .num { font-size: 10px; opacity: 0.55; display: block; }
+
+  /* MAIN */
+  #main {
+    margin-left: var(--nav-w);
+    flex: 1;
+    padding: 0;
+  }
+
+  .section-page {
+    display: none;
+    padding: 36px 40px 60px;
+    max-width: 1050px;
+    animation: fadeIn 0.25s ease;
+  }
+  .section-page.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border);
+  }
+  .page-badge {
+    background: var(--accent);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-top: 5px;
+    font-family: 'DM Mono', monospace;
+  }
+  .page-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--accent2); line-height: 1.25; }
+  .page-subtitle { font-size: 13px; color: var(--text3); margin-top: 4px; }
+
+  /* CARDS & SECTIONS */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::before {
+    content: '';
+    width: 4px; height: 18px;
+    background: var(--accent3);
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .subsection {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--accent);
+  }
+  .subsection-title { font-size: 13px; font-weight: 600; color: var(--accent2); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* TABLES */
+  .hy-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .hy-table th {
+    background: var(--accent2);
+    color: white;
+    padding: 9px 12px;
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .hy-table th:first-child { border-radius: 6px 0 0 0; }
+  .hy-table th:last-child { border-radius: 0 6px 0 0; }
+  .hy-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .hy-table tr:nth-child(even) td { background: #fafaf7; }
+  .hy-table tr:last-child td { border-bottom: none; }
+  .hy-table tr:hover td { background: #f0ede6; }
+
+  /* STAR / HIGHLIGHT TAGS */
+  .star { color: #e07b39; font-size: 13px; }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-r { background: #fde8e6; color: #c0392b; }
+  .badge-g { background: #d4f0e2; color: #1a7a4a; }
+  .badge-b { background: #d0e8f8; color: #1a4a8e; }
+  .badge-y { background: #fff0c2; color: #7a5a00; }
+  .badge-p { background: #ede0f8; color: #6a2ca0; }
+
+  /* ALERT BOXES */
+  .alert {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    border-left: 4px solid;
+  }
+  .alert-yellow { background: #fffbec; border-color: #f0c040; }
+  .alert-blue { background: #eef5fc; border-color: #2d6a8f; }
+  .alert-red { background: #fdf0ef; border-color: #c0392b; }
+  .alert-green { background: #eef8f3; border-color: #4a9e6e; }
+  .alert strong { font-weight: 600; }
+
+  /* ALGORITHM FLOW */
+  .algo-box {
+    background: linear-gradient(135deg, #eef5fc, #f7f5f0);
+    border: 1px solid #c0d8ec;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .algo-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .algo-num {
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .algo-content { flex: 1; font-size: 13px; line-height: 1.55; }
+  .algo-arrow { text-align: center; color: var(--accent3); font-size: 18px; margin: 2px 0 6px 36px; }
+
+  /* MCQ */
+  .mcq-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    margin-bottom: 14px;
+  }
+  .mcq-q { font-weight: 600; font-size: 13.5px; margin-bottom: 10px; line-height: 1.55; }
+  .mcq-num { color: var(--accent); font-family: 'DM Mono', monospace; font-size: 12px; margin-bottom: 5px; }
+  .mcq-options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 4px;
+    transition: background 0.15s;
+    border: 1px solid transparent;
+  }
+  .mcq-options label:hover { background: var(--surface2); border-color: var(--border); }
+  .mcq-options input { accent-color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+  .mcq-options label.correct { background: #d4f0e2; border-color: #4a9e6e; }
+  .mcq-options label.wrong { background: #fde8e6; border-color: #c0392b; }
+  .mcq-explain {
+    background: var(--highlight3);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin-top: 10px;
+    display: none;
+    border-left: 3px solid var(--accent);
+  }
+  .mcq-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s;
+  }
+  .mcq-btn:hover { background: var(--accent2); }
+
+  /* BUZZWORDS */
+  .buzz-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .buzz-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+  .buzz-word { font-weight: 700; color: var(--accent2); font-size: 13px; margin-bottom: 3px; }
+  .buzz-def { font-size: 12px; color: var(--text2); line-height: 1.45; }
+
+  /* GRID LAYOUTS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+
+  @media (max-width: 900px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    #sidebar { width: 180px; }
+    #main { margin-left: 180px; }
+    .section-page { padding: 24px 20px 40px; }
+  }
+
+  /* MNEMONIC BOX */
+  .mnemonic {
+    background: linear-gradient(135deg, #fff8e8, #fffbf0);
+    border: 1px solid #f0c040;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .mnemonic .title { font-weight: 700; color: #7a5a00; margin-bottom: 4px; }
+
+  ul.hy-list { padding-left: 18px; }
+  ul.hy-list li { margin-bottom: 5px; font-size: 13px; line-height: 1.55; }
+  ul.hy-list li strong { color: var(--accent2); }
+
+  .sep { border: none; border-top: 1px dashed var(--border); margin: 18px 0; }
+
+  /* PROGRESS BAR for life expectancy */
+  .le-bar { height: 8px; background: var(--accent); border-radius: 4px; margin: 3px 0; }
+
+  /* Flow diagram */
+  .flow { display: flex; flex-direction: column; gap: 4px; }
+  .flow-row { display: flex; align-items: center; gap: 8px; }
+  .flow-box {
+    background: var(--accent2);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .flow-box.green { background: var(--accent4); }
+  .flow-box.orange { background: var(--accent3); }
+  .flow-box.red { background: var(--danger); }
+  .flow-box.light { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .flow-arr { color: var(--accent3); font-size: 16px; flex-shrink: 0; }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  /* accordion */
+  details summary { cursor: pointer; font-weight: 600; color: var(--accent2); padding: 8px 0; font-size: 13px; user-select: none; }
+  details summary:hover { color: var(--accent3); }
+  details[open] summary { color: var(--accent3); }
+  details { border-bottom: 1px solid var(--border); }
+
+  .score-display {
+    background: var(--accent2);
+    color: white;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    display: none;
+    margin-top: 16px;
+  }
+
+  /* Topic color accents */
+  .t01 { --ta: #2d6a8f; } .t02 { --ta: #4a9e6e; } .t03 { --ta: #e07b39; }
+  .t04 { --ta: #9b4dca; } .t05 { --ta: #c0392b; } .t06 { --ta: #1a7a8e; } .t07 { --ta: #7a5a00; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="logo">Med 1<span>High-Yield Reviewer</span></div>
+  <div class="nav-section">Topics</div>
+  <div class="nav-item active" onclick="show('p01')"><span class="num">1.01</span>Screening & Prevention</div>
+  <div class="nav-item" onclick="show('p02')"><span class="num">1.02</span>Primary Care & Global Health</div>
+  <div class="nav-item" onclick="show('p03')"><span class="num">1.03</span>Climate Change & Infections</div>
+  <div class="nav-item" onclick="show('p04')"><span class="num">1.04</span>Geriatrics</div>
+  <div class="nav-item" onclick="show('p05')"><span class="num">1.05</span>Hematological Alterations</div>
+  <div class="nav-item" onclick="show('p06')"><span class="num">1.06</span>Medical Oncology</div>
+  <div class="nav-item" onclick="show('p07')"><span class="num">1.07</span>Spleen & Lymph Nodes</div>
+  <div class="nav-section">Review</div>
+  <div class="nav-item" onclick="show('pmcq')">MCQ Practice</div>
+  <div class="nav-item" onclick="show('pbuzz')">Buzzwords</div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main id="main">
+
+<!-- ======================== 1.01 ======================== -->
+<div id="p01" class="section-page active">
+  <div class="page-header">
+    <div>
+      <div class="page-badge">1.01</div>
+    </div>
+    <div>
+      <div class="page-title">Screening & Prevention of Diseases</div>
+      <div class="page-subtitle">Promoting Good Health · Prevention Strategies · Screening Principles</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Levels of Prevention — MUST KNOW</div>
+    <table class="hy-table">
+      <tr><th>Level</th><th>When</th><th>Goal</th><th>Classic Example</th></tr>
+      <tr>
+        <td><strong>Primordial</strong> <span class="badge badge-p">Newest concept (1979)</span></td>
+        <td>Before risk factors develop</td>
+        <td>Prevent risk factor development; upstream determinants (diet, activity, environment)</td>
+        <td>Community Zumba classes to prevent sedentary lifestyle</td>
+      </tr>
+      <tr>
+        <td><strong>Primary</strong></td>
+        <td>Risk factor present, no disease</td>
+        <td>Reduce incidence of disease</td>
+        <td>Antihypertensives in hypertensive patient without cardiovascular disease</td>
+      </tr>
+      <tr>
+        <td><strong>Secondary</strong></td>
+        <td>Disease is present</td>
+        <td>Prevent recurrence / death</td>
+        <td>Tamoxifen for early-stage estrogen-receptor+ breast cancer post-surgery</td>
+      </tr>
+      <tr>
+        <td><strong>Tertiary</strong></td>
+        <td>Acute illness / emergency</td>
+        <td>Prevent imminent death — <strong>RAPID ACTION</strong></td>
+        <td>PCI in STEMI</td>
+      </tr>
+    </table>
+    <div class="alert alert-yellow" style="margin-top:12px"><strong>Key distinction:</strong> Primordial prevents risk factor development. Primary prevents disease despite a risk factor being present.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Principles of Screening (WHO 1968)</div>
+    <div class="two-col">
+      <ul class="hy-list">
+        <li>Condition must be an <strong>important health problem</strong></li>
+        <li>There must be a <strong>treatment</strong> for the condition</li>
+        <li>Facilities for diagnosis and treatment must be <strong>available</strong></li>
+        <li>There must be a <strong>latent stage</strong> of disease</li>
+        <li>There must be a <strong>test/examination</strong> for the condition</li>
+      </ul>
+      <ul class="hy-list">
+        <li>Test must be <strong>acceptable</strong> to the population</li>
+        <li>Natural history must be <strong>adequately understood</strong></li>
+        <li>Agreed policy on whom to treat</li>
+        <li>Cost of finding a case must be <strong>balanced</strong> with expenditure</li>
+        <li>Screening most effective in <strong>relatively common disorders</strong></li>
+      </ul>
+    </div>
+    <div class="alert alert-blue"><strong>Gold Standard study design for screening:</strong> Randomized Controlled Trial (RCT) with mortality outcomes</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Biases in Screening</div>
+    <table class="hy-table">
+      <tr><th>Bias</th><th>What happens</th><th>Result</th></tr>
+      <tr>
+        <td><strong>Lead Time Bias</strong></td>
+        <td>Screening identifies disease before clinical presentation → diagnosis "moved earlier" but death NOT delayed</td>
+        <td>Appears patient lived longer; <em>overestimates</em> survival</td>
+      </tr>
+      <tr>
+        <td><strong>Length Time Bias</strong></td>
+        <td>Screening more likely to catch <em>slowly progressive</em> disease (longer preclinical window)</td>
+        <td>Screened population appears to survive better — because slow disease was preferentially detected</td>
+      </tr>
+    </table>
+    <div class="alert alert-yellow" style="margin-top:10px"><strong>Use:</strong> Disease incidence or mortality should be the primary endpoint, NOT survival length (avoids bias)</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Average Life Expectancy Gain from Interventions</div>
+    <table class="hy-table">
+      <tr><th>Intervention</th><th>Population</th><th>Average Gain</th></tr>
+      <tr><td>Mammography</td><td>Women 40–50</td><td>0–5 days</td></tr>
+      <tr><td>Mammography</td><td>Women 50–70</td><td>1 month</td></tr>
+      <tr><td>Pap smears</td><td>Ages 18–65</td><td>2–3 months</td></tr>
+      <tr><td>Regular exercise (30 min, 3×/wk)</td><td>40-year-old man</td><td>9 months – 2 years</td></tr>
+      <tr><td><strong>Quitting smoking</strong> <span class="star">★</span></td><td><strong>35-year-old smokers</strong></td><td><strong>3–5 years</strong></td></tr>
+    </table>
+    <div class="alert alert-green"><strong>Single greatest preventive health care measure:</strong> Help patients quit smoking</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">USPSTF Key Screening Tests (Average-Risk Adults)</div>
+    <table class="hy-table">
+      <tr><th>Disease</th><th>Test</th><th>Population</th><th>Frequency</th></tr>
+      <tr><td>Abdominal aortic aneurysm</td><td>Ultrasound</td><td>Men 65–75 ever smokers</td><td>Once</td></tr>
+      <tr><td>Breast cancer</td><td>Mammography</td><td>Women 50–75</td><td>Every 2 years</td></tr>
+      <tr><td>Cervical cancer</td><td>Pap smear</td><td>Women 21–65</td><td>Every 3 years</td></tr>
+      <tr><td>Cervical cancer</td><td>Pap + HPV testing</td><td>Women 30–65</td><td>Every 5 years if HPV neg</td></tr>
+      <tr><td>Colorectal cancer</td><td>FOBT / Colonoscopy</td><td>45–75</td><td>FOBT yearly; Colonoscopy q10yr</td></tr>
+      <tr><td>Diabetes</td><td>Fasting glucose / HgbA1c</td><td>Overweight/obese/hypertensive</td><td>Every 3 years</td></tr>
+      <tr><td>Hyperlipidemia</td><td>Cholesterol</td><td>40–75</td><td>Unknown</td></tr>
+      <tr><td>Hypertension</td><td>Blood pressure</td><td>All adults</td><td>Periodically</td></tr>
+      <tr><td>Lung cancer</td><td>Low-dose CT</td><td>50–80, 20 pack-yr history, currently smoke or quit within 15 yrs</td><td>Yearly</td></tr>
+      <tr><td>Osteoporosis</td><td>DEXA scan</td><td>Women &gt;65, or &gt;60 with risk factors</td><td>Unknown</td></tr>
+      <tr><td>HIV</td><td>Reactive immunoassay</td><td>Ages 15–65</td><td>At least once</td></tr>
+      <tr><td>Hepatitis C</td><td>Anti-HCV antibody + PCR</td><td>18–79</td><td>Once</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Healthy Behaviors — Quick Hits</div>
+    <div class="two-col">
+      <div class="subsection">
+        <div class="subsection-title">Physical Activity (Adults 18–64)</div>
+        <ul class="hy-list">
+          <li><strong>150 min moderate-intensity</strong> OR <strong>75 min vigorous</strong> per week</li>
+          <li>Episodes of at least 10 min</li>
+          <li>Muscle strengthening ≥2 days/week</li>
+          <li>Sedentary time has <em>independent</em> adverse effects</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">Sleep Hygiene</div>
+        <ul class="hy-list">
+          <li>Optimal: <strong>7–9 hours</strong></li>
+          <li>&lt;7 hrs → obesity, DM, elevated BP, CVD, depression</li>
+          <li>Avoid sedative medications regularly</li>
+          <li>Screen with <strong>STOP-Bang questionnaire</strong> for OSA</li>
+          <li>Avoid eating/alcohol close to bedtime</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mnemonic">
+      <div class="title">🔑 CAGE — Screening for Alcohol Abuse</div>
+      <strong>C</strong>ut down · <strong>A</strong>nnoyed · <strong>G</strong>uilty · <strong>E</strong>ye opener
+      <div style="margin-top:4px;font-size:12px;color:var(--text3)">High specificity for alcohol abuse and dependence</div>
+    </div>
+    <div class="mnemonic">
+      <div class="title">🔑 STOP — OSA Screening</div>
+      <strong>S</strong>noring · <strong>T</strong>iredness · <strong>O</strong>bserved apnea · high blood <strong>P</strong>ressure
+      <div style="margin-top:4px;font-size:12px;color:var(--text3)">STOP-Bang adds BMI, Age, Neck circumference, Gender</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== 1.02 ======================== -->
+<div id="p02" class="section-page">
+  <div class="page-header">
+    <div><div class="page-badge">1.02</div></div>
+    <div>
+      <div class="page-title">Primary Care & Global Health</div>
+      <div class="page-subtitle">Global Disease Burden · Primary Care History · Risk Factors</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Primary Care Timeline — Key Events</div>
+    <table class="hy-table">
+      <tr><th>Year</th><th>Event</th><th>Key Point</th></tr>
+      <tr><td><strong>1978</strong></td><td>Declaration of Alma-Ata</td><td><span class="badge badge-b">"Health for all by 2000"</span> · Health inequality between urban/rural · Family medicine as primary care backbone</td></tr>
+      <tr><td>1980s–1990s</td><td>GOBI Program</td><td><strong>G</strong>rowth monitoring · <strong>O</strong>ral rehydration · <strong>B</strong>reastfeeding · <strong>I</strong>mmunization — selective primary care</td></tr>
+      <tr><td>1996</td><td>US Institute of Medicine</td><td>Integrated, accessible healthcare; sustained partnership with patients</td></tr>
+      <tr><td><strong>2015</strong></td><td>UN Sustainable Development Goals</td><td><span class="badge badge-g">Universal health care target by 2030</span> · SDG #3: Health for all ages</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Global Disease Burden — DALYs vs Mortality</div>
+    <div class="two-col">
+      <div>
+        <div class="subsection-title" style="margin-bottom:8px">Top Causes of Disease Burden (DALYs)</div>
+        <table class="hy-table">
+          <tr><th>#</th><th>Cause</th></tr>
+          <tr><td>1</td><td><strong>Neonatal Disorders</strong> ⭐</td></tr>
+          <tr><td>2</td><td>Ischemic Heart Disease</td></tr>
+          <tr><td>3</td><td>Stroke</td></tr>
+          <tr><td>4</td><td>Lower Respiratory Infection</td></tr>
+          <tr><td>5</td><td>COPD</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="subsection-title" style="margin-bottom:8px">Top Causes of Death Worldwide</div>
+        <table class="hy-table">
+          <tr><th>#</th><th>Cause</th></tr>
+          <tr><td>1</td><td><strong>IHD (Ischemic Heart Disease)</strong> ⭐</td></tr>
+          <tr><td>2</td><td>Stroke</td></tr>
+          <tr><td>3</td><td>COPD</td></tr>
+          <tr><td>4</td><td>LRTI</td></tr>
+          <tr><td>5</td><td>Alzheimer's Disease</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="alert alert-blue">Life expectancy increased from <strong>58.8 → 73 years</strong> · Shift of burden toward <strong>non-communicable diseases</strong> (75% of leading causes of death are NCDs)</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Risk Factors for Global Disease Burden (2017 GBD Study)</div>
+    <div class="tag-cloud">
+      <span class="tag" style="background:#fde8e6;color:#c0392b;border-color:#f0a0a0">Poverty ★ Root Cause</span>
+      <span class="tag" style="background:#d0e8f8;color:#1a4a8e;border-color:#a0c8e8">High Systolic BP #1</span>
+      <span class="tag" style="background:#d0e8f8;color:#1a4a8e;border-color:#a0c8e8">Smoking #2</span>
+      <span class="tag" style="background:#d0e8f8;color:#1a4a8e;border-color:#a0c8e8">High Fasting Glucose #3</span>
+      <span class="tag" style="background:#d0e8f8;color:#1a4a8e;border-color:#a0c8e8">Undernutrition #4</span>
+      <span class="tag" style="background:#ede0f8;color:#6a2ca0;border-color:#c8a0e8">Modifiable Environmental Factors</span>
+    </div>
+    <div class="alert alert-yellow" style="margin-top:12px">Modifiable environmental factors → 24% of all deaths; 28% of deaths in children &lt;5 years old</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Philippines-Specific Data</div>
+    <div class="two-col">
+      <div class="subsection">
+        <div class="subsection-title">Top 5 Causes of Death (Jan–Jun 2022)</div>
+        <ol style="padding-left:18px;font-size:13px;line-height:2">
+          <li><strong>Ischemic Heart Disease</strong></li>
+          <li>Cerebrovascular Disease</li>
+          <li>Neoplasms</li>
+          <li>Diabetes</li>
+          <li>Hypertensive Diseases</li>
+        </ol>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">RA 11223 — Universal Health Care Act</div>
+        <ul class="hy-list">
+          <li>Enacted <strong>July 2018</strong></li>
+          <li>Right of health for <strong>all Filipinos</strong></li>
+          <li>National Health Insurance: <strong>PhilHealth</strong></li>
+          <li>Comprehensive, cost-effective, culturally sensitive</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Global Diseases of Concern</div>
+    <div class="tag-cloud">
+      <span class="tag" style="background:#fde8e6;color:#c0392b;border-color:#f0a0a0">HIV/AIDS</span>
+      <span class="tag" style="background:#fde8e6;color:#c0392b;border-color:#f0a0a0">Malaria</span>
+      <span class="tag" style="background:#fde8e6;color:#c0392b;border-color:#f0a0a0">Tuberculosis</span>
+      <span class="tag" style="background:#fde8e6;color:#c0392b;border-color:#f0a0a0">Ebola</span>
+      <span class="tag" style="background:#fde8e6;color:#c0392b;border-color:#f0a0a0">COVID-19</span>
+      <span class="tag" style="background:#d0e8f8;color:#1a4a8e;border-color:#a0c8e8">CVD</span>
+      <span class="tag" style="background:#d0e8f8;color:#1a4a8e;border-color:#a0c8e8">Diabetes</span>
+      <span class="tag" style="background:#d0e8f8;color:#1a4a8e;border-color:#a0c8e8">Obesity</span>
+      <span class="tag" style="background:#d0e8f8;color:#1a4a8e;border-color:#a0c8e8">Cancer</span>
+      <span class="tag" style="background:#ede0f8;color:#6a2ca0;border-color:#c8a0e8">Mental & Neurologic Disorders</span>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== 1.03 ======================== -->
+<div id="p03" class="section-page">
+  <div class="page-header">
+    <div><div class="page-badge">1.03</div></div>
+    <div>
+      <div class="page-title">Climate Change: Health Effects & Infectious Disease</div>
+      <div class="page-subtitle">Direct/Indirect Effects · Vector-Borne Disease · World Risk Index</div>
+    </div>
+  </div>
+
+  <div class="alert alert-red"><strong>Philippines ranks #1</strong> on the World Risk Index (WRI 2024) with score 46.9 — highest disaster risk globally. WRI measures: exposure to climate hazards, population susceptibility, coping capacity.</div>
+
+  <div class="card">
+    <div class="card-title">⭐ Direct Health Effects of Climate Change</div>
+    <table class="hy-table">
+      <tr><th>Category</th><th>Key Points</th></tr>
+      <tr>
+        <td><strong>Air Quality & Respiratory</strong></td>
+        <td>Most direct link between climate change and ill-health. Air pollution = 2nd leading cause of NCD deaths. Causes: asthma, rhinosinusitis, COPD, RTI, ILD, lung cancer. Accounts for 26% IHD deaths, 43% COPD, 31% lung cancer</td>
+      </tr>
+      <tr>
+        <td><strong>Cardiovascular</strong></td>
+        <td>Heat stress → ↑ cardiac workload + hemoconcentration (dehydration) + inflammation → autonomic dysfunction. <strong>Particulate matter = most important environmental risk factor</strong> for MI, CVA, heart failure, HTN, DM, arrhythmias, VTE</td>
+      </tr>
+      <tr>
+        <td><strong>Heat-Related Illness</strong></td>
+        <td><strong>Leading cause of weather-related deaths.</strong> Medical emergency with HIGH case fatality rate. Core temperature must be lowered IMMEDIATELY</td>
+      </tr>
+      <tr>
+        <td><strong>Mental Health</strong></td>
+        <td>Extreme weather → PTSD, MDD, anxiety, complicated grief. Ecoanxiety = anxiety from climate change threats. Ecoparalysis = feeling unable to take effective action</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Indirect Effects — Vector-Borne Diseases</div>
+    <table class="hy-table">
+      <tr><th>Disease</th><th>Climate Mechanism</th><th>Key Fact</th></tr>
+      <tr>
+        <td><strong>Malaria</strong></td>
+        <td>Higher temps → ↑ mosquito-biting rates, shorter parasite reproductive cycles, longer vector survival</td>
+        <td><span class="badge badge-r">Single greatest vector-borne cause of morbidity and death in the world</span></td>
+      </tr>
+      <tr>
+        <td><strong>Dengue</strong></td>
+        <td>Higher temps → accelerate larval development, higher transmission rates. Peak relative humidity = strong predictor of outbreaks</td>
+        <td>Temperature increase = 8–10% more dengue cases per 1°C rise</td>
+      </tr>
+      <tr>
+        <td><strong>Lyme Disease</strong></td>
+        <td>Higher temps → wider geographic distribution of tick vector, affect egg development and tick dispersal</td>
+        <td>Most commonly reported vector-borne disease in North America</td>
+      </tr>
+      <tr>
+        <td><strong>West Nile Virus</strong></td>
+        <td>Warming atmosphere, changing weather → mosquito survival</td>
+        <td>Climate-sensitive, expanding geographic range</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Food- and Water-Borne Disease</div>
+    <div class="alert alert-blue"><strong>Most common pathogens with extreme precipitation:</strong> <span class="badge badge-r">Vibrio</span> and <span class="badge badge-r">Leptospira</span></div>
+    <ul class="hy-list">
+      <li>Heavy precipitation → overwhelms sewage → bacterial/viral contamination of water</li>
+      <li>Higher temps → ↑ Salmonella incidence (↑ replication rates)</li>
+      <li>Drought → diarrheal disease (lack of WASH)</li>
+      <li>Extreme precipitation → mobilizes pathogens from pastures → cholera outbreaks</li>
+    </ul>
+    <table class="hy-table" style="margin-top:10px">
+      <tr><th>Climate Hazard</th><th>Infectious Disease Outcome</th></tr>
+      <tr><td>Hurricane (post-Katrina)</td><td>Norovirus gastroenteritis outbreak in evacuees</td></tr>
+      <tr><td>Typhoon + Metro Manila flooding</td><td>Leptospirosis outbreak</td></tr>
+      <tr><td>Heavy rainfall + elevated temperature</td><td>Cholera (contaminated water)</td></tr>
+      <tr><td>Monsoon heavy rain</td><td>Acute diarrhea, leptospirosis, malaria, hepatitis</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">ENSO (El Niño Southern Oscillation) — Disease Impact</div>
+    <ul class="hy-list">
+      <li>↑ Risk for <strong>malaria</strong> in South America</li>
+      <li>↑ Incidence of <strong>dengue</strong> in Southeast Asia and South America</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================== 1.04 ======================== -->
+<div id="p04" class="section-page">
+  <div class="page-header">
+    <div><div class="page-badge">1.04</div></div>
+    <div>
+      <div class="page-title">Geriatrics</div>
+      <div class="page-subtitle">Biology of Aging · Frailty · Geriatric Syndromes · Approach to Elderly</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Hallmarks of Aging — Cellular Processes</div>
+    <table class="hy-table">
+      <tr><th>Process</th><th>Key Points</th></tr>
+      <tr><td><strong>Oxidative Stress / Free Radical Theory</strong></td><td>Harman 1956. Old age → ↑ oxidative stress, ↓ antioxidant defense. Antioxidant supplements in trials: no effect or may ↑ mortality</td></tr>
+      <tr><td><strong>Mitochondrial Dysfunction</strong></td><td>↓ number, ↓ ATP production, ↑ size (mega-mitochondria), ↑ free radicals. Complex IV most affected. PGC1α upregulation → ↑ mitochondrial biogenesis → delays aging</td></tr>
+      <tr><td><strong>Telomere Attrition</strong></td><td>Hayflick limit = max cell divisions. Telomeres shorten 50–200 bp per division. Short telomeres → ↓ lifespan; Long → ↑ lifespan. Cellular clock mechanism</td></tr>
+      <tr><td><strong>Replicative Cellular Senescence</strong></td><td>Cells stop dividing → accumulate. Produce <strong>SASP</strong> (Senescence Associated Secretory Phenotype) → cytokines → systemic inflammation. Eliminating senescent cells delays aging in mice</td></tr>
+      <tr><td><strong>Stem Cell Exhaustion</strong></td><td>↓ stem cells due to senescence + telomere shortening. <strong>Senolytics</strong> = drugs that eliminate senescent cells</td></tr>
+      <tr><td><strong>Altered Gene Expression / Epigenetics</strong></td><td>SIRT1 (NAD+-dependent deacetylase): caloric restriction → ↑ SIRT1 → ↑ lifespan. Resveratrol activates sirtuins. microRNAs miR-21 and miR-1 linked to aging</td></tr>
+      <tr><td><strong>Impaired Autophagy / Proteostasis</strong></td><td>Lipofuscin: brown autofluorescent pigment = characteristic of aging cells. Proteostasis decline → misfolded proteins (neurodegenerative disease)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Genetic Progeroid Syndromes</div>
+    <table class="hy-table">
+      <tr><th>Syndrome</th><th>Gene/Mutation</th><th>Features</th><th>Death</th></tr>
+      <tr>
+        <td><strong>Werner's Syndrome</strong></td>
+        <td>WRN gene (RecQ helicase) — autosomal recessive</td>
+        <td>Premature atherosclerosis, osteoporosis, cancers, DM. Diagnosed teens</td>
+        <td>~Age 50</td>
+      </tr>
+      <tr>
+        <td><strong>Hutchinson-Gilford Progeria (HGPS)</strong></td>
+        <td><em>De novo</em> mutation in LMNA gene → progerin (abnormal Lamin A). Non-inherited</td>
+        <td>Teenage: atherosclerosis, kidney failure, scleroderma-like features. "Curious Case of Benjamin Button"</td>
+        <td>Teen years</td>
+      </tr>
+      <tr>
+        <td><strong>Cockayne Syndrome</strong></td>
+        <td>ERCC-6 and ERCC-8 (DNA excision repair)</td>
+        <td>Impaired neurological growth, <strong>photosensitivity (xeroderma pigmentosum)</strong></td>
+        <td>Childhood</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Nutrient Sensing Pathways (CR = Caloric Restriction)</div>
+    <table class="hy-table">
+      <tr><th>Pathway</th><th>Effect of CR</th><th>Mechanism</th></tr>
+      <tr><td><strong>SIRT1</strong></td><td>CR → ↑ SIRT1 → longer life</td><td>Regulated by NAD+; targets PGC-1α (mitochondrial biogenesis)</td></tr>
+      <tr><td><strong>mTOR</strong></td><td>CR → ↓ mTOR → longer life</td><td>Activated by branched amino acids; mTORC1 most relevant to aging. Target of rapamycin</td></tr>
+      <tr><td><strong>AMPK</strong></td><td>CR → ↑ AMP → ↑ AMPK → longer life</td><td>Reflects cellular energy status</td></tr>
+      <tr><td><strong>IIS (Insulin/IGF-1)</strong></td><td>CR → ↓ IIS → longer life</td><td>Downstream target: FOXO transcription factor; carbohydrate/protein intake</td></tr>
+      <tr><td><strong>FGF21</strong></td><td>CR → ↑ FGF21 (liver) → longer life</td><td>Produced by liver in response to CR and reduced protein intake</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Four Main Domains of Aging Phenotype</div>
+    <div class="two-col">
+      <div class="subsection">
+        <div class="subsection-title">1. Body Composition Changes</div>
+        <ul class="hy-list">
+          <li>Weight: declines (65–70 men, later women)</li>
+          <li>Lean body mass: decreases (after 3rd decade)</li>
+          <li>Fat mass: increases middle age, decreases late life</li>
+          <li>Waist circumference: increases (visceral fat accumulates)</li>
+          <li>Muscle strength: decreases → <strong>strong independent predictor of mortality</strong></li>
+          <li>Bone: progressive demineralization → ↑ fracture risk (especially women)</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">2. Energetics</div>
+        <ul class="hy-list">
+          <li>Fitness assessed by <strong>MVO2peak</strong> (peak O2 consumption on treadmill)</li>
+          <li>MVO2peak declines progressively with aging</li>
+          <li>Inadequately high RMR = marker of illness, independent risk factor for mortality</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="subsection">
+        <div class="subsection-title">3. Homeostatic Regulation (Hormones)</div>
+        <table class="hy-table">
+          <tr><th>↓ Decrease</th><th>↑ Increase</th><th>No Change</th></tr>
+          <tr>
+            <td>GH, IGF-1, Testosterone, Estradiol, DHEA, Vit D, Melatonin, Aldosterone</td>
+            <td>LH (women), FSH, Cortisol, Prolactin (men), Norepinephrine, Insulin, Parathormone</td>
+            <td>Prolactin (women), Thyrotropin, Thyroid Hormones, Epinephrine</td>
+          </tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">4. Neurodegeneration</div>
+        <ul class="hy-list">
+          <li>Brain atrophy begins after age <strong>60</strong></li>
+          <li>Mild Cognitive Impairment (MCI): <strong>no severe disability</strong></li>
+          <li>MCI: atrophy in prefrontal cortex and hippocampus</li>
+          <li>Motor neurons: decline 1% per year after 3rd decade</li>
+          <li>Dual task testing for early cognitive detection</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Frailty & Geriatric Syndromes</div>
+    <div class="alert alert-blue"><strong>Frailty:</strong> Physiologic syndrome of decreased reserve and diminished resistance to stressors. Consequences → geriatric syndromes.</div>
+    <div class="alert alert-yellow" style="margin-top:8px"><strong>Polypharmacy:</strong> 5–9 simultaneous drugs. ADEs cause <strong>10,000 hospitalizations/year</strong>. ⭐ Warfarin is most dangerous ADE drug (assess PT).</div>
+
+    <table class="hy-table" style="margin-top:12px">
+      <tr><th>Geriatric Syndrome</th><th>Key Points</th><th>Treatment</th></tr>
+      <tr>
+        <td><strong>Falls</strong> (most common)</td>
+        <td>Annual incidence 25% independent elderly; 50% in >80 yo. Fear of falling, hip/wrist fractures, subdural hematoma, death. Screen: "Have you fallen in the past year?"</td>
+        <td>Physical therapy (most effective). Vit D ≥800 IU/day. No brain imaging if no head trauma signs. Investigate osteoporosis if fracture</td>
+      </tr>
+      <tr>
+        <td><strong>Delirium</strong></td>
+        <td>15–55% of older hospitalized patients. Acute, fluctuating disturbed attention. Strongest predisposing: <strong>dementia</strong>. Stressors: surgery, opiates, anticholinergics, sleep deprivation, hypoxia. Use <strong>CAM</strong> to diagnose</td>
+        <td>3 Pillars: ①Identify/treat precipitating factors ②Withdraw facilitating drugs ③Supportive care. Drug of choice: <strong>low-dose haloperidol</strong>. Avoid physical restraints. Avoid benzodiazepines</td>
+      </tr>
+      <tr>
+        <td><strong>Urinary Incontinence</strong></td>
+        <td>More prevalent in older women. Types: Stress (sphincter failure), Urge (detrusor overactivity), Overflow (impaired detrusor contractility)</td>
+        <td>1st line women: <strong>Kegel exercises</strong> + bladder training. Treat infections. Discontinue precipitating meds</td>
+      </tr>
+      <tr>
+        <td><strong>Sleep Disorders</strong></td>
+        <td>Insomnia (30% &gt;65), OSA (10%), RLS (5–10%), PLMS (45% older adults)</td>
+        <td><strong>Avoid benzodiazepines</strong> (hangover, falls, rebound insomnia, cognitive impairment). Safer: melatonin or low-dose trazodone</td>
+      </tr>
+      <tr>
+        <td><strong>Persistent Pain</strong></td>
+        <td>Most common complaint in primary care. Most common cause: <strong>musculoskeletal problems</strong>. Use OPQRST or OLDCARTS</td>
+        <td>Patient education + mutual goal setting. Acetaminophen up to 1g 4×daily. NSAIDs with caution</td>
+      </tr>
+      <tr>
+        <td><strong>Undernutrition</strong></td>
+        <td>Often unrecognized until advanced. Main causes: anorexia, cachexia, sarcopenia, malabsorption, cancer (10–15%)</td>
+        <td>Early identification, careful weight monitoring, liberal diet (no restrictions)</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Treatment of Common Geriatric Diseases</div>
+    <table class="hy-table">
+      <tr><th>Disease</th><th>Key Points</th></tr>
+      <tr><td><strong>Hypertension</strong></td><td>HYVET: target ≤150 mmHg. SPRINT: target &lt;120 mmHg. Minimal comorbidity, no postural hypotension, low fall risk → target &lt;130 mmHg. DM, CHF, postural hypotension → target &lt;150 mmHg</td></tr>
+      <tr><td><strong>Diabetes</strong></td><td>HbA1c target 7.5–9% for most &gt;55 yo. Regularly examine for neuropathy, retinopathy. ↑ risk of hypoglycemia in elderly</td></tr>
+      <tr><td><strong>Hyperlipidemia</strong></td><td>No RCT evidence for statin initiation after 80 yo. Healthy adults &gt;75 with life expectancy &gt;10 years MAY benefit. Start before 80 yo</td></tr>
+      <tr><td><strong>Osteoarthritis</strong></td><td><strong>Non-pharmacologic interventions are first-line</strong>. Better tolerated: topical NSAIDs, lidocaine patches. AGS: Acetaminophen up to 1g 4× daily</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Geriatric Screening Tools Summary</div>
+    <table class="hy-table">
+      <tr><th>Area</th><th>Tool</th></tr>
+      <tr><td>Vision</td><td>Snellen Eye Chart</td></tr>
+      <tr><td>Hearing</td><td>HHIE-S + Pure Tone Audiometry. Most common cause of hearing loss = <strong>Presbycusis</strong></td></tr>
+      <tr><td>Falls</td><td>"Get Up and Go" Test · Normal &lt;10s, Abnormal &gt;20s</td></tr>
+      <tr><td>Dementia</td><td>Mini-Mental State Exam, Clock Test, IQCDE (informant questionnaire)</td></tr>
+      <tr><td>Depression</td><td>Geriatric Depression Scale · Yale Depression Screen ("Do you often feel sad or depressed?")</td></tr>
+      <tr><td>Nutrition</td><td>Nutritional Health Screen</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======================== 1.05 ======================== -->
+<div id="p05" class="section-page">
+  <div class="page-header">
+    <div><div class="page-badge">1.05</div></div>
+    <div>
+      <div class="page-title">Hematological Alterations</div>
+      <div class="page-subtitle">Anemia · Polycythemia · Bleeding · Thrombosis</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ WHO Definition of Anemia</div>
+    <div class="two-col">
+      <div class="subsection">
+        <div class="subsection-title">Hemoglobin Cutoffs</div>
+        <ul class="hy-list">
+          <li>Males: <strong>&lt;13 g/dL</strong></li>
+          <li>Females: <strong>&lt;12 g/dL</strong></li>
+          <li>Pregnant: &lt;11 g/dL</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">Polycythemia Cutoffs</div>
+        <ul class="hy-list">
+          <li>Hct: <strong>&gt;48% women</strong>, <strong>&gt;49% men</strong></li>
+          <li>Hb: <strong>&gt;16 g/dL women</strong>, <strong>&gt;16.5 g/dL men</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ RBC Indices</div>
+    <table class="hy-table">
+      <tr><th>Index</th><th>Normal</th><th>If ↓</th><th>If ↑</th></tr>
+      <tr><td><strong>MCV</strong></td><td>90 ± 8 fL</td><td>&lt;80 = Microcytic (iron deficiency, thalassemia)</td><td>&gt;100 = Macrocytic (B12/folate deficiency, hemolytic anemia, megaloblastic)</td></tr>
+      <tr><td><strong>MCH</strong></td><td>30 ± 3 pg</td><td>Hypochromic</td><td>Appears hyperchromic (usually secondary to ↑ MCV)</td></tr>
+      <tr><td><strong>MCHC</strong></td><td>33 ± 2%</td><td>Hypochromic</td><td>Rare: hereditary spherocytosis or severe burns</td></tr>
+      <tr><td><strong>Platelet</strong></td><td>150,000–400,000</td><td>Thrombocytopenia</td><td>Thrombocytosis (reactive to bleeding; or primary — rule out MPD)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Classification of Anemia — Algorithm</div>
+    <div class="algo-box">
+      <div class="algo-step"><div class="algo-num">1</div><div class="algo-content">Get CBC + <strong>Reticulocyte Production Index (RPI)</strong></div></div>
+      <div class="algo-arrow">↓</div>
+      <div class="two-col">
+        <div style="border:1px solid #c0d8ec;border-radius:8px;padding:12px">
+          <div style="font-weight:700;color:var(--danger);margin-bottom:8px">RPI &lt; 2.5 → Hypoproliferative or Maturation Disorder</div>
+          <div style="font-size:12.5px;margin-bottom:8px">↓ Check MCV</div>
+          <div style="display:flex;gap:8px">
+            <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:8px;flex:1">
+              <div style="font-weight:600;font-size:12px;color:var(--accent2)">Normal MCV (normocytic, normochromic)</div>
+              <div style="font-size:12px;margin-top:4px">→ <strong>Hypoproliferative anemia</strong><br>Causes: marrow damage, iron def, ↓ EPO</div>
+            </div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:8px;flex:1">
+              <div style="font-weight:600;font-size:12px;color:var(--accent2)">Abnormal MCV</div>
+              <div style="font-size:12px;margin-top:4px">→ <strong>Maturation disorder</strong><br>Low MCV = cytoplasmic defect<br>High MCV = nuclear defect</div>
+            </div>
+          </div>
+        </div>
+        <div style="border:1px solid #c0d8ec;border-radius:8px;padding:12px">
+          <div style="font-weight:700;color:var(--accent4);margin-bottom:8px">RPI ≥ 2.5 → Hemolysis / Hemorrhage</div>
+          <div style="font-size:12.5px">Blood loss, intravascular hemolysis, metabolic defect, membrane abnormality, hemoglobinopathy, immune destruction, fragmentation</div>
+        </div>
+      </div>
+    </div>
+
+    <table class="hy-table">
+      <tr><th>Type</th><th>RPI</th><th>MCV</th><th>Causes</th><th>Labs</th></tr>
+      <tr><td><strong>Hypoproliferative</strong></td><td>&lt;2</td><td>Normal</td><td>Iron deficiency, marrow damage, ↓ EPO (renal disease, inflammation)</td><td>M/E ratio 2–3:1</td></tr>
+      <tr><td><strong>Cytoplasmic Maturation Defect</strong></td><td>&lt;2.5</td><td>↓ (Microcytic)</td><td>Iron deficiency, thalassemia, sideroblastic anemia</td><td>Low iron, low ferritin, high TIBC</td></tr>
+      <tr><td><strong>Nuclear Maturation Defect</strong></td><td>&lt;2.5</td><td>↑ (Macrocytic)</td><td>B12 deficiency, Folate (B9) deficiency, methotrexate, myelodysplasia</td><td>↑ MCV, macro-ovalocytes</td></tr>
+      <tr><td><strong>Hemolytic</strong></td><td>&gt;3</td><td>Variable</td><td>Blood loss, hemolysis, hemoglobinopathy, immune destruction</td><td>M/E ratio ≥1:1</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Iron Studies — Classic Patterns</div>
+    <table class="hy-table">
+      <tr><th>Test</th><th>Iron Def Anemia</th><th>Anemia of Chronic Disease</th><th>Normal</th></tr>
+      <tr><td>Serum Iron</td><td>↓ &lt;50</td><td>↓</td><td>Normal</td></tr>
+      <tr><td>TIBC</td><td>↑ &gt;360</td><td>↓ &lt;300</td><td>Normal</td></tr>
+      <tr><td>Transferrin Sat (TSAT)</td><td>↓ &lt;10%</td><td>↓ 10–20%</td><td>20–50%</td></tr>
+      <tr><td>Serum Ferritin</td><td>↓ &lt;15</td><td>Normal–↑ (acute phase reactant)</td><td>Normal</td></tr>
+      <tr><td>MCV</td><td>↓ 60–90</td><td>Normal 80–90</td><td>90 ± 8</td></tr>
+    </table>
+    <div class="alert alert-yellow" style="margin-top:10px">Depleted iron stores: ferritin 10–15 mcg/L. Ferritin is an acute phase reactant — ↑ in inflammation/COVID-19 (can mask iron deficiency)</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Peripheral Blood Smear Findings</div>
+    <table class="hy-table">
+      <tr><th>Appearance</th><th>Significance</th></tr>
+      <tr><td><strong>Normal RBC</strong></td><td>Size = nucleus of small lymphocyte. Central pallor = ~1/3 RBC size</td></tr>
+      <tr><td><strong>Microcytosis</strong></td><td>RBC smaller than lymphocyte nucleus + hypochromic (central pallor &gt;1/3). Iron deficiency, thalassemia</td></tr>
+      <tr><td><strong>Macrocytosis</strong></td><td>RBC larger than lymphocyte nucleus. Macro-ovalocytes common. B12/Folate deficiency</td></tr>
+      <tr><td><strong>Anisopoikilocytosis</strong></td><td>Variation in size (aniso) + shape (poikilo). Severe iron deficiency. Mild = still normal; <strong>Marked = pathologic</strong></td></tr>
+      <tr><td><strong>Target cells</strong></td><td>Thalassemia, iron deficiency, liver disease</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Approach to Polycythemia</div>
+    <div class="algo-box">
+      <div class="algo-step"><div class="algo-num">1</div><div class="algo-content">Elevated Hgb/Hct → <strong>Measure serum EPO</strong> (cannot directly measure red cell mass)</div></div>
+      <div class="algo-arrow">↓</div>
+      <div class="two-col">
+        <div style="border:1px solid #c0d8ec;border-radius:8px;padding:10px">
+          <div style="font-weight:700;color:var(--danger);margin-bottom:6px">EPO ↓ (low/subnormal, &lt;5 IU/L)</div>
+          <div style="font-size:12.5px">→ <strong>Polycythemia Vera</strong> (JAK2 mutation)<br>+ Check: JAK2 mutation, abdominal US for splenomegaly<br>+ Labs: ↑ WBC, ↑ basophils, thrombocytosis<br>+ Clinical: facial plethora, pruritus</div>
+        </div>
+        <div style="border:1px solid #c0d8ec;border-radius:8px;padding:10px">
+          <div style="font-weight:700;color:var(--accent4);margin-bottom:6px">EPO ↑ (elevated)</div>
+          <div style="font-size:12.5px">→ <strong>Secondary erythrocytosis</strong><br>Check O2 sat (hypoxia: COPD, high altitude, CHD)<br>If normal O2: check for tumor (ectopic EPO: hepatoma, hemangioma, myoma)</div>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-blue" style="margin-top:10px"><strong>Relative Polycythemia:</strong> No actual ↑ red cell mass. Hemoconcentration from dehydration/diuretics. Correct with hydration.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Coagulation Tests</div>
+    <table class="hy-table">
+      <tr><th>Test</th><th>Factors Measured</th><th>Clinical Use</th></tr>
+      <tr><td><strong>PT (Prothrombin Time)</strong></td><td>I, II, V, VII, X (extrinsic pathway)</td><td>Monitor warfarin (Coumarins). Prolonged in liver disease, Vit K deficiency, factor VII deficiency</td></tr>
+      <tr><td><strong>aPTT</strong></td><td>I, II, V, VIII, IX, XI, XII (intrinsic pathway)</td><td>Monitor heparin. Prolonged in hemophilia (VIII or IX deficiency)</td></tr>
+      <tr><td><strong>Mixing Studies</strong></td><td>Patient plasma + normal plasma</td><td>Corrects → factor deficiency. Does NOT correct → inhibitor (usually autoimmune)</td></tr>
+      <tr><td><strong>Specific Factor Assays</strong></td><td>Factors VIII, IX, XI, XII</td><td>&lt;1% = severe, &lt;5% = mild deficiency</td></tr>
+      <tr><td><strong>Thrombin Time</strong></td><td>Fibrinogen → Fibrin conversion</td><td>Prolonged if fibrinogen low or qualitatively abnormal</td></tr>
+    </table>
+    <div class="alert alert-red" style="margin-top:10px"><strong>Prolonged aPTT + no bleeding:</strong> Factor XII, HMWK, PK deficiency<br><strong>Hemophilia A or B:</strong> Severe/frequent bleeding, factor VIII or IX deficiency, spontaneous hemarthroses</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Thrombosis Risk Factors — Key Conditions</div>
+    <table class="hy-table">
+      <tr><th>Condition</th><th>Key Feature</th></tr>
+      <tr><td><strong>Antiphospholipid Antibody Syndrome (APS)</strong></td><td>Autoimmune antibodies against phospholipids. Recurrent miscarriages. Often with SLE. Lupus anticoagulant → prolonged aPTT not corrected by mixing</td></tr>
+      <tr><td><strong>Polycythemia Vera (PV)</strong></td><td>JAK2 mutation → ↑ RBC → ↑ blood viscosity. Facial plethora, pruritus, splenomegaly</td></tr>
+      <tr><td><strong>Essential Thrombocythemia (ET)</strong></td><td>JAK2, CALR, or MPL mutation → ↑ megakaryocytes → ↑ platelets. May have splenomegaly</td></tr>
+      <tr><td><strong>TTP</strong></td><td>ADAMTS13 deficiency → microthrombi. Pentad: fever + hemolytic anemia + thrombocytopenia + renal failure + neurologic symptoms</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======================== 1.06 ======================== -->
+<div id="p06" class="section-page">
+  <div class="page-header">
+    <div><div class="page-badge">1.06</div></div>
+    <div>
+      <div class="page-title">Medical Oncology</div>
+      <div class="page-subtitle">Cancer Characteristics · Staging · Therapy · Prevention · Screening</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Common Cancers by Sex</div>
+    <table class="hy-table">
+      <tr><th>All Sexes</th><th>Males</th><th>Females</th></tr>
+      <tr><td>Breast Cancer</td><td>Lung Cancer</td><td>Breast Cancer</td></tr>
+      <tr><td>Lung Cancer</td><td>Colorectal Cancer</td><td>Colorectal Cancer</td></tr>
+      <tr><td>Colorectal Cancer</td><td>Prostate Cancer</td><td>Cervical Cancer</td></tr>
+      <tr><td>Liver Cancer (Asia: higher incidence)</td><td>—</td><td>—</td></tr>
+    </table>
+    <div class="alert alert-red" style="margin-top:10px"><strong>Lung cancer:</strong> Disproportionately HIGH mortality in both sexes · One of the shortest 5-year survival rates · Biologically more virulent</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Phenotypic Characteristics of Malignant Cells</div>
+    <table class="hy-table">
+      <tr><th>Characteristic</th><th>Mechanism</th></tr>
+      <tr><td><strong>Deregulated cell proliferation</strong></td><td>Loss of tumor suppressors (Rb, p53) + gain of oncogenes (Ras, Myc). Aberrant cell cycle control</td></tr>
+      <tr><td><strong>Failure to differentiate</strong></td><td>Arrest before terminal differentiation. Retains stem cell properties. Common in leukemias (chromosomal translocations)</td></tr>
+      <tr><td><strong>Loss of normal apoptosis</strong></td><td>↑ p53 inactivation, ↑ Bcl-2 (antiapoptotic). ↑ Survival despite oncogenic mutations</td></tr>
+      <tr><td><strong>Genetic instability</strong></td><td>DNA repair defects → microsatellite instability (MIN) or chromosomal instability (CIN) → aneuploidy. p53, BRCA1/2, mismatch repair genes</td></tr>
+      <tr><td><strong>Loss of replicative senescence</strong></td><td>Express telomerase → maintain telomeres → continue dividing beyond Hayflick limit</td></tr>
+      <tr><td><strong>Nonresponsiveness to growth-inhibiting signals</strong></td><td>Lost response to signals to stop proliferating (overgrown the niche)</td></tr>
+      <tr><td><strong>Increased angiogenesis</strong></td><td>↑ VEGF, FGF, IL-8, angiopoietin. Angiogenesis throughout tumor formation, growth, and metastasis</td></tr>
+      <tr><td><strong>Invasion & Metastasis</strong></td><td>Loss of E-cadherin (→ N-cadherin switch via Twist/Snail). MMPs break down ECM. VEGF promotes vessel formation. EMT transition</td></tr>
+      <tr><td><strong>Evasion of immune system</strong></td><td>↓ MHC class I & II. Induces T-cell tolerance. ↑ Regulatory T cells. Antigenic loss variants</td></tr>
+      <tr><td><strong>Shift in cell metabolism</strong></td><td>Aerobic glycolysis (Warburg effect) even in presence of O2 → building blocks for malignant cell proliferation</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ TNM Staging System</div>
+    <table class="hy-table">
+      <tr><th>Component</th><th>Values</th><th>Meaning</th></tr>
+      <tr>
+        <td><strong>T (Tumor)</strong></td>
+        <td>Tx, T0, T1–T4</td>
+        <td>Tx = not assessable. T0 = no tumor. T1 = small. T4 = large or invading adjacent organ. Solid: size + infiltration. Hollow: depth of bowel wall penetration</td>
+      </tr>
+      <tr>
+        <td><strong>N (Nodes)</strong></td>
+        <td>Nx, N0, N1–N3</td>
+        <td>N0 = no nodal involvement (best). N1–N3 = number/location of nodes. <strong>Non-regional LN involvement = M1 = Stage IV automatically</strong></td>
+      </tr>
+      <tr>
+        <td><strong>M (Metastasis)</strong></td>
+        <td>Mx, M0, M1a/b</td>
+        <td>M1a = one organ or less severe. M1b = multiple organs or severe location</td>
+      </tr>
+    </table>
+    <div class="two-col" style="margin-top:12px">
+      <div class="subsection">
+        <div class="subsection-title">Clinical Staging (cTNM)</div>
+        <ul class="hy-list">
+          <li>Determined by <strong>clinician</strong></li>
+          <li>Based on PE + imaging (CT, PET, isotopic scans)</li>
+          <li>For <strong>primary/definitive treatment planning</strong></li>
+          <li>Pre-operative</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">Pathologic Staging (pTNM)</div>
+        <ul class="hy-list">
+          <li>Determined by <strong>pathologist</strong></li>
+          <li>Uses surgical pathology report + intraoperative palpation</li>
+          <li>For <strong>adjuvant phase treatment</strong> + survivorship</li>
+          <li>More directly associated with survivorship</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alert alert-yellow" style="margin-top:8px">
+      <strong>Supraclavicular Node Involvement → Staging:</strong><br>
+      Gastric → M1 (Stage 4) · Breast → Stage 3C minimum · Head/Neck → Stage 4B minimum
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Performance Status — When to Shift to Palliative</div>
+    <div class="two-col">
+      <div class="subsection">
+        <div class="subsection-title">Karnofsky Performance Index</div>
+        <ul class="hy-list"><li>100 = asymptomatic</li><li>≤70 = poor status → <strong>do NOT give treatment</strong></li><li>0 = dead</li></ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">ECOG Performance Status</div>
+        <ul class="hy-list"><li>0 = asymptomatic</li><li>≥3 = poor status → shift to palliative</li><li>4 = bed-bound most of the time</li><li>5 = dead</li></ul>
+      </div>
+    </div>
+    <div class="alert alert-red">NOT a cardio-pulmonary evaluation. Young/healthy patients debilitated by cancer can still have poor status.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Monoclonal Antibody Nomenclature</div>
+    <div class="mnemonic">
+      <div class="title">Formula: [prefix] + [TARGET] + [SOURCE] + "mab"</div>
+      <strong>Source:</strong> -xi- = Chimeric · -mu- = Human · -zu- = Humanized<br>
+      <strong>Target:</strong> -tu- = Tumor · -ci- = Cardiovascular · -li- / -lum- = Immune
+    </div>
+    <table class="hy-table">
+      <tr><th>Drug</th><th>Breakdown</th><th>Target</th></tr>
+      <tr><td><strong>Trastuzumab</strong></td><td>Tras + tu + zu + mab</td><td>Humanized mAb against HER2 (tumor)</td></tr>
+      <tr><td><strong>Rituximab</strong></td><td>Ri + tu + xi + mab</td><td>Chimeric mAb against CD20 (tumor)</td></tr>
+      <tr><td><strong>Pembrolizumab</strong></td><td>Pembro + li + zu + mab</td><td>Humanized mAb against PD-1 (immunotherapy)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Past Medical History & Cancer Risk</div>
+    <table class="hy-table">
+      <tr><th>History</th><th>Associated Cancer</th></tr>
+      <tr><td>Hepatitis B → Cirrhosis</td><td>Hepatocellular Carcinoma (HCC)</td></tr>
+      <tr><td>HIV</td><td>Kaposi's Sarcoma</td></tr>
+      <tr><td>EBV</td><td>Nasopharyngeal Cancer</td></tr>
+      <tr><td>HPV</td><td>Cervical and Anal Cancers</td></tr>
+      <tr><td>Undescended testis (Cryptorchidism)</td><td>Testicular / Germ Cell Carcinoma</td></tr>
+      <tr><td>IBD / Crohn's Disease</td><td>Colon Cancer</td></tr>
+      <tr><td>Betel nut chewing (Cordillera)</td><td>Head and Neck Cancers</td></tr>
+      <tr><td>Childhood cancer tx (Lymphoma)</td><td>Secondary breast, lung, skin cancer</td></tr>
+      <tr><td>BRCA1/BRCA2 mutation</td><td>HBOC: up to 80% lifetime ovarian Ca risk; bilateral breast Ca</td></tr>
+      <tr><td>Lynch syndrome (HNPCC)</td><td>Colorectal cancer (no polyps)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Chemotherapy Principles</div>
+    <ul class="hy-list">
+      <li><strong>Adjuvant</strong> = post-operative, no clinically detectable disease, multiple cycles</li>
+      <li><strong>Neoadjuvant</strong> = pre-operative (shrink tumor → resectable)</li>
+      <li><strong>Metastatic</strong> = gross disease</li>
+      <li>Most effective when <strong>tumor burden is low</strong> (highest growth rate)</li>
+      <li>Combination therapy rationale: target multiple cell cycle phases → prevent resistance</li>
+      <li>S-phase specific + M-phase specific drugs combined</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Dietary Carcinogens (Class 1 Carcinogens)</div>
+    <table class="hy-table">
+      <tr><th>Food/Behavior</th><th>Cancer</th></tr>
+      <tr><td>Dry salted fermented fish (Chinese-style)</td><td>Nasopharyngeal Cancer</td></tr>
+      <tr><td>Grain alcohol</td><td>Head & Neck / Liver Cancer</td></tr>
+      <tr><td>Red meat / Processed meat</td><td>GI Cancer (colorectal)</td></tr>
+      <tr><td>Smoking</td><td>Lung, Head/Neck, Esophageal, Pancreatic, Bladder, Cervical</td></tr>
+      <tr><td>Excess body weight</td><td>Endometrium, Esophagus (adenoCA), Liver, Kidney, Ovary, Breast (postmenopausal), Thyroid, Pancreas, Colon</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======================== 1.07 ======================== -->
+<div id="p07" class="section-page">
+  <div class="page-header">
+    <div><div class="page-badge">1.07</div></div>
+    <div>
+      <div class="page-title">Enlarged Spleen & Lymph Nodes</div>
+      <div class="page-subtitle">Lymphadenopathy · Splenomegaly · Physical Exam · Lab Findings</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ General Rules of Lymphadenopathy</div>
+    <table class="hy-table">
+      <tr><th>Feature</th><th>Benign</th><th>Malignant</th></tr>
+      <tr><td><strong>Age</strong></td><td>&lt;50 years → likely benign</td><td>&gt;50 years → think malignancy</td></tr>
+      <tr><td><strong>Size</strong></td><td>&lt;1 cm usually benign</td><td>Large, rapidly growing</td></tr>
+      <tr><td><strong>Texture</strong></td><td>Soft, mobile</td><td><strong>Firm, fixed</strong>, skin involvement</td></tr>
+      <tr><td><strong>Tenderness</strong></td><td>Tender = suggests inflammation (bacterial)</td><td>Non-tender (exception: rapidly enlarging lymphoma)</td></tr>
+      <tr><td><strong>Rate of growth</strong></td><td>Rapid + tender = inflamed/infected</td><td>Rapid + non-tender = aggressive (lymphoma/leukemia)</td></tr>
+      <tr><td><strong>Location</strong></td><td>Axillary, inguinal, cervical = may be benign</td><td><strong>Supraclavicular, intra-abdominal, retroperitoneal = almost always malignant</strong></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Special Lymph Nodes — Immediate Action</div>
+    <div class="two-col">
+      <div class="subsection">
+        <div class="subsection-title">Supraclavicular / Scalene Nodes</div>
+        <ul class="hy-list">
+          <li>Almost always <strong>ABNORMAL</strong></li>
+          <li><strong>Biopsy IMMEDIATELY</strong> (do NOT trial antibiotics)</li>
+          <li>Highly likely malignant</li>
+        </ul>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">Virchow's Node (Left Supraclavicular)</div>
+        <ul class="hy-list">
+          <li>Associated with <strong>GI cancers</strong> (originally gastric, now any GI)</li>
+          <li>Also: breast, head/neck, lung cancers can invade</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alert alert-red"><strong>Immediate biopsy indicated for:</strong> Firm/solitary node · Supraclavicular adenopathy · Intra-abdominal/retroperitoneal adenopathy · Older patient (&gt;50) · Smoker · High cancer risk</div>
+    <div class="alert alert-yellow"><strong>⚠️ AVOID glucocorticoids if malignancy suspected!</strong> Lymphoma is very sensitive → steroids shrink nodes → makes biopsy difficult + masks diagnosis. (Steroids ARE part of lymphoma treatment)</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Biopsy Approach</div>
+    <table class="hy-table">
+      <tr><th>Biopsy Type</th><th>Use</th><th>Notes</th></tr>
+      <tr><td><strong>Excisional Biopsy</strong></td><td><strong>Gold standard</strong> for lymphoma</td><td>Remove entire node. Difficult in large nodes</td></tr>
+      <tr><td><strong>Core Needle Biopsy</strong></td><td>"Spaghetti strand" — evaluates architecture</td><td>Enough cells for molecular/genetic testing</td></tr>
+      <tr><td><strong>FNA (Fine Needle Aspiration)</strong></td><td><strong>NOT recommended</strong> for initial lymphoma diagnosis</td><td>Only for: thyroid nodules or relapse confirmation</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Infectious Causes of Lymphadenopathy</div>
+    <table class="hy-table">
+      <tr><th>Cause</th><th>Examples</th></tr>
+      <tr><td>Viral</td><td>EBV (infectious mononucleosis), CMV, HIV, herpes viruses, measles, rubella, adenovirus, varicella, HHV-8</td></tr>
+      <tr><td>Bacterial</td><td>Strep, Staph, Cat-scratch disease (Bartonella), TB, atypical mycobacteria, syphilis, leprosy, brucellosis</td></tr>
+      <tr><td>Fungal</td><td>Histoplasmosis, coccidioidomycosis, paracoccidioidomycosis</td></tr>
+      <tr><td>Parasitic</td><td>Toxoplasmosis, leishmaniasis, trypanosomiasis, filariasis</td></tr>
+      <tr><td>Rickettsial</td><td>Scrub typhus, Q fever (NOT common in Philippines)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Spleen — Physiology & Physical Exam</div>
+    <div class="two-col">
+      <div>
+        <div class="subsection-title" style="margin-bottom:8px">Normal Spleen</div>
+        <ul class="hy-list">
+          <li>&lt;250 grams</li>
+          <li>Lies within rib cage</li>
+          <li>13 cm by ultrasound</li>
+          <li>12 × 7 cm by radionuclide scan</li>
+          <li><strong>Not palpable</strong></li>
+        </ul>
+        <div style="margin-top:10px">
+        <div class="subsection-title" style="margin-bottom:8px">3 Physiologic Roles (Adaptive Functions)</div>
+        <ul class="hy-list">
+          <li>Quality control RBCs (<strong>red pulp</strong>) — removes senescent/defective RBCs</li>
+          <li>Antibody synthesis (<strong>white pulp</strong>) — B-cell proliferation → plasma cells</li>
+          <li>Removal of antibody-coated bacteria from circulation</li>
+          <li>Extramedullary hematopoiesis (when bone marrow fails)</li>
+        </ul>
+        </div>
+      </div>
+      <div>
+        <div class="subsection-title" style="margin-bottom:8px">Percussion Methods</div>
+        <table class="hy-table">
+          <tr><th>Method</th><th>Normal</th><th>Abnormal</th></tr>
+          <tr><td><strong>Nixon's</strong><br><small>Right lateral decubitus</small></td><td>Dullness upper border 6–8 cm above costal margin</td><td>&gt;8 cm</td></tr>
+          <tr><td><strong>Castell's</strong><br><small>Supine; 8th-9th ICS anterior axillary line</small></td><td>Resonant throughout (expiration + inspiration)</td><td>Dull on full inspiration</td></tr>
+          <tr><td><strong>Traube's</strong><br><small>Supine; medial→lateral, normal breathing</small></td><td>Resonant</td><td>Dull</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="alert alert-blue" style="margin-top:10px"><strong>Key:</strong> Palpable spleen does NOT always indicate disease — only significant if associated with other clinical findings. Even enlarged spleen on US but not palpable = NOT clinically significant.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Mechanisms of Splenomegaly</div>
+    <table class="hy-table">
+      <tr><th>Mechanism</th><th>Examples</th></tr>
+      <tr><td><strong>1. Hyperplasia</strong> (↑ demand on normal functions)</td><td>Reticuloendothelial: hereditary spherocytosis, thalassemia. Immune: infectious mononucleosis, SBE, Felty's syndrome (RA + splenomegaly + neutropenia), SLE, ITP</td></tr>
+      <tr><td><strong>2. Passive Congestion</strong> (impaired venous drainage)</td><td>Cirrhosis (<strong>most important</strong>), Budd-Chiari syndrome, Congestive Heart Failure, portal hypertension</td></tr>
+      <tr><td><strong>3. Infiltrative Disease</strong></td><td>Lymphomas, amyloidosis, Gaucher's disease, myeloproliferative disorders, myelofibrosis (<strong>most important</strong>)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Post-Splenectomy Findings & Complications</div>
+    <div class="two-col">
+      <div class="subsection">
+        <div class="subsection-title">Blood Cell Findings After Splenectomy</div>
+        <table class="hy-table">
+          <tr><th>Finding</th><th>Description</th></tr>
+          <tr><td><strong>Anisopoikilocytosis</strong></td><td>Differences in size and shape of RBCs</td></tr>
+          <tr><td><strong>Howell-Jolly Bodies</strong></td><td>Inclusion bodies of <strong>DNA</strong> inside RBCs (nuclear remnants). Normally removed by spleen. Also in maturation disorders</td></tr>
+          <tr><td><strong>Heinz Bodies</strong></td><td>Denatured <strong>hemoglobin</strong> (literature). Irregular, hazy borders (vs. Howell-Jolly's dot-like appearance). Stain with brilliant cresyl blue</td></tr>
+        </table>
+      </div>
+      <div class="subsection">
+        <div class="subsection-title">Splenectomy Complications</div>
+        <ul class="hy-list">
+          <li>Leukocytosis</li>
+          <li>Thrombocytosis</li>
+          <li>Red cell abnormalities</li>
+          <li><strong>Bacterial infections — ENCAPSULATED bacteria (most common)</strong></li>
+          <li>Vaccinate BEFORE elective splenectomy</li>
+          <li>Emergency splenectomy: vaccinate <strong>2 weeks AFTER</strong></li>
+        </ul>
+        <div class="alert alert-red" style="margin-top:8px"><strong>Splenectomy is LAST RESORT</strong> for cirrhosis, myelofibrosis, or primary blood disorders → may cause rapid liver function deterioration</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⭐ Howell-Jolly vs Heinz Bodies</div>
+    <table class="hy-table">
+      <tr><th></th><th>Howell-Jolly Bodies</th><th>Heinz Bodies</th></tr>
+      <tr><td>Composition</td><td><strong>DNA</strong> (nuclear remnants)</td><td><strong>Denatured hemoglobin</strong> (protein)</td></tr>
+      <tr><td>Appearance</td><td>Specific dot-like appearance</td><td>Irregular, hazy borders</td></tr>
+      <tr><td>When seen</td><td>After splenectomy, maturation/dysplastic disorders</td><td>Oxidative hemolysis, G6PD deficiency</td></tr>
+      <tr><td>Stain</td><td>Standard Giemsa</td><td>Brilliant cresyl blue</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ======================== MCQ ======================== -->
+<div id="pmcq" class="section-page">
+  <div class="page-header">
+    <div><div class="page-badge">MCQ</div></div>
+    <div>
+      <div class="page-title">Practice Questions</div>
+      <div class="page-subtitle">High-yield questions across all topics</div>
+    </div>
+  </div>
+
+  <div id="mcq-container"></div>
+  <div id="mcq-score" class="score-display"></div>
+  <button class="mcq-btn" id="submit-all" onclick="submitAll()" style="font-size:14px;padding:12px 28px;margin-top:10px">Check All Answers</button>
+  <button class="mcq-btn" onclick="resetAll()" style="background:var(--text3);font-size:14px;padding:12px 28px;margin-top:10px;margin-left:10px">Reset</button>
+</div>
+
+<!-- ======================== BUZZWORDS ======================== -->
+<div id="pbuzz" class="section-page">
+  <div class="page-header">
+    <div><div class="page-badge">KEY</div></div>
+    <div>
+      <div class="page-title">Buzzwords & Must-Knows</div>
+      <div class="page-subtitle">Classic associations, triggers, and one-liners</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Prevention & Screening</div>
+    <div class="buzz-grid">
+      <div class="buzz-item"><div class="buzz-word">Lead time bias</div><div class="buzz-def">Diagnosis moved earlier, death NOT delayed → false survival improvement</div></div>
+      <div class="buzz-item"><div class="buzz-word">Length time bias</div><div class="buzz-def">Screening catches slow-growing disease → screened group appears to survive better</div></div>
+      <div class="buzz-item"><div class="buzz-word">Primordial prevention</div><div class="buzz-def">Prevents risk factor development (before risk factors appear)</div></div>
+      <div class="buzz-item"><div class="buzz-word">Greatest preventive measure</div><div class="buzz-def">Help patients QUIT SMOKING → 3–5 year life gain in 35-yr-old</div></div>
+      <div class="buzz-item"><div class="buzz-word">Osteoporosis screening</div><div class="buzz-def">DEXA scan. Women &gt;65 OR &gt;60 with risk factors</div></div>
+      <div class="buzz-item"><div class="buzz-word">CAGE questionnaire</div><div class="buzz-def">Cut down · Annoyed · Guilty · Eye opener → screens for alcohol abuse</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Global Health</div>
+    <div class="buzz-grid">
+      <div class="buzz-item"><div class="buzz-word">Alma-Ata Declaration</div><div class="buzz-def">1978 · "Health for all by 2000" · Health inequality focus</div></div>
+      <div class="buzz-item"><div class="buzz-word">Leading DALYs cause</div><div class="buzz-def">Neonatal Disorders</div></div>
+      <div class="buzz-item"><div class="buzz-word">Leading cause of death</div><div class="buzz-def">Ischemic Heart Disease (IHD)</div></div>
+      <div class="buzz-item"><div class="buzz-word">Root cause of poor health</div><div class="buzz-def">POVERTY</div></div>
+      <div class="buzz-item"><div class="buzz-word">RA 11223</div><div class="buzz-def">Universal Health Care Act (July 2018). PhilHealth. Right to health of all Filipinos</div></div>
+      <div class="buzz-item"><div class="buzz-word">SDG target</div><div class="buzz-def">Universal health care by 2030</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Climate Change</div>
+    <div class="buzz-grid">
+      <div class="buzz-item"><div class="buzz-word">Philippines WRI rank</div><div class="buzz-def">#1 globally on World Risk Index 2024 (score 46.9)</div></div>
+      <div class="buzz-item"><div class="buzz-word">Most direct link CC → health</div><div class="buzz-def">Air pollution</div></div>
+      <div class="buzz-item"><div class="buzz-word">Leading weather-related death</div><div class="buzz-def">Heat stress (heat illness) — medical emergency</div></div>
+      <div class="buzz-item"><div class="buzz-word">Greatest vector-borne disease</div><div class="buzz-def">MALARIA — greatest VBD cause of morbidity and death worldwide</div></div>
+      <div class="buzz-item"><div class="buzz-word">Extreme precipitation pathogens</div><div class="buzz-def">Vibrio + Leptospira (most common)</div></div>
+      <div class="buzz-item"><div class="buzz-word">Particulate matter → CVD</div><div class="buzz-def">Most important environmental risk factor for MI, CVA, heart failure, HTN, DM, arrhythmias</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Geriatrics</div>
+    <div class="buzz-grid">
+      <div class="buzz-item"><div class="buzz-word">SASP</div><div class="buzz-def">Senescence Associated Secretory Phenotype — cytokines released by senescent cells → systemic inflammation</div></div>
+      <div class="buzz-item"><div class="buzz-word">Senolytics</div><div class="buzz-def">Drugs that eliminate senescent cells; delay aging</div></div>
+      <div class="buzz-item"><div class="buzz-word">Hutchinson-Gilford Progeria</div><div class="buzz-def">De novo LMNA mutation → progerin. Death in teen years. Atherosclerosis, kidney failure</div></div>
+      <div class="buzz-item"><div class="buzz-word">Cockayne Syndrome</div><div class="buzz-def">ERCC-6 & ERCC-8. Photosensitivity (xeroderma pigmentosum). Death in childhood</div></div>
+      <div class="buzz-item"><div class="buzz-word">Delirium drug of choice</div><div class="buzz-def">Low-dose haloperidol. AVOID benzodiazepines</div></div>
+      <div class="buzz-item"><div class="buzz-word">Felty's syndrome</div><div class="buzz-def">Triad: Rheumatoid arthritis + Splenomegaly + Neutropenia</div></div>
+      <div class="buzz-item"><div class="buzz-word">Muscle strength in elderly</div><div class="buzz-def">Strong INDEPENDENT predictor of mortality</div></div>
+      <div class="buzz-item"><div class="buzz-word">Polypharmacy definition</div><div class="buzz-def">5–9 simultaneous drugs · ADEs → 10,000 hospitalizations/yr</div></div>
+      <div class="buzz-item"><div class="buzz-word">Warfarin in elderly</div><div class="buzz-def">Most dangerous ADE drug → GI bleeding, hematuria. Monitor PT</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Hematology</div>
+    <div class="buzz-grid">
+      <div class="buzz-item"><div class="buzz-word">Polycythemia Vera lab clue</div><div class="buzz-def">JAK2 mutation + low EPO (&lt;5 IU/L) + facial plethora + pruritus + splenomegaly</div></div>
+      <div class="buzz-item"><div class="buzz-word">Iron deficiency anemia</div><div class="buzz-def">Microcytic, hypochromic + low iron, ferritin, TSAT + HIGH TIBC + reactive thrombocytosis</div></div>
+      <div class="buzz-item"><div class="buzz-word">TTP pentad</div><div class="buzz-def">Fever + hemolytic anemia + thrombocytopenia + renal failure + neurologic symptoms</div></div>
+      <div class="buzz-item"><div class="buzz-word">Hemophilia</div><div class="buzz-def">Prolonged aPTT (factor VIII or IX def). Spontaneous hemarthroses = hallmark of severe hemophilia</div></div>
+      <div class="buzz-item"><div class="buzz-word">Mixing study corrects</div><div class="buzz-def">→ Factor DEFICIENCY. Does NOT correct → inhibitor (autoimmune)</div></div>
+      <div class="buzz-item"><div class="buzz-word">Howell-Jolly vs Heinz</div><div class="buzz-def">Howell-Jolly = DNA (dot-like). Heinz = denatured hemoglobin (hazy borders)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Oncology</div>
+    <div class="buzz-grid">
+      <div class="buzz-item"><div class="buzz-word">Gold standard for cancer dx</div><div class="buzz-def">BIOPSY (tissue biopsy)</div></div>
+      <div class="buzz-item"><div class="buzz-word">Virchow's node</div><div class="buzz-def">Left supraclavicular → GI cancer (any GI, originally gastric)</div></div>
+      <div class="buzz-item"><div class="buzz-word">Non-regional LN</div><div class="buzz-def">→ Automatically M1 = Stage IV regardless of tumor size</div></div>
+      <div class="buzz-item"><div class="buzz-word">Loss of E-cadherin</div><div class="buzz-def">→ Invasion/metastasis. Twist and Snail transcription factors. EMT transition</div></div>
+      <div class="buzz-item"><div class="buzz-word">HBOC syndrome</div><div class="buzz-def">BRCA1/2 mutation → up to 80% lifetime ovarian Ca risk, bilateral breast Ca, consider prophylactic oophorectomy</div></div>
+      <div class="buzz-item"><div class="buzz-word">Lynch syndrome</div><div class="buzz-def">HNPCC. DNA mismatch repair genes. Colorectal Ca WITHOUT polyps</div></div>
+      <div class="buzz-item"><div class="buzz-word">Poor performance status</div><div class="buzz-def">Karnofsky ≤70, ECOG ≥3 → shift to PALLIATIVE CARE</div></div>
+      <div class="buzz-item"><div class="buzz-word">Lumpectomy vs Mastectomy</div><div class="buzz-def">Same outcome in operable breast cancer (lumpectomy + XRT + axillary dissection = modified radical mastectomy)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Lymph Nodes & Spleen</div>
+    <div class="buzz-grid">
+      <div class="buzz-item"><div class="buzz-word">Supraclavicular node</div><div class="buzz-def">Almost always ABNORMAL → biopsy IMMEDIATELY</div></div>
+      <div class="buzz-item"><div class="buzz-word">Avoid glucocorticoids</div><div class="buzz-def">If malignancy suspected → shrinks lymphoma nodes → masks diagnosis, complicates biopsy</div></div>
+      <div class="buzz-item"><div class="buzz-word">Felty's syndrome</div><div class="buzz-def">RA + Splenomegaly + Neutropenia</div></div>
+      <div class="buzz-item"><div class="buzz-word">Splenectomy vaccination</div><div class="buzz-def">Elective: vaccinate BEFORE. Emergency: vaccinate 2 weeks AFTER</div></div>
+      <div class="buzz-item"><div class="buzz-word">Myelofibrosis</div><div class="buzz-def">Most important cause of infiltrative splenomegaly. Fibrosis in bone marrow → extramedullary hematopoiesis</div></div>
+      <div class="buzz-item"><div class="buzz-word">Castleman's disease</div><div class="buzz-def">Giant lymph node hyperplasia — can be mistaken for lymphoma</div></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// Navigation
+function show(id) {
+  document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const navItems = document.querySelectorAll('.nav-item');
+  const map = {p01:0,p02:1,p03:2,p04:3,p05:4,p06:5,p07:6,pmcq:7,pbuzz:8};
+  if(map[id] !== undefined) navItems[map[id]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// MCQ Data
+const questions = [
+  {
+    topic:"1.01",
+    q:"A community program is established that promotes regular exercise and healthy eating among schoolchildren BEFORE they develop any risk factors for chronic disease. Which level of prevention does this represent?",
+    opts:["Primary prevention","Secondary prevention","Tertiary prevention","Primordial prevention"],
+    ans:3,
+    explain:"Primordial prevention focuses on preventing the development of risk factors for disease, not just the disease itself. It targets upstream determinants (eating patterns, physical activity, social determinants)."
+  },
+  {
+    topic:"1.01",
+    q:"Screening for a disease tends to identify slowly progressive cases more than rapidly progressive ones, making the screened population appear to have better survival. This is an example of:",
+    opts:["Lead time bias","Recall bias","Length time bias","Selection bias"],
+    ans:2,
+    explain:"Length time bias occurs because screenings preferentially identify slowly progressive diseases (longer preclinical window). The screened population appears to survive better because it's enriched with slow-growing disease, not because screening actually extends survival."
+  },
+  {
+    topic:"1.01",
+    q:"Which of the following preventive interventions offers the GREATEST average increase in life expectancy?",
+    opts:["Mammography in women 50–70 (1 month)","Regular exercise 30 min 3×/week in 40-yr-old man (up to 2 years)","Quitting smoking in a 35-year-old (3–5 years)","Pap smears (2–3 months)"],
+    ans:2,
+    explain:"Quitting smoking in a 35-year-old smoker yields the greatest average life expectancy gain of 3–5 years. It is also the single greatest preventive healthcare measure."
+  },
+  {
+    topic:"1.02",
+    q:"What is the leading cause of disability-adjusted life years (DALYs) globally?",
+    opts:["Ischemic Heart Disease","Stroke","Neonatal Disorders","COPD"],
+    ans:2,
+    explain:"Neonatal disorders are the #1 cause of DALYs globally. However, ischemic heart disease is the #1 cause of death worldwide. These are commonly confused."
+  },
+  {
+    topic:"1.03",
+    q:"A typhoon causes massive flooding in Metro Manila. Which of the following pathogens is MOST commonly associated with subsequent infectious disease outbreaks in this setting?",
+    opts:["Mycobacterium tuberculosis","Vibrio and Leptospira","Streptococcus pneumoniae","Plasmodium falciparum"],
+    ans:1,
+    explain:"Vibrio and Leptospira are the most common pathogens associated with extreme precipitation events. Metro Manila flooding classically leads to leptospirosis outbreaks."
+  },
+  {
+    topic:"1.03",
+    q:"Which vector-borne disease is the single greatest cause of morbidity and death globally?",
+    opts:["Dengue fever","Lyme disease","Malaria","West Nile virus"],
+    ans:2,
+    explain:"Malaria is the single greatest vector-borne disease cause of morbidity and death in the world. Higher temperatures promote higher mosquito-biting rates, shorter parasite reproductive cycles, and longer vector survival."
+  },
+  {
+    topic:"1.04",
+    q:"A patient's skin biopsy shows brown, autofluorescent pigment within cellular lysosomes. This finding is characteristic of:",
+    opts:["Amyloid deposition","Lipofuscin accumulation — aging cells","Hemosiderin deposits","Melanin pigmentation"],
+    ans:1,
+    explain:"Lipofuscin is a brown autofluorescent pigment found within cellular lysosomes in old age. It is a characteristic histologic feature of aging cells and results from impaired autophagy."
+  },
+  {
+    topic:"1.04",
+    q:"An elderly patient presents acutely with confusion, fluctuating level of consciousness, and inattention following hip replacement surgery. The MOST appropriate drug treatment is:",
+    opts:["Lorazepam (benzodiazepine)","Low-dose haloperidol","High-dose risperidone","Propofol infusion"],
+    ans:1,
+    explain:"Low-dose haloperidol is the drug of choice for delirium when pharmacologic treatment is needed. Benzodiazepines should be AVOIDED as they may prolong or aggravate delirium."
+  },
+  {
+    topic:"1.04",
+    q:"Which progeroid syndrome is characterized by photosensitivity (xeroderma pigmentosum) and death during childhood?",
+    opts:["Werner's Syndrome","Hutchinson-Gilford Progeria","Cockayne Syndrome","Down Syndrome"],
+    ans:2,
+    explain:"Cockayne Syndrome involves mutations in ERCC-6 and ERCC-8 (DNA excision repair genes). It features photosensitivity, neurological impairment, and death during childhood."
+  },
+  {
+    topic:"1.05",
+    q:"A 46-year-old woman with prolonged menstruation has CBC showing: Hgb 6.8, MCV 69 fL, MCH 19, MCHC 21, RDW 18%, platelets 500,000. Iron = 16, TIBC = 380, ferritin = 8. What is the diagnosis?",
+    opts:["Anemia of chronic disease","Thalassemia minor","Iron deficiency anemia","Megaloblastic anemia"],
+    ans:2,
+    explain:"Classic iron deficiency anemia: low Hgb, low MCV (microcytic), low MCH/MCHC (hypochromic), high RDW (anisocytosis), reactive thrombocytosis. Low iron, ferritin, TSAT with HIGH TIBC = iron deficiency pattern."
+  },
+  {
+    topic:"1.05",
+    q:"A 35-year-old presents with elevated Hct >60%, EPO <5 IU/L, and splenomegaly on ultrasound. Which is the most likely diagnosis?",
+    opts:["Secondary erythrocytosis from COPD","Polycythemia Vera","Relative erythrocytosis (dehydration)","Hepatoma with ectopic EPO"],
+    ans:1,
+    explain:"Low EPO (&lt;5 IU/L) + elevated Hct + splenomegaly strongly suggests Polycythemia Vera (JAK2 mutation). Secondary causes would have elevated EPO. Relative polycythemia would normalize with hydration."
+  },
+  {
+    topic:"1.05",
+    q:"A patient presents with prolonged aPTT. Mixing studies with normal plasma correct the aPTT to normal. This finding indicates:",
+    opts:["A factor inhibitor (autoimmune)","Lupus anticoagulant","Factor deficiency","Disseminated intravascular coagulation"],
+    ans:2,
+    explain:"Correction of prolonged aPTT with mixing (normal plasma) = factor DEFICIENCY. If it does NOT correct, it suggests an INHIBITOR (usually autoimmune, like lupus anticoagulant)."
+  },
+  {
+    topic:"1.06",
+    q:"A 45-year-old woman with breast cancer is found to have enlarged left cervical lymph nodes. According to TNM staging principles, this finding classifies her as:",
+    opts:["Stage IIb","Stage IIIc","Stage IV (M1)","Cannot be staged without biopsy"],
+    ans:2,
+    explain:"Cervical lymph nodes are NON-REGIONAL for breast cancer. Metastasis to non-regional lymph nodes = M1 = Stage IV, regardless of primary tumor size or local lymph node status."
+  },
+  {
+    topic:"1.06",
+    q:"Which of the following best describes the mechanism of cancer cell invasion through the extracellular matrix?",
+    opts:["Upregulation of E-cadherin expression","Secretion of matrix metalloproteinases (MMPs) by tumor-associated macrophages","Increased expression of MHC class I molecules","Activation of the p53 apoptotic pathway"],
+    ans:1,
+    explain:"MMPs (matrix metalloproteinases) break down the cell membrane and extracellular matrix, allowing invasion. They are secreted by tumor-associated macrophages (TAMs) activated by TGF-β. This is a key step in invasion and metastasis."
+  },
+  {
+    topic:"1.07",
+    q:"A 68-year-old heavy smoker presents with a solitary, hard, non-tender 2.5 cm cervical lymph node present for 3 months. No other adenopathy. What is the MOST appropriate next step?",
+    opts:["10-day course of broad-spectrum antibiotics and reassess","Fine needle aspiration only if the node grows","Immediate excisional biopsy","Observation and follow-up in 6 weeks"],
+    ans:2,
+    explain:"Immediate excisional biopsy is indicated for: solitary, hard, non-tender cervical node in an OLDER patient with CHRONIC TOBACCO USE. This raises strong suspicion for metastatic head and neck squamous cell carcinoma. Do NOT delay with antibiotics or observation."
+  },
+  {
+    topic:"1.07",
+    q:"Which molecule differentiates a Howell-Jolly body from a Heinz body?",
+    opts:["Hemoglobin (Heinz) vs Phospholipid (Howell-Jolly)","DNA (Howell-Jolly) vs Denatured hemoglobin (Heinz)","RNA (Howell-Jolly) vs DNA (Heinz)","Iron (Heinz) vs Fibrin (Howell-Jolly)"],
+    ans:1,
+    explain:"Howell-Jolly bodies = DNA (nuclear remnants, dot-like appearance). Heinz bodies = denatured hemoglobin (irregular hazy borders, stain with brilliant cresyl blue). This is a classic differentiating question."
+  },
+  {
+    topic:"1.07",
+    q:"A patient with cirrhosis develops massive splenomegaly with severe thrombocytopenia. The surgeon considers splenectomy. What is the most important consideration?",
+    opts:["Perform splenectomy immediately as it corrects the thrombocytopenia","Vaccinate against encapsulated bacteria 2 weeks after surgery","Splenectomy should be used as a LAST RESORT due to risk of rapid liver function deterioration","FNA of the spleen should confirm the diagnosis first"],
+    ans:2,
+    explain:"For cirrhosis, myelofibrosis, or primary blood disorders, splenectomy is reserved as the LAST RESORT because it may cause rapid deterioration of liver function. This is a critical distinction from other indications for splenectomy."
+  },
+  {
+    topic:"1.04",
+    q:"Which of the following correctly identifies what the Timed Get Up and Go test measures in elderly patients?",
+    opts:["Cognitive function and memory recall","Functional mobility and fall risk (Normal <10s, Abnormal >20s)","Grip strength and muscle mass","Hearing impairment and speech recognition"],
+    ans:1,
+    explain:"The Timed Get Up and Go test measures functional mobility and fall risk. Normal: completes task in <10 seconds. Abnormal: >20 seconds. Low scores correlate with good functional independence; high scores with poor independence and higher fall risk."
+  },
+  {
+    topic:"1.05",
+    q:"Which of the following is TRUE regarding a palpable spleen?",
+    opts:["A palpable spleen always indicates splenic infarction","A palpable spleen is always clinically significant","A palpable spleen may be clinically insignificant in the absence of other disease","A normal-weight spleen is usually palpable"],
+    ans:2,
+    explain:"A palpable spleen does NOT always indicate disease. It may be found in the absence of other clinical findings and may be clinically insignificant. Even an enlarged spleen visible on ultrasound but not palpable is NOT considered clinically significant."
+  },
+  {
+    topic:"1.01",
+    q:"According to USPSTF, what is the recommended screening test for cervical cancer in women aged 30–65?",
+    opts:["Pap smear alone every year","Pap smear every 3 years OR Pap + HPV co-testing every 5 years","Colposcopy every 5 years","HPV vaccination is sufficient; no further screening needed"],
+    ans:1,
+    explain:"USPSTF recommends: Pap smear alone every 3 years (ages 21–65) OR co-testing with Pap + HPV testing every 5 years (if HPV negative) for ages 30–65. Pap alone for 21–29 (HPV testing not recommended below 30)."
+  }
+];
+
+function buildMCQ() {
+  const container = document.getElementById('mcq-container');
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'mcq-card';
+    div.innerHTML = `
+      <div class="mcq-num">Q${i+1} — Topic ${q.topic}</div>
+      <div class="mcq-q">${q.q}</div>
+      <div class="mcq-options" id="opts-${i}">
+        ${q.opts.map((o,j) => `
+          <label id="lbl-${i}-${j}">
+            <input type="radio" name="q${i}" value="${j}" onchange="selectOpt(${i},${j})"> ${String.fromCharCode(65+j)}. ${o}
+          </label>
+        `).join('')}
+      </div>
+      <div class="mcq-explain" id="exp-${i}">✅ <strong>Answer: ${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</strong><br>${q.explain}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function selectOpt(qIdx, optIdx) {
+  // just store selection
+}
+
+function submitAll() {
+  let correct = 0;
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const explain = document.getElementById(`exp-${i}`);
+    explain.style.display = 'block';
+    for(let j=0; j<q.opts.length; j++) {
+      const lbl = document.getElementById(`lbl-${i}-${j}`);
+      lbl.classList.remove('correct','wrong');
+      if(j === q.ans) lbl.classList.add('correct');
+      else if(selected && parseInt(selected.value) === j) lbl.classList.add('wrong');
+    }
+    if(selected && parseInt(selected.value) === q.ans) correct++;
+  });
+  const score = document.getElementById('mcq-score');
+  score.style.display = 'block';
+  const pct = Math.round(correct/questions.length*100);
+  score.textContent = `Score: ${correct}/${questions.length} (${pct}%) — ${pct>=80?'Excellent! 🎉':pct>=60?'Keep studying! 📚':'Review the material again 🔄'}`;
+  score.style.background = pct>=80?'var(--accent4)':pct>=60?'var(--accent3)':'var(--danger)';
+}
+
+function resetAll() {
+  questions.forEach((q, i) => {
+    const radios = document.querySelectorAll(`input[name="q${i}"]`);
+    radios.forEach(r => r.checked = false);
+    document.getElementById(`exp-${i}`).style.display = 'none';
+    for(let j=0; j<q.opts.length; j++) {
+      const lbl = document.getElementById(`lbl-${i}-${j}`);
+      lbl.classList.remove('correct','wrong');
+    }
+  });
+  const score = document.getElementById('mcq-score');
+  score.style.display = 'none';
+}
+
+buildMCQ();
+</script>
+</body>
+</html>

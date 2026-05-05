@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MED 2 Block Reviewer | Cardiopulmonary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f5f0e8;
+    --surface: #fffdf8;
+    --surface2: #fff8ee;
+    --border: #e2d9c8;
+    --text: #2c2416;
+    --muted: #7a6e5f;
+
+    --resp: #2d7d9a;
+    --resp-bg: #e8f4f8;
+    --resp-light: #c8e8f2;
+
+    --hemo: #b33a3a;
+    --hemo-bg: #fbeaea;
+    --hemo-light: #f5c8c8;
+
+    --cvd: #4a6741;
+    --cvd-bg: #eaf2e8;
+    --cvd-light: #c8dfc5;
+
+    --murmur: #6b4d8a;
+    --murmur-bg: #f0eaf8;
+    --murmur-light: #dccfee;
+
+    --chest: #c47c2a;
+    --chest-bg: #fdf3e3;
+    --chest-light: #f5deb3;
+
+    --alert: #d4380d;
+    --alert-bg: #fff2e8;
+    --tip: #237804;
+    --tip-bg: #f6ffed;
+    --star: #d48806;
+    --star-bg: #fffbe6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 14px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    padding: 0 1rem;
+    display: flex; align-items: center; gap: 0.25rem;
+    overflow-x: auto; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  nav a {
+    display: inline-block; padding: 0.7rem 0.8rem;
+    font-size: 12px; font-weight: 600;
+    text-decoration: none; color: var(--muted);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover { color: var(--text); border-color: var(--chest); }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--text); padding: 0.7rem 1rem 0.7rem 0;
+    border-right: 1px solid var(--border); margin-right: 0.5rem;
+    white-space: nowrap;
+  }
+
+  /* LAYOUT */
+  main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #2c2416 0%, #4a3828 50%, #2d5a4a 100%);
+    color: white; border-radius: 16px; padding: 2rem 2.5rem;
+    margin-bottom: 2rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '♥';
+    position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
+    font-size: 8rem; opacity: 0.06;
+  }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 0.4rem; }
+  .hero p { opacity: 0.8; font-size: 13px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .pill {
+    padding: 0.3rem 0.9rem; border-radius: 20px; font-size: 11px;
+    font-weight: 600; letter-spacing: 0.3px;
+  }
+
+  /* SECTIONS */
+  section { margin-bottom: 2.5rem; scroll-margin-top: 60px; }
+  .section-header {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+  }
+  .section-header .num {
+    font-size: 11px; font-weight: 700; opacity: 0.7;
+    background: rgba(255,255,255,0.3);
+    padding: 0.2rem 0.5rem; border-radius: 4px;
+  }
+  .section-body {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    padding: 1.25rem;
+  }
+
+  /* COLOR SCHEMES */
+  .resp .section-header { background: var(--resp); color: white; }
+  .hemo .section-header { background: var(--hemo); color: white; }
+  .cvd .section-header { background: var(--cvd); color: white; }
+  .murmur .section-header { background: var(--murmur); color: white; }
+  .chest .section-header { background: var(--chest); color: white; }
+  .mcq .section-header { background: #2c2416; color: white; }
+  .buzz .section-header { background: #1a4a6b; color: white; }
+
+  /* SUBSECTIONS */
+  .sub {
+    background: var(--surface2);
+    border-radius: 8px; padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--border);
+  }
+  .sub.resp { border-color: var(--resp); }
+  .sub.hemo { border-color: var(--hemo); }
+  .sub.cvd { border-color: var(--cvd); }
+  .sub.murmur { border-color: var(--murmur); }
+  .sub.chest { border-color: var(--chest); }
+
+  .sub h3 {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 0.6rem;
+  }
+  .resp .sub h3, .sub.resp h3 { color: var(--resp); }
+  .hemo .sub h3, .sub.hemo h3 { color: var(--hemo); }
+  .cvd .sub h3, .sub.cvd h3 { color: var(--cvd); }
+  .murmur .sub h3, .sub.murmur h3 { color: var(--murmur); }
+  .chest .sub h3, .sub.chest h3 { color: var(--chest); }
+
+  /* TABLES */
+  .tbl-wrap { overflow-x: auto; margin: 0.5rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; font-weight: 600; font-size: 11px;
+    letter-spacing: 0.4px; text-transform: uppercase;
+    padding: 0.5rem 0.75rem;
+    background: var(--bg); border-bottom: 2px solid var(--border);
+  }
+  td { padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg); }
+  .resp th { background: var(--resp-bg); color: var(--resp); border-color: var(--resp-light); }
+  .hemo th { background: var(--hemo-bg); color: var(--hemo); border-color: var(--hemo-light); }
+  .cvd th { background: var(--cvd-bg); color: var(--cvd); border-color: var(--cvd-light); }
+  .murmur th { background: var(--murmur-bg); color: var(--murmur); border-color: var(--murmur-light); }
+  .chest th { background: var(--chest-bg); color: var(--chest); border-color: var(--chest-light); }
+
+  /* CALLOUTS */
+  .alert, .tip, .star, .note {
+    border-radius: 8px; padding: 0.7rem 1rem;
+    margin: 0.5rem 0; font-size: 13px;
+    display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+  .alert { background: var(--alert-bg); border-left: 3px solid var(--alert); }
+  .tip { background: var(--tip-bg); border-left: 3px solid var(--tip); }
+  .star { background: var(--star-bg); border-left: 3px solid var(--star); }
+  .note { background: #f0f5ff; border-left: 3px solid #1d7aff; }
+  .alert-icon, .tip-icon, .star-icon, .note-icon {
+    font-size: 15px; flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* GRID */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
+  @media (max-width: 700px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+  /* CARD */
+  .card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.8rem 1rem; font-size: 13px;
+  }
+  .card h4 { font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.4px; margin-bottom: 0.4rem; }
+
+  /* FLOWCHART */
+  .flow {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0; margin: 0.75rem 0;
+  }
+  .flow-box {
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: 8px; padding: 0.5rem 1.2rem;
+    font-size: 12px; font-weight: 600; text-align: center;
+    max-width: 340px; width: 100%;
+  }
+  .flow-box.decision {
+    background: var(--star-bg); border-color: var(--star);
+    border-radius: 4px; transform: rotate(0deg);
+  }
+  .flow-box.action { background: #e8f4f8; border-color: var(--resp); }
+  .flow-box.urgent { background: var(--hemo-bg); border-color: var(--hemo); color: var(--hemo); }
+  .flow-box.green { background: var(--tip-bg); border-color: var(--tip); color: var(--tip); }
+  .flow-arrow {
+    color: var(--muted); font-size: 18px; line-height: 1;
+    margin: 2px 0;
+  }
+  .flow-split {
+    display: flex; gap: 1rem; align-items: flex-start;
+    width: 100%; justify-content: center; margin: 4px 0;
+  }
+  .flow-branch {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0; flex: 1; max-width: 200px;
+  }
+  .branch-label {
+    font-size: 10px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px;
+  }
+
+  /* BADGE */
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    padding: 0.15rem 0.5rem; border-radius: 4px;
+    text-transform: uppercase; letter-spacing: 0.3px; margin-right: 4px;
+  }
+  .b-red { background: var(--hemo-bg); color: var(--hemo); }
+  .b-blue { background: var(--resp-bg); color: var(--resp); }
+  .b-green { background: var(--cvd-bg); color: var(--cvd); }
+  .b-purple { background: var(--murmur-bg); color: var(--murmur); }
+  .b-orange { background: var(--chest-bg); color: var(--chest); }
+  .b-dark { background: var(--bg); color: var(--text); }
+
+  /* MCQ */
+  .mcq-item {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.1rem; margin-bottom: 1rem;
+  }
+  .mcq-q { font-weight: 600; margin-bottom: 0.5rem; font-size: 13px; }
+  .mcq-opts { list-style: none; }
+  .mcq-opts li {
+    padding: 0.3rem 0.6rem; border-radius: 5px; margin-bottom: 0.2rem;
+    font-size: 13px; cursor: pointer; transition: background 0.15s;
+    border: 1px solid transparent;
+  }
+  .mcq-opts li:hover { background: var(--bg); border-color: var(--border); }
+  .mcq-opts li.correct { background: var(--tip-bg); border-color: var(--tip); color: var(--tip); }
+  .mcq-opts li.wrong { background: var(--hemo-bg); border-color: var(--hemo); color: var(--hemo); }
+  .mcq-explain {
+    display: none; margin-top: 0.6rem; padding: 0.6rem 0.8rem;
+    background: #f0f5ff; border-radius: 6px; font-size: 12px;
+    border-left: 3px solid #1d7aff;
+  }
+  .mcq-explain.show { display: block; }
+  .mcq-meta { font-size: 11px; color: var(--muted); margin-bottom: 0.4rem; }
+
+  /* BUZZWORD */
+  .bz-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+    gap: 0.5rem;
+  }
+  .bz-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.6rem 0.8rem;
+  }
+  .bz-word { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .bz-meaning { font-size: 13px; font-weight: 600; margin-top: 0.15rem; }
+
+  /* MISC */
+  ul { list-style: disc; padding-left: 1.2rem; }
+  ul li { margin-bottom: 0.2rem; }
+  strong { font-weight: 600; }
+  .mono { font-family: 'DM Mono', monospace; font-size: 12px; }
+  .spacer { height: 0.75rem; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+  p { margin-bottom: 0.4rem; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0; }
+  .tag {
+    font-size: 11px; padding: 0.15rem 0.5rem; border-radius: 4px;
+    font-weight: 500; background: var(--bg); border: 1px solid var(--border);
+  }
+
+  /* PROGRESS */
+  .progress-bar {
+    height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+    margin: 0.3rem 0;
+  }
+  .progress-fill { height: 100%; border-radius: 3px; }
+
+  /* COMPARE */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  @media(max-width:600px){.compare{grid-template-columns:1fr;}}
+
+  .vs-card {
+    border-radius: 8px; padding: 0.75rem 1rem; font-size: 13px;
+  }
+  .vs-card h4 { font-weight: 700; margin-bottom: 0.5rem; font-size: 13px; }
+
+  /* SCROLL TOP */
+  .scroll-top {
+    position: fixed; bottom: 1.5rem; right: 1.5rem;
+    background: #2c2416; color: white;
+    border: none; border-radius: 50%; width: 40px; height: 40px;
+    font-size: 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .scroll-top:hover { transform: scale(1.1); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media(max-width:700px){.two-col{grid-template-columns:1fr;}}
+
+  .inline-flow {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem;
+    margin: 0.4rem 0; font-size: 12px;
+  }
+  .if-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 5px; padding: 0.2rem 0.6rem; font-weight: 600;
+  }
+  .if-arr { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MED 2 Reviewer</div>
+  <a href="#resp">🫁 Respiratory</a>
+  <a href="#hemo">🩸 Hemoptysis</a>
+  <a href="#cvd">❤️ CVD Epi</a>
+  <a href="#murmur">🔊 Murmurs</a>
+  <a href="#chest">💉 Chest/HTN</a>
+  <a href="#mcq">📝 MCQ</a>
+  <a href="#buzz">⚡ Buzzwords</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Cardiopulmonary Block Reviewer</h1>
+  <p>High-yield summary · MED 2 Series · A.Y. 2025–2026</p>
+  <div class="pill-row">
+    <span class="pill" style="background:rgba(45,125,154,0.4)">2.01 Respiratory Approach</span>
+    <span class="pill" style="background:rgba(179,58,58,0.4)">2.02 Hemoptysis/Hypoxia/Cyanosis</span>
+    <span class="pill" style="background:rgba(74,103,65,0.4)">2.03 CVD Epidemiology</span>
+    <span class="pill" style="background:rgba(107,77,138,0.4)">2.04 Murmurs/Palpitations/Syncope</span>
+    <span class="pill" style="background:rgba(196,124,42,0.4)">2.05 Chest Discomfort & HTN</span>
+  </div>
+</div>
+
+<!-- ===================== SECTION 1: RESPIRATORY ===================== -->
+<section id="resp" class="resp">
+  <div class="section-header">
+    <span class="num">2.01</span>
+    <h2>🫁 Approach to Respiratory Disorders</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="sub resp">
+      <h3>Three Categories of Respiratory Disease</h3>
+      <div class="tbl-wrap">
+        <table class="resp">
+          <tr><th>Category</th><th>Mechanism</th><th>Examples</th></tr>
+          <tr><td><strong>Obstructive</strong></td><td>Blockage of airflow</td><td>Asthma, COPD, Bronchiectasis</td></tr>
+          <tr><td><strong>Restrictive</strong></td><td>Limited lung expansion</td><td>Lung fibrosis, pleural effusion, kyphoscoliosis, obesity, neuromuscular disease</td></tr>
+          <tr><td><strong>Vascular</strong></td><td>Affects blood vessels</td><td>Pulmonary embolism, pulmonary hypertension</td></tr>
+        </table>
+      </div>
+      <div class="star"><span class="star-icon">⭐</span> Infective and neoplastic disorders can manifest as one or a combination of all three categories.</div>
+    </div>
+
+    <div class="sub resp">
+      <h3>Dyspnea — Key Concepts</h3>
+      <div class="note"><span class="note-icon">📌</span> <strong>Definition:</strong> Subjective experience of breathing discomfort — only the patient can describe it. Objective markers = increased work of breathing (WOB), struggling to breathe.</div>
+      <div class="spacer"></div>
+      <div class="tbl-wrap">
+        <table class="resp">
+          <tr><th>Descriptor</th><th>Pathophysiology</th><th>Think of</th></tr>
+          <tr><td>Chest tightness / constriction</td><td>Bronchoconstriction, interstitial edema</td><td>Asthma, myocardial ischemia</td></tr>
+          <tr><td>Increased WOB / effort</td><td>Airway obstruction, neuromuscular</td><td>COPD, moderate–severe asthma</td></tr>
+          <tr><td>Air hunger / urge to breathe</td><td>Increased drive to breathe</td><td>CHF, pulmonary embolism, severe airway obstruction</td></tr>
+          <tr><td>Cannot get a deep breath</td><td>Hyperinflation / restricted tidal volume</td><td>Asthma, COPD, pulmonary fibrosis</td></tr>
+          <tr><td>Heavy/rapid breathing</td><td>Deconditioning</td><td>Poor fitness</td></tr>
+        </table>
+      </div>
+      <div class="spacer"></div>
+      <div class="tbl-wrap">
+        <table class="resp">
+          <tr><th>Positional Type</th><th>Meaning</th><th>Cause</th></tr>
+          <tr><td><strong>Orthopnea</strong></td><td>Dyspnea recumbent position</td><td>CHF, obesity, GERD-triggered asthma</td></tr>
+          <tr><td><strong>Trepopnea</strong></td><td>Relieved lying lateral recumbent</td><td>Unilateral lung/pleural disease</td></tr>
+          <tr><td><strong>Platypnea</strong></td><td>Dyspnea upright, relieved lying down</td><td>Left atrial myxoma, hepatopulmonary syndrome</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub resp">
+      <h3>mMRC Dyspnea Scale (COPD Severity Tool)</h3>
+      <div class="star"><span class="star-icon">⭐</span> Dyspnea is a <strong>better predictor of outcome in COPD</strong> than spirometry alone. Grade 0–1 = Mild; Grade 2–4 = Severe.</div>
+      <div class="tbl-wrap">
+        <table class="resp">
+          <tr><th>Grade</th><th>Description</th><th>Severity</th></tr>
+          <tr><td><strong>0</strong></td><td>Only breathless with strenuous exercise</td><td>Mild</td></tr>
+          <tr><td><strong>1</strong></td><td>Short of breath hurrying on level or walking uphill</td><td>Mild</td></tr>
+          <tr><td><strong>2</strong></td><td>Walks slower than peers OR must stop for breath at own pace</td><td>Severe</td></tr>
+          <tr><td><strong>3</strong></td><td>Stops after ~100m or a few minutes on level</td><td>Severe</td></tr>
+          <tr><td><strong>4</strong></td><td>Too breathless to leave house / breathless when dressing</td><td>Severe</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub resp">
+      <h3>GOLD Classification for COPD</h3>
+      <div class="grid2">
+        <div>
+          <p><strong>Spirometric GOLD Grades</strong> (based on FEV₁% predicted, post-bronchodilator FEV₁/FVC &lt;0.7)</p>
+          <div class="tbl-wrap">
+            <table class="resp">
+              <tr><th>GOLD</th><th>FEV₁ % predicted</th></tr>
+              <tr><td>1 – Mild</td><td>≥ 80%</td></tr>
+              <tr><td>2 – Moderate</td><td>50–79%</td></tr>
+              <tr><td>3 – Severe</td><td>30–49%</td></tr>
+              <tr><td>4 – Very Severe</td><td>&lt; 30%</td></tr>
+            </table>
+          </div>
+        </div>
+        <div>
+          <p><strong>ABE Group Classification (2023 Update)</strong></p>
+          <div class="tbl-wrap">
+            <table class="resp">
+              <tr><th>Group</th><th>Symptoms</th><th>Exacerbation Risk</th></tr>
+              <tr><td><strong>A</strong></td><td>mMRC 0–1, CAT &lt;10 (Low)</td><td>Low (0–1 moderate, no hospitalization)</td></tr>
+              <tr><td><strong>B</strong></td><td>mMRC ≥2, CAT ≥10 (High)</td><td>Low (0–1 moderate, no hospitalization)</td></tr>
+              <tr><td><strong>E</strong></td><td>Any</td><td><strong>HIGH</strong> (≥2 moderate OR ≥1 hospitalization)</td></tr>
+            </table>
+          </div>
+          <div class="note" style="margin-top:0.5rem"><span class="note-icon">📌</span> Old Groups C & D → now merged into Group E in 2023 update.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub resp">
+      <h3>Chronic Cough with Normal CXR — Common Causes</h3>
+      <div class="star"><span class="star-icon">⭐</span> Always consider <strong>pulmonary TB</strong> in the Philippine setting even with normal CXR.</div>
+      <div class="tbl-wrap">
+        <table class="resp">
+          <tr><th>Cause</th><th>Key Feature</th><th>Treatment</th></tr>
+          <tr><td><strong>ACE-Inhibitor Cough</strong></td><td>Not dose-dependent; bradykinin accumulation; 5–30% of users</td><td>Discontinue ACE-I for 1 month → observe</td></tr>
+          <tr><td><strong>Upper Airway Cough Syndrome (UACS)</strong></td><td>Post-nasal drip, throat clearing, rhinorrhea; inflamed nasal passages</td><td>Antihistamines, nasal saline, antibiotics</td></tr>
+          <tr><td><strong>GERD</strong></td><td>Reflux triggers cough via reflex; heartburn, hoarseness, eructation</td><td>PPI, antacids, dietary changes</td></tr>
+          <tr><td><strong>Cough-Variant Asthma</strong></td><td>No wheezing/SOB; triggered by allergens, cold air</td><td>Inhaled corticosteroids</td></tr>
+          <tr><td><strong>Eosinophilic Bronchitis</strong></td><td>Sputum eosinophilia &gt;3%; no airway obstruction or hyperresponsiveness</td><td>Inhaled corticosteroids</td></tr>
+          <tr><td><strong>Cough Hypersensitivity Syndrome</strong></td><td>Dry cough, tickle in throat; worse with talking/laughing; more in women; diagnosis of exclusion</td><td>Gabapentin, pregabalin, amitriptyline</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub resp">
+      <h3>Duration of Cough</h3>
+      <div class="tbl-wrap">
+        <table class="resp">
+          <tr><th>Duration</th><th>Etiology</th></tr>
+          <tr><td><strong>Acute</strong> (&lt;3 weeks)</td><td>Respiratory tract infection, noxious inhalation</td></tr>
+          <tr><td><strong>Subacute</strong> (3–8 weeks)</td><td>Post-viral tussive syndrome (e.g., pertussis residual)</td></tr>
+          <tr><td><strong>Chronic</strong> (&gt;8 weeks)</td><td>Cardiopulmonary disease, neoplasm, infection, post-bronchitic cough → always get CXR</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- FLOWCHART: Dyspnea Evaluation -->
+    <div class="sub resp">
+      <h3>Algorithm: Evaluation of Dyspnea</h3>
+      <div class="flow">
+        <div class="flow-box action">History + Physical Exam + Walking Oximetry + Peak Flow</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box decision">Diagnosis obtained?</div>
+        <div class="flow-split">
+          <div class="flow-branch">
+            <div class="branch-label">YES</div>
+            <div class="flow-box green">Treat</div>
+          </div>
+          <div class="flow-branch">
+            <div class="branch-label">NO → Phase 1</div>
+            <div class="flow-box action">CXR + Spirometry + ECG + CBC + Basic Metabolic Panel</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box decision">Diagnosis?</div>
+            <div class="flow-box action" style="font-size:11px;">Phase 2: Chest CT · Lung volumes · DLCO · Echocardiogram · Cardiac Stress Testing</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box action" style="font-size:11px;">Phase 3: Cardiopulmonary Exercise Testing (CPET) + Subspecialty Referral</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub resp">
+      <h3>CPET: Pulmonary vs Cardiac Dyspnea</h3>
+      <div class="compare">
+        <div class="vs-card" style="background:var(--resp-bg); border:1px solid var(--resp-light)">
+          <h4 style="color:var(--resp)">🫁 Pulmonary Cause</h4>
+          <ul>
+            <li>Max predicted ventilation achieved</li>
+            <li>↑ Deadspace ventilation</li>
+            <li>Hypoxemia</li>
+            <li>Bronchospasm during exercise</li>
+          </ul>
+        </div>
+        <div class="vs-card" style="background:var(--chest-bg); border:1px solid var(--chest-light)">
+          <h4 style="color:var(--chest)">❤️ Cardiac Cause</h4>
+          <ul>
+            <li>HR &gt;85% predicted</li>
+            <li>Earlier anaerobic threshold</li>
+            <li>High or low BP response</li>
+            <li>Sharp O₂ pulse fall</li>
+            <li>Ischemic ECG changes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== SECTION 2: HEMOPTYSIS ===================== -->
+<section id="hemo" class="hemo">
+  <div class="section-header">
+    <span class="num">2.02</span>
+    <h2>🩸 Hemoptysis, Hypoxia, Cyanosis & Clubbing</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="sub hemo">
+      <h3>Hemoptysis Basics</h3>
+      <div class="alert"><span class="alert-icon">🚨</span> <strong>Massive / Life-threatening hemoptysis:</strong> &gt;400 mL/24 hours OR &gt;150 mL at one time → <strong>Emergent intervention!</strong></div>
+      <div class="star"><span class="star-icon">⭐</span> First step: Quantify bleeding amount. Patients die from <strong>asphyxiation</strong> (drowning in blood), NOT exsanguination.</div>
+      <div class="spacer"></div>
+      <div class="compare">
+        <div class="vs-card" style="background:var(--hemo-bg); border:1px solid var(--hemo-light)">
+          <h4 style="color:var(--hemo)">Pulmonary Circulation</h4>
+          <ul>
+            <li>Low-pressure system</li>
+            <li>Essential for gas exchange</li>
+            <li>Easier to stop bleeding</li>
+          </ul>
+        </div>
+        <div class="vs-card" style="background:var(--chest-bg); border:1px solid var(--chest-light)">
+          <h4 style="color:var(--chest)">Bronchial Circulation</h4>
+          <ul>
+            <li><strong>High-pressure</strong> (from aorta)</li>
+            <li>Supplies airways, tumors, cavities</li>
+            <li><strong>Most hemoptysis from here</strong></li>
+            <li>Difficult to stop bleeding</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub hemo">
+      <h3>Etiology of Hemoptysis</h3>
+      <div class="tbl-wrap">
+        <table class="hemo">
+          <tr><th>Cause</th><th>Agent/Type</th><th>Key Feature</th></tr>
+          <tr><td><strong>Viral Bronchitis</strong></td><td>Virus (most common in US)</td><td>Most blood-tinged sputum and small-volume hemoptysis</td></tr>
+          <tr><td><strong>Bronchiectasis</strong></td><td>Recurrent bacteria</td><td><strong>Leading cause of massive hemoptysis</strong>; dilated, inflamed, highly vascular airways</td></tr>
+          <tr><td><strong>Tuberculosis</strong></td><td>M. tuberculosis</td><td>Most common worldwide (developing countries); cavitary disease; Rasmussen's aneurysm (rare complication)</td></tr>
+          <tr><td><strong>Bronchogenic Carcinoma</strong></td><td>Malignancy</td><td>Hemoptysis = airway involvement; SCC/small cell erode major vessels; adenoCA = peripheral</td></tr>
+          <tr><td><strong>Paragonimiasis</strong></td><td>Paragonimus fluke</td><td>Mimics TB; parasitic cause in developed countries</td></tr>
+          <tr><td><strong>Pulmonary Edema</strong></td><td>Cardiac disease</td><td>Classic <em>pink frothy sputum</em></td></tr>
+          <tr><td><strong>DAH</strong></td><td>SLE, GPA, anti-GBM, cocaine</td><td>Bleeding into parenchyma; <strong>NOT often hemoptysis</strong> (low-pressure); ground glass on CXR</td></tr>
+          <tr><td><strong>Pulmonary Endometriosis</strong></td><td>Ectopic endometrium</td><td>Catamenial hemoptysis (cyclic with menses)</td></tr>
+          <tr><td><strong>Kaposi's Sarcoma</strong></td><td>AIDS-related</td><td>Bronchi to oral cavity involvement</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub hemo">
+      <h3>Algorithm: Management of Hemoptysis</h3>
+      <div class="flow">
+        <div class="flow-box action">Patient with hemoptysis → Quantify amount</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-box decision">MASSIVE? (&gt;400 mL/24h or &gt;150 mL at once)</div>
+        <div class="flow-split">
+          <div class="flow-branch">
+            <div class="branch-label">YES — Massive</div>
+            <div class="flow-box urgent">⚠️ Protect Airway First</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box urgent">Bleeding stops → Stabilize</div>
+            <div class="flow-box urgent">Bleeding continues → Embolization or Resection</div>
+          </div>
+          <div class="flow-branch">
+            <div class="branch-label">NO — Nonmassive</div>
+            <div class="flow-box action">Time to establish underlying cause</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box action">CBC, Coags, Electrolytes, Urinalysis, CXR (all patients)</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box decision">Risk factors for malignancy? (smoker, &gt;40 yo)</div>
+            <div class="flow-branch">
+              <div class="branch-label">YES</div>
+              <div class="flow-box action">CT Chest with contrast → Bronchoscopy</div>
+            </div>
+            <div class="flow-branch">
+              <div class="branch-label">NO + Normal CXR</div>
+              <div class="flow-box green">Treat bronchitis + close follow-up</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <div class="note"><span class="note-icon">📌</span><strong>3 simultaneous goals in massive hemoptysis:</strong> (1) Protect non-bleeding lung, (2) Locate bleeding site, (3) Control bleeding. Procedure of choice = <strong>bronchial artery embolization</strong>. Surgery = last resort (15–40% mortality).</div>
+      <div class="note" style="margin-top:0.4rem"><span class="note-icon">📌</span><strong>ET intubation:</strong> Avoid unless necessary. Patient's own cough reflex > suctioning. If needed → selective intubation of non-bleeding lung or double-lumen ETT. Position patient <strong>bleeding side down.</strong></div>
+    </div>
+
+    <div class="sub hemo">
+      <h3>Hypoxia — Types & Mechanisms</h3>
+      <div class="star"><span class="star-icon">⭐</span> During hypoxia: systemic arterioles dilate, cerebral blood flow increases, pulmonary arteries CONSTRICT (shunts blood to better-ventilated areas). HIF-1 upregulates hypoxia-response genes.</div>
+      <div class="tbl-wrap">
+        <table class="hemo">
+          <tr><th>Type</th><th>Mechanism</th><th>Key Feature</th></tr>
+          <tr><td><strong>V/Q Mismatch</strong></td><td>Perfusion of poorly ventilated alveoli (e.g., pneumonia)</td><td><strong>Most common cause</strong>; corrected by 100% O₂</td></tr>
+          <tr><td><strong>Hypoventilation</strong></td><td>↑PaCO₂</td><td>Corrected by 100% O₂ (e.g., COPD, sedation)</td></tr>
+          <tr><td><strong>Intrapulmonary R→L Shunt</strong></td><td>Blood bypasses ventilation (e.g., atelectasis)</td><td>Only <em>partially</em> corrected by 100% O₂</td></tr>
+          <tr><td><strong>High Altitude</strong></td><td>Reduced O₂ in inspired air (&gt;3000m)</td><td>↓ alveolar O₂ tension</td></tr>
+          <tr><td><strong>R→L Extrapulmonary Shunt</strong></td><td>Cyanotic congenital heart disease</td><td>Only partially corrected by 100% O₂</td></tr>
+          <tr><td><strong>Anemic Hypoxia</strong></td><td>↓ O₂-carrying capacity (low Hgb)</td><td>PaO₂ normal; absolute O₂ transported ↓</td></tr>
+          <tr><td><strong>CO Intoxication</strong></td><td>Carboxyhemoglobin; left shift of dissociation curve</td><td>CO displaces O₂ from hemoglobin</td></tr>
+          <tr><td><strong>Circulatory Hypoxia</strong></td><td>Heart failure / shock → reduced tissue perfusion</td><td>PaO₂ normal; tissue PO₂ ↓</td></tr>
+          <tr><td><strong>Histotoxic Hypoxia</strong></td><td>Cyanide poisons mitochondrial ETC</td><td>Tissues can't use O₂; blood has HIGH O₂ tension</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub hemo">
+      <h3>Cyanosis: Central vs Peripheral</h3>
+      <div class="star"><span class="star-icon">⭐</span> Cyanosis apparent when reduced Hgb in capillary blood exceeds <strong>40 g/L (4 g/dL)</strong>. Depends on <em>absolute</em> quantity, not relative. Severe anemia → may NOT show cyanosis despite low SaO₂.</div>
+      <div class="tbl-wrap">
+        <table class="hemo">
+          <tr><th>Feature</th><th>Central</th><th>Peripheral</th></tr>
+          <tr><td>Mechanism</td><td>SaO₂ reduced OR abnormal Hgb (methemoglobin, sulfhemoglobin)</td><td>Slow blood flow → ↑ O₂ extraction from normally saturated blood (vasoconstriction)</td></tr>
+          <tr><td>Distribution</td><td><strong>Both skin AND mucous membranes</strong></td><td>Mucous membranes may be SPARED</td></tr>
+          <tr><td>Seen in</td><td>Lung disease, CHD with shunting, high altitude, abnormal Hgb</td><td>Cold exposure, shock, CHF, peripheral vascular disease</td></tr>
+          <tr><td>Clubbing</td><td><strong>Associated</strong> (with chronic central cyanosis)</td><td><strong>NOT associated</strong></td></tr>
+          <tr><td>How to differentiate</td><td colspan="2">Massage/warm cyanotic extremity → peripheral cyanosis improves, central does NOT</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub hemo">
+      <h3>Clubbing</h3>
+      <div class="star"><span class="star-icon">⭐</span> Test: <strong>Schamroth sign</strong> — place dorsal surfaces of index fingers together. Normally: diamond-shaped window visible. Clubbing: window absent (nail angle lost).</div>
+      <div class="grid2">
+        <div>
+          <p><strong>Associated Conditions:</strong></p>
+          <ul>
+            <li>Cyanotic CHD, Infective Endocarditis</li>
+            <li>Lung CA, Bronchiectasis, Asbestosis, Sarcoidosis</li>
+            <li>Lung abscess, CF, TB, Mesothelioma</li>
+            <li>IBD, Hepatic cirrhosis</li>
+            <li>Jackhammer operators (occupational)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tip"><span class="tip-icon">✅</span> Clubbing is <strong>REVERSIBLE</strong> with treatment (e.g., lung transplant).</div>
+          <div class="note" style="margin-top:0.5rem"><span class="note-icon">📌</span> May be associated with <strong>hypertrophic osteoarthropathy</strong> (subperiosteal new bone in distal diaphysis → pain, arthritis-like). Seen in lung CA, mesothelioma, bronchiectasis.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== SECTION 3: CVD EPIDEMIOLOGY ===================== -->
+<section id="cvd" class="cvd">
+  <div class="section-header">
+    <span class="num">2.03</span>
+    <h2>❤️ CVD Epidemiology & Approach to Patient with CVD</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="sub cvd">
+      <h3>5 Stages of Epidemiologic Transition</h3>
+      <div class="tbl-wrap">
+        <table class="cvd">
+          <tr><th>Stage</th><th>Description</th><th>CVD Deaths %</th><th>World Pop %</th><th>Predominant CVD</th></tr>
+          <tr><td><strong>1. Pestilence & Famine</strong></td><td>Malnutrition, infectious disease, high infant mortality; life expectancy ~30 yrs</td><td>&lt;10%</td><td>~10%</td><td>RHD, cardiomyopathies (infection/malnutrition)</td></tr>
+          <tr><td><strong>2. Receding Pandemics</strong></td><td>↑ income/life expectancy; ↓ infection & infant mortality; public health emerges</td><td>10–35%</td><td>~40%</td><td>RHD, HTN, CHD, Stroke (hemorrhagic)</td></tr>
+          <tr><td><strong>3. Degenerative & Man-made</strong></td><td>↑ caloric intake; ↓ physical activity; NCD deaths &gt; infection; CHD &gt; stroke (2:1–3:1)</td><td>35–65%</td><td>~35%</td><td>CHD, Stroke (ischemic & hemorrhagic)</td></tr>
+          <tr><td><strong>4. Delayed Degenerative</strong></td><td>CVD & cancer major causes; ↓ age-adjusted CVD mortality (prevention, technology)</td><td>40–50%</td><td>~15%</td><td>CHD, Stroke, CHF</td></tr>
+          <tr><td><strong>5. Inactivity & Obesity</strong></td><td>↑ obesity, DM2, HTN; ↑ caloric intake; ↓ physical activity</td><td>38%</td><td>Emerging</td><td>CHD, Stroke, CHF, Peripheral vascular disease</td></tr>
+        </table>
+      </div>
+      <div class="note"><span class="note-icon">📌</span> Philippines is in stages 3–4 of transition. Eastern Europe & Central Asia = highest CVD death rates (~66%).</div>
+    </div>
+
+    <div class="sub cvd">
+      <h3>Global CVD Burden</h3>
+      <div class="grid2">
+        <div class="card">
+          <h4>Key Stats</h4>
+          <ul>
+            <li>2017: <strong>17.8 million</strong> CVD deaths (32% worldwide)</li>
+            <li>CHD = <strong>16.7%</strong> of all deaths globally (#1)</li>
+            <li>Stroke = <strong>11.9%</strong> (#3)</li>
+            <li>LMICs = 81% world population; drive 14.2M of CVD deaths</li>
+            <li>1990–2017: CVD deaths ↑ 49%, age-adjusted rates ↓ 30.4%</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Top 3 in Southeast Asia (all ages)</h4>
+          <ol style="padding-left:1.2rem;">
+            <li><strong>Ischemic Heart Disease</strong></li>
+            <li><strong>Stroke</strong></li>
+            <li><strong>COPD</strong></li>
+          </ol>
+          <div style="margin-top:0.5rem">
+            <p style="font-size:12px;color:var(--muted)">15–29 age group: Road injury, Self-harm, TB</p>
+            <p style="font-size:12px;color:var(--muted)">30–49 age group: IHD, TB, Road injury</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub cvd">
+      <h3>CVD Risk Factors</h3>
+      <div class="grid3">
+        <div class="card">
+          <h4>3 Main Risk Factors</h4>
+          <ul>
+            <li><strong>Smoking</strong> (1.4B users; 7.2M deaths/yr; 2.6M CVD)</li>
+            <li><strong>Serum Cholesterol</strong> (4.3M deaths; 42% IHD)</li>
+            <li><strong>Hypertension</strong> (8.25M deaths; 55% of stroke & CHD deaths)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>By Sex (2017)</h4>
+          <p style="font-size:11px;font-weight:600;color:var(--resp);margin-bottom:0.25rem">MALES</p>
+          <ol style="padding-left:1.2rem;font-size:12px">
+            <li>Smoking</li>
+            <li>High SBP</li>
+            <li>High fasting glucose</li>
+          </ol>
+          <p style="font-size:11px;font-weight:600;color:var(--hemo);margin:0.4rem 0 0.25rem">FEMALES</p>
+          <ol style="padding-left:1.2rem;font-size:12px">
+            <li>High SBP</li>
+            <li>High fasting glucose</li>
+            <li>High BMI</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h4>Other Risk Factors</h4>
+          <ul>
+            <li>Obesity (4.0M deaths; 1 in 10 children overweight)</li>
+            <li>DM2 (476M people; 50% undiagnosed; 80% in LMICs)</li>
+            <li>Physical inactivity (1.3M deaths)</li>
+            <li>Diet: ↑ saturated fat, ↑ simple carbs, ↓ plant foods</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub cvd">
+      <h3>Approach to Patient with CVD — NYHA Framework</h3>
+      <div class="tbl-wrap">
+        <table class="cvd">
+          <tr><th>NYHA Element</th><th>Key Questions</th></tr>
+          <tr><td><strong>Etiology</strong></td><td>Is it congenital, hypertensive, ischemic, or inflammatory?</td></tr>
+          <tr><td><strong>Anatomic Abnormalities</strong></td><td>Which chambers involved? Hypertrophied/dilated? Which valves? Pericardial involvement? Prior MI?</td></tr>
+          <tr><td><strong>Physiological Disturbance</strong></td><td>Arrhythmia? Evidence of CHF? Myocardial ischemia?</td></tr>
+          <tr><td><strong>Functional Disability</strong></td><td>How much activity before symptoms? (NYHA Functional Classification)</td></tr>
+        </table>
+      </div>
+      <div class="spacer"></div>
+      <div class="tbl-wrap">
+        <table class="cvd">
+          <tr><th>NYHA Class</th><th>Limitation</th><th>Symptoms</th></tr>
+          <tr><td><strong>Class I</strong></td><td>None</td><td>No symptoms with ordinary exertion</td></tr>
+          <tr><td><strong>Class II</strong></td><td>Slight</td><td>Ordinary activity causes symptoms</td></tr>
+          <tr><td><strong>Class III</strong></td><td>Marked</td><td>Less than ordinary activity causes symptoms; asymptomatic at rest</td></tr>
+          <tr><td><strong>Class IV</strong></td><td>Unable to do any activity</td><td>Symptoms at REST</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub cvd">
+      <h3>PE of Cardiovascular System — High-Yield Signs</h3>
+      <div class="tbl-wrap">
+        <table class="cvd">
+          <tr><th>Sign</th><th>Meaning</th></tr>
+          <tr><td><strong>Kussmaul's Sign</strong></td><td>Paradoxical JVP ↑ with inspiration → constrictive pericarditis, restrictive cardiomyopathy, RV infarction</td></tr>
+          <tr><td><strong>Hepatojugular Reflux</strong></td><td>Sustained JVP ↑ &gt;15 sec with abdominal pressure → RV dysfunction</td></tr>
+          <tr><td><strong>Pulsus Paradoxus</strong></td><td>SBP falls &gt;10 mmHg with inspiration → tamponade, severe asthma, COPD</td></tr>
+          <tr><td><strong>Pulsus Alternans</strong></td><td>Alternating strong/weak beats → severe LV dysfunction</td></tr>
+          <tr><td><strong>Corrigan's Pulse</strong></td><td>Water-hammer bounding pulse → aortic regurgitation</td></tr>
+          <tr><td><strong>Pulsus Tardus et Parvus</strong></td><td>Weak, delayed carotid upstroke → severe aortic stenosis</td></tr>
+          <tr><td><strong>Bisferiens Pulse</strong></td><td>Double peak in systole → AR + AS or hypertrophic cardiomyopathy</td></tr>
+          <tr><td><strong>JVP Waveforms</strong></td><td>a wave = atrial contraction (absent in AF); v wave = TR; y descent blunted = tamponade; steep y descent = constriction</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== SECTION 4: MURMURS ===================== -->
+<section id="murmur" class="murmur">
+  <div class="section-header">
+    <span class="num">2.04</span>
+    <h2>🔊 Murmurs, Palpitations & Syncope</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="sub murmur">
+      <h3>Murmur Timing Rules</h3>
+      <div class="tbl-wrap">
+        <table class="murmur">
+          <tr><th>Type</th><th>Begins</th><th>Ends</th></tr>
+          <tr><td><strong>Systolic</strong></td><td>With / after S1</td><td>At / before S2</td></tr>
+          <tr><td><strong>Diastolic</strong></td><td>With / after S2</td><td>At / before next S1</td></tr>
+          <tr><td><strong>Continuous</strong></td><td>Early systole</td><td>Through S2 into diastole — not confined to S1 or S2</td></tr>
+        </table>
+      </div>
+      <div class="spacer"></div>
+      <div class="tbl-wrap">
+        <table class="murmur">
+          <tr><th>Grade</th><th>Description</th></tr>
+          <tr><td>1</td><td>Very faint; may not be heard in all positions</td></tr>
+          <tr><td>2</td><td>Quiet but heard immediately on placing stethoscope</td></tr>
+          <tr><td>3</td><td>Moderately loud</td></tr>
+          <tr><td>4</td><td>Loud with <strong>palpable thrill</strong></td></tr>
+          <tr><td>5</td><td>Very loud with thrill; heard with stethoscope partly off chest</td></tr>
+          <tr><td>6</td><td>Very loud with thrill; heard with stethoscope entirely off chest</td></tr>
+        </table>
+      </div>
+      <div class="note"><span class="note-icon">📌</span> Murmurs ≥ Grade 3 = significant structural heart disease. Grade ≥4 murmur in small VSD is expected (paradox: smaller VSD → louder murmur).</div>
+    </div>
+
+    <div class="sub murmur">
+      <h3>Systolic Murmurs — Master Table</h3>
+      <div class="tbl-wrap">
+        <table class="murmur">
+          <tr><th>Murmur</th><th>Timing</th><th>Quality</th><th>Best Heard</th><th>Key Feature</th></tr>
+          <tr><td><strong>Aortic Stenosis (AS)</strong></td><td>Ejection systolic (crescendo-decrescendo)</td><td>Harsh</td><td>Right 2nd ICS → radiates to CAROTIDS ⭐</td><td>Parvus et tardus carotid; late-peaking = severe; soft A2; Gallavardin effect (radiates to apex)</td></tr>
+          <tr><td><strong>Pulmonic Stenosis (PS)</strong></td><td>Ejection systolic</td><td>Harsh, crescendo-decrescendo</td><td>Left 2nd ICS (pulmonic area)</td><td>↑ with inspiration; ejection sound moves closer to S1 as severity ↑; duration ↑ with severity</td></tr>
+          <tr><td><strong>HOCM</strong></td><td>Ejection systolic (hybrid = ejection + regurgitation)</td><td>Harsh</td><td>Left lower sternal border (LSB)</td><td>Rapid bisferiens carotid; NO radiation to carotids; ↑ with Valsalva/standing, ↓ with squatting</td></tr>
+          <tr><td><strong>ASD</strong></td><td>Mid-systolic</td><td>Harsh</td><td>Mid/upper left sternal border (LUSB)</td><td>Fixed split S2; unchanged with inspiration; due to ↑ pulmonic flow</td></tr>
+          <tr><td><strong>Mitral Regurgitation (MR)</strong></td><td>Holosystolic (pansystolic)</td><td>Blowing</td><td>Apex → radiates to AXILLA ⭐</td><td>Doesn't change with inspiration; S3 in severe MR</td></tr>
+          <tr><td><strong>Tricuspid Regurgitation (TR)</strong></td><td>Holosystolic</td><td>Blowing</td><td>Left lower sternal border → right LSB</td><td>↑ with inspiration — Carvallo's sign ⭐</td></tr>
+          <tr><td><strong>VSD</strong></td><td>Holosystolic</td><td>Harsh</td><td>Erb's point (3rd ICS LSB)</td><td>Smaller VSD = louder; thrill usually present</td></tr>
+          <tr><td><strong>Mitral Valve Prolapse (MVP)</strong></td><td>Mid-to-late systolic</td><td>Click ± late systolic murmur</td><td>Apex</td><td>Mid-systolic click; behaves like HOCM with Valsalva/standing</td></tr>
+          <tr><td><strong>PDA</strong></td><td>Continuous (peaks at S2)</td><td>"Machinery"</td><td>Left infraclavicular</td><td>Wide pulse pressure; bounding pulses</td></tr>
+        </table>
+      </div>
+      <div class="star" style="margin-top:0.5rem"><span class="star-icon">⭐</span> Quick rules: Radiates to carotids = AS | Radiates to axilla = MR | Louder with inspiration = TR | Louder with Valsalva/standing = HOCM/MVP</div>
+    </div>
+
+    <div class="sub murmur">
+      <h3>Diastolic Murmurs — Master Table</h3>
+      <div class="alert"><span class="alert-icon">⚠️</span> All diastolic murmurs imply structural heart disease.</div>
+      <div class="tbl-wrap">
+        <table class="murmur">
+          <tr><th>Murmur</th><th>Timing</th><th>Quality</th><th>Best Heard</th><th>Key Feature</th></tr>
+          <tr><td><strong>Aortic Regurgitation Acute</strong></td><td>Early diastolic</td><td>Short, soft, low-pitched</td><td>3rd ICS LSB</td><td>No bounding pulses; hard to detect; premature MV closure</td></tr>
+          <tr><td><strong>AR Chronic</strong></td><td>Early-mid diastolic</td><td>High-pitched, blowing, decrescendo</td><td>2nd RICS or LSB (lean forward at end-expiration)</td><td>Valve disease → LSB; Root disease → RSB; Austin Flint murmur (functional MS mimic at apex)</td></tr>
+          <tr><td><strong>Pulmonic Regurgitation</strong></td><td>Early-mid diastolic</td><td>Soft, high-pitched, decrescendo</td><td>Pulmonic area (2nd LICS)</td><td>Graham Steell murmur; Carvallo's sign; due to pulmonary HTN → annular dilation</td></tr>
+          <tr><td><strong>Mitral Stenosis</strong></td><td>Mid-diastolic ± presystolic accentuation</td><td>Low-pitched, rumbling</td><td>Apex in left lateral decubitus (LLD) with bell</td><td>Opening snap post-S2 (shorter A2-OS = more severe); loud S1; presystolic accentuation only in sinus rhythm; most common cause = rheumatic fever</td></tr>
+          <tr><td><strong>Tricuspid Stenosis</strong></td><td>Mid-diastolic</td><td>Low-pitched rumble</td><td>Lower LSB</td><td>↑ with inspiration (Carvallo's sign); rare</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub murmur">
+      <h3>Dynamic Auscultation — Effect of Maneuvers</h3>
+      <div class="tbl-wrap">
+        <table class="murmur">
+          <tr><th>Maneuver</th><th>Hemodynamic Effect</th><th>Louder</th><th>Softer</th></tr>
+          <tr><td><strong>Inspiration</strong></td><td>↑ venous return to RIGHT heart</td><td>TR, PS (right-sided)</td><td>MR, AS (left-sided)</td></tr>
+          <tr><td><strong>Expiration</strong></td><td>↑ blood return to LEFT heart</td><td>MR, AS (left-sided)</td><td>TR, PS (right-sided)</td></tr>
+          <tr><td><strong>Squatting (↑ preload & afterload)</strong></td><td>↑ LV volume</td><td>MR, VSD, AR, AS</td><td>HOCM, MVP</td></tr>
+          <tr><td><strong>Standing / Valsalva strain (↓ preload)</strong></td><td>↓ LV volume</td><td>HOCM, MVP</td><td>Most others (AS, MR, PS, TR, VSD)</td></tr>
+          <tr><td><strong>Handgrip (↑ SVR/afterload)</strong></td><td>↑ LV pressure gradient against outflow</td><td>MR, VSD, AR, Austin Flint, MS</td><td>AS, HOCM, MVP</td></tr>
+          <tr><td><strong>Post-PVC beat</strong></td><td>↑ LV filling → ↑ contractility</td><td>AS (louder)</td><td>MR (UNCHANGED — key differentiator)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub murmur">
+      <h3>Heart Sounds Quick Reference</h3>
+      <div class="tbl-wrap">
+        <table class="murmur">
+          <tr><th>Sound</th><th>Cause</th><th>Clinical Significance</th></tr>
+          <tr><td><strong>S1</strong></td><td>Mitral + tricuspid valve closure</td><td>Louder in tachycardia; softer with long PR interval</td></tr>
+          <tr><td><strong>S2</strong></td><td>Aortic + pulmonic valve closure (A2, P2)</td><td>Wide fixed split = ASD; Paradoxical split = LBBB, AS; Wide physiologic = PS, RBBB</td></tr>
+          <tr><td><strong>S3</strong></td><td>Early diastolic rapid filling</td><td>Normal in youth; Pathologic in adults = volume overload (CHF, MR, AR)</td></tr>
+          <tr><td><strong>S4</strong></td><td>Atrial contraction against stiff ventricle</td><td>HTN, AS, HCM, active ischemia; ABSENT in atrial fibrillation</td></tr>
+          <tr><td><strong>Opening Snap</strong></td><td>High LA pressure forces stiff mitral valve open</td><td>Mitral stenosis; shorter A2-OS = more severe MS</td></tr>
+          <tr><td><strong>Pericardial Knock</strong></td><td>Abrupt cessation of ventricular filling</td><td>Constrictive pericarditis; exaggerated y descent on JVP</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub murmur">
+      <h3>Palpitations</h3>
+      <div class="tbl-wrap">
+        <table class="murmur">
+          <tr><th>Etiology</th><th>%</th><th>Notes</th></tr>
+          <tr><td>Cardiac</td><td>43%</td><td>Most common; PVCs/PACs → post-extrasystolic potentiation felt as "thump"</td></tr>
+          <tr><td>Psychiatric</td><td>31%</td><td>Panic disorder, anxiety; often &gt;15 min duration</td></tr>
+          <tr><td>Miscellaneous</td><td>10%</td><td>Thyrotoxicosis, catecholamines, caffeine, cocaine, pheochromocytoma</td></tr>
+          <tr><td>Unknown</td><td>16%</td><td>—</td></tr>
+        </table>
+      </div>
+      <div class="note"><span class="note-icon">📌</span> Most arrhythmias are NOT associated with palpitations. Positional palpitations → structural process (atrial myxoma, mediastinal mass).</div>
+    </div>
+
+    <div class="sub murmur">
+      <h3>Syncope</h3>
+      <div class="star"><span class="star-icon">⭐</span> Definition: Self-limited, transient LOC due to acute global impairment of cerebral blood flow. Cessation of blood flow for <strong>6–8 seconds</strong> = loss of consciousness. Syncope occurs when SBP drops to <strong>~50 mmHg</strong>.</div>
+      <div class="tbl-wrap">
+        <table class="murmur">
+          <tr><th>Type (Most → Least Common)</th><th>Mechanism</th><th>Features</th></tr>
+          <tr><td><strong>Neurally Mediated / Vasovagal</strong></td><td>↑ parasympathetic, ↓ sympathetic → bradycardia + vasodilation → ↓ CO</td><td>Prodrome: diaphoresis, nausea, pallor; triggers = emotion, pain, orthostatic stress; BENIGN</td></tr>
+          <tr><td><strong>Cardiac Syncope</strong></td><td>Arrhythmias or structural disease → ↓ CO</td><td>Common in elderly; higher mortality; may be without prodrome; ↑ risk sudden death</td></tr>
+          <tr><td><strong>Orthostatic Hypotension</strong></td><td>Autonomic failure → chronic impaired reflexes</td><td>↓ SBP ≥20 mmHg OR ↓ DBP ≥10 mmHg within 3 min of standing; no compensatory HR ↑</td></tr>
+        </table>
+      </div>
+      <div class="spacer"></div>
+      <div class="tbl-wrap">
+        <table class="murmur">
+          <tr><th>Feature</th><th>Syncope</th><th>Seizure</th><th>Cataplexy</th></tr>
+          <tr><td>Consciousness</td><td>Lost</td><td>Lost</td><td><strong>Maintained</strong></td></tr>
+          <tr><td>Movements</td><td>Brief myoclonic (&lt;30s)</td><td>Tonic-clonic (&gt;5 min)</td><td>Loss of muscle tone</td></tr>
+          <tr><td>Recovery</td><td>Immediate reorientation</td><td>Prolonged postictal confusion</td><td>Immediate</td></tr>
+          <tr><td>Trigger</td><td>Emotion, pain, standing</td><td>Rarely emotion; aura (smell, fear)</td><td>Strong emotions</td></tr>
+          <tr><td>Incontinence</td><td>Urine only (rare); fecal very rare</td><td>Both urine and feces</td><td>None</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== SECTION 5: CHEST DISCOMFORT & HTN ===================== -->
+<section id="chest" class="chest">
+  <div class="section-header">
+    <span class="num">2.05</span>
+    <h2>💉 Chest Discomfort & Hypertension</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="sub chest">
+      <h3>Hypertension — Diagnosis & Classification</h3>
+      <div class="star"><span class="star-icon">⭐</span> HTN diagnosed: SBP ≥140 AND/OR DBP ≥90 mmHg at 2–3 office visits, 1–4 weeks apart. <strong>Single visit diagnosis</strong> only if BP ≥180/110 AND evidence of CVD.</div>
+      <div class="grid2">
+        <div>
+          <p style="font-weight:600;font-size:12px;color:var(--chest);margin-bottom:0.3rem">BP Measurement Protocol</p>
+          <ul style="font-size:12px">
+            <li>Quiet room, seated, arm at heart level</li>
+            <li>Avoid smoking/caffeine/exercise 30 min before</li>
+            <li>Not advised to measure upon waking up</li>
+            <li>No talking during measurement</li>
+            <li>Take 3 measurements, 1–3 min apart</li>
+            <li>Average of <strong>last 2</strong> readings</li>
+            <li>If first reading &lt;130/85 → no further measurements needed</li>
+            <li>Smaller cuff <strong>overestimates</strong>; larger cuff <strong>underestimates</strong></li>
+            <li>1st Korotkoff sound = Systolic BP; 5th = Diastolic BP</li>
+          </ul>
+        </div>
+        <div>
+          <div class="tbl-wrap">
+            <table class="chest">
+              <tr><th>Setting</th><th>Cutoff</th></tr>
+              <tr><td>Office/Clinic</td><td>≥ 140/90 mmHg</td></tr>
+              <tr><td>Home BP</td><td>≥ 135/85 mmHg</td></tr>
+              <tr><td>ABPM 24-hr mean</td><td>≥ 130/80 mmHg</td></tr>
+              <tr><td>ABPM Daytime</td><td>≥ 135/85 mmHg</td></tr>
+              <tr><td>ABPM Nighttime</td><td>≥ 120/70 mmHg</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <div class="tbl-wrap">
+        <table class="chest">
+          <tr><th>BP Pattern</th><th>Office/Clinic</th><th>Home/ABPM</th></tr>
+          <tr><td>Normotensive</td><td>No HTN</td><td>No HTN</td></tr>
+          <tr><td><strong>Sustained HTN</strong></td><td>HTN</td><td>HTN</td></tr>
+          <tr><td><strong>Masked HTN</strong></td><td>No HTN</td><td><strong>HTN</strong> — ↑ CVD risk (2× mortality)</td></tr>
+          <tr><td><strong>White Coat HTN</strong></td><td>HTN</td><td><strong>No HTN</strong> — 15–20% of elevated office BP</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub chest">
+      <h3>HTN Classification Tables</h3>
+      <div class="grid2">
+        <div>
+          <p style="font-size:11px;font-weight:700;color:var(--chest);text-transform:uppercase;margin-bottom:0.3rem">Harrison's (AHA/ACC)</p>
+          <div class="tbl-wrap">
+            <table class="chest">
+              <tr><th>Category</th><th>SBP</th><th>DBP</th></tr>
+              <tr><td>Normal</td><td>&lt;120</td><td>&lt;80</td></tr>
+              <tr><td>Elevated</td><td>120–129</td><td>&lt;80</td></tr>
+              <tr><td>HTN Stage 1</td><td>130–139</td><td>80–89</td></tr>
+              <tr><td>HTN Stage 2</td><td>≥140</td><td>≥90</td></tr>
+            </table>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:11px;font-weight:700;color:var(--chest);text-transform:uppercase;margin-bottom:0.3rem">European / Philippine (Grade System)</p>
+          <div class="tbl-wrap">
+            <table class="chest">
+              <tr><th>Category</th><th>SBP</th><th>DBP</th></tr>
+              <tr><td>Optimal</td><td>&lt;120</td><td>&lt;80</td></tr>
+              <tr><td>Normal</td><td>120–129</td><td>80–84</td></tr>
+              <tr><td>High Normal</td><td>130–139</td><td>85–89</td></tr>
+              <tr><td>Grade 1 HTN</td><td>140–159</td><td>90–99</td></tr>
+              <tr><td>Grade 2 HTN</td><td>160–179</td><td>100–109</td></tr>
+              <tr><td>Grade 3 HTN</td><td>≥180</td><td>≥110</td></tr>
+              <tr><td>Isolated Systolic HTN</td><td>≥140</td><td>&lt;90</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <div class="tbl-wrap">
+        <table class="chest">
+          <tr><th>Filipino Adults</th><th>Threshold</th><th>Goal</th></tr>
+          <tr><td>Adults with HTN</td><td>140/90 mmHg</td><td>&lt;130/80 mmHg</td></tr>
+          <tr><td>Very Elderly (≥80 years)</td><td>150/90 mmHg</td><td>&lt;140/90 mmHg</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub chest">
+      <h3>Hypertension Disorders</h3>
+      <div class="grid3">
+        <div class="card" style="border-top:3px solid var(--chest)">
+          <h4>Resistant HTN</h4>
+          <p>Uncontrolled BP despite <strong>3 drugs</strong> (one a diuretic). More common &gt;60 yrs. Causes: nonadherence, obesity, primary aldosteronism, alcohol, drug interactions.</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--star)">
+          <h4>Hypertensive Urgency</h4>
+          <p>SBP ≥180 or DBP ≥120 mmHg; <strong>asymptomatic</strong>. Treat immediately (risk of progressing to emergency).</p>
+        </div>
+        <div class="card" style="border-top:3px solid var(--hemo)">
+          <h4>Hypertensive Emergency</h4>
+          <p>Severe HTN <strong>+ acute target organ damage</strong>. Malignant HTN: fibrinoid necrosis, retinopathy, renal failure, microangiopathic hemolytic anemia, encephalopathy.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub chest">
+      <h3>HTN Treatment</h3>
+      <div class="star"><span class="star-icon">⭐</span> Lowering SBP 10–12 mmHg and DBP 5–6 mmHg: ↓ stroke 35–40%, ↓ CHD 12–16%, ↓ heart failure &gt;50% within 5 years.</div>
+      <div class="tbl-wrap">
+        <table class="chest">
+          <tr><th>Lifestyle Intervention</th><th>Impact in Hypertensives</th></tr>
+          <tr><td>Weight loss (1 kg reduction)</td><td>~1 mmHg ↓ per kg</td></tr>
+          <tr><td>DASH Diet (fruits, vegetables, low-fat dairy)</td><td>–11 mmHg</td></tr>
+          <tr><td>Dietary Na⁺ restriction (goal &lt;1500 mg/d)</td><td>–5 to 6 mmHg</td></tr>
+          <tr><td>Dietary K⁺ (3500–5000 mg/d)</td><td>–4 to 5 mmHg</td></tr>
+          <tr><td>Exercise (brisk walk 30 min/day)</td><td>–5 to 8 mmHg</td></tr>
+          <tr><td>Alcohol (men ≤2 drinks/day, women ≤1 drink/day)</td><td>–4 mmHg</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub chest">
+      <h3>Causes of Chest Discomfort — Overview</h3>
+      <div class="star"><span class="star-icon">⭐</span> 3rd most common reason for ER visits. Most common final discharge diagnoses: <strong>#1 GI (42%), #2 Ischemic Heart Disease (31%), #3 Chest Wall Syndromes (28%).</strong></div>
+      <div class="tbl-wrap">
+        <table class="chest">
+          <tr><th>Cause</th><th>Quality</th><th>Location</th><th>Key Feature</th></tr>
+          <tr><td><strong>Stable Angina</strong></td><td>Aching, squeezing, heavy, pressure</td><td>Retrosternal, radiates to left arm/jaw/neck</td><td>Precipitated by exertion; relieved by rest or NTG within minutes; predictable; begins gradually</td></tr>
+          <tr><td><strong>Unstable Angina</strong></td><td>Same as angina</td><td>Same</td><td>At rest or with progressive less exertion; ACS spectrum (no troponin rise)</td></tr>
+          <tr><td><strong>NSTEMI</strong></td><td>Severe, prolonged</td><td>Same</td><td>Myocardial injury; troponin ↑; no ST elevation</td></tr>
+          <tr><td><strong>STEMI</strong></td><td>Severe, ≥30 min, NOT relieved by rest</td><td>Same</td><td>Complete occlusion; ST elevation on ECG; troponin ↑↑</td></tr>
+          <tr><td><strong>Aortic Dissection</strong></td><td>"Tearing" or "ripping"</td><td>Anterior chest → back (between shoulder blades)</td><td>Abrupt onset; pulse differential; widened mediastinum on CXR; hypertension → dissection</td></tr>
+          <tr><td><strong>Pericarditis</strong></td><td>Pleuritic, sharp</td><td>Retrosternal</td><td>Worse supine; relieved sitting upright and leaning forward; friction rub; diffuse ST elevation + PR depression</td></tr>
+          <tr><td><strong>PE</strong></td><td>Pleuritic</td><td>Often lateral</td><td>Tachycardia + dyspnea (&gt;90% of patients); Hampton's hump / Westermark's sign on CXR; hemoptysis</td></tr>
+          <tr><td><strong>GERD / Esophageal</strong></td><td>Burning / squeezing</td><td>Retrosternal / epigastric</td><td>After meals; relieved by antacids/sitting; esophageal spasm can mimic angina AND be relieved by NTG</td></tr>
+          <tr><td><strong>Musculoskeletal</strong></td><td>Sharp, localized</td><td>Chest wall</td><td>Reproducible on palpation; changes with movement; but does NOT exclude ischemia</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub chest">
+      <h3>ACS Spectrum — Key Differentiator</h3>
+      <div class="tbl-wrap">
+        <table class="chest">
+          <tr><th>Condition</th><th>Myocardial Injury</th><th>Troponin</th><th>ECG</th><th>Occlusion</th></tr>
+          <tr><td>Unstable Angina</td><td>None</td><td>Negative</td><td>Non-specific / ST depression</td><td>Partial (plaque rupture)</td></tr>
+          <tr><td>NSTEMI</td><td><strong>Yes (necrosis)</strong></td><td>↑ Positive</td><td>ST depression, T-wave inversion</td><td>Severe (partial)</td></tr>
+          <tr><td>STEMI</td><td><strong>Yes (necrosis)</strong></td><td>↑↑ Positive</td><td><strong>ST elevation</strong></td><td><strong>Complete</strong></td></tr>
+        </table>
+      </div>
+      <div class="note"><span class="note-icon">📌</span> Irreversible injury: ischemia lasting ≥<strong>20 minutes</strong>. ACS = specific term for ischemia due to acute coronary atherothrombosis (plaque rupture/erosion).</div>
+    </div>
+
+    <div class="sub chest">
+      <h3>History-Taking for Chest Pain</h3>
+      <div class="tbl-wrap">
+        <table class="chest">
+          <tr><th>Feature</th><th>Suggests Ischemia</th><th>Against Ischemia</th></tr>
+          <tr><td>Quality</td><td>Pressure, tightness, squeezing, crushing, heavy</td><td>Sharp, stabbing, knifelike, pleuritic, positional</td></tr>
+          <tr><td>Location</td><td>Retrosternal; radiation to arms (both = high MI risk), jaw, neck</td><td>Above mandible, below epigastrium; tip-of-one-finger localized</td></tr>
+          <tr><td>Radiation to both arms</td><td><strong>High association with MI</strong></td><td>—</td></tr>
+          <tr><td>Radiation to back (shoulder blades)</td><td>—</td><td>Think aortic dissection</td></tr>
+          <tr><td>Radiation to trapezius ridge</td><td>—</td><td>Characteristic of pericarditis</td></tr>
+          <tr><td>Pattern</td><td>Builds over minutes; exertional; onset in morning</td><td>Reaches peak IMMEDIATELY → think PE, dissection, pneumothorax</td></tr>
+          <tr><td>Nitroglycerin relief</td><td>Relief within minutes (suggestive but NOT specific)</td><td>Esophageal spasm also responds to NTG; &gt;10 min delay → not ischemia or severe ischemia</td></tr>
+          <tr><td>Pericarditis posture</td><td>—</td><td>Worse supine; better sitting/leaning forward</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub chest">
+      <h3>Diagnostic Tools for Chest Pain</h3>
+      <div class="tbl-wrap">
+        <table class="chest">
+          <tr><th>Tool</th><th>What It Does</th><th>Key Use</th></tr>
+          <tr><td><strong>ECG (1st line)</strong></td><td>Obtain within 10 min of presentation</td><td>ID ST elevation → STEMI → immediate intervention; ST depression/T-wave inversion ≥0.2mV = NSTEMI; sensitivity for ischemia only 20%</td></tr>
+          <tr><td><strong>Troponin</strong></td><td>Preferred biomarker; high sensitivity versions available</td><td>Rise/fall + ≥1 value &gt;99th percentile + ischemia = MI; measured at 0 and 3–6 hours; also elevated in myocarditis, renal failure</td></tr>
+          <tr><td><strong>CXR</strong></td><td>Widened mediastinum → dissection; Hampton's/Westermark → PE; pulmonary edema → ACS</td><td>Routine for all acute chest pain</td></tr>
+          <tr><td><strong>HEART Score</strong></td><td>H=History, E=ECG, A=Age, R=Risk factors, T=Troponin (0–2 each)</td><td>0–3 = low risk (safe discharge); ≥4 = admit. Sensitivity 99.1%, Specificity 25.7%</td></tr>
+          <tr><td><strong>North American Chest Pain Rule</strong></td><td>Any YES = not low risk; all NO = low risk</td><td>Sensitivity 100%, Specificity 5.6% (most patients labeled "not low risk")</td></tr>
+          <tr><td><strong>D-dimer</strong></td><td>Aid in exclusion of PE</td><td>High sensitivity, low specificity</td></tr>
+          <tr><td><strong>CT Angiography</strong></td><td>Sensitive for CAD (proximal 1/3 of major epicardials)</td><td>Can also exclude aortic dissection, PE, pericardial effusion simultaneously</td></tr>
+        </table>
+      </div>
+      <div class="alert"><span class="alert-icon">⚠️</span> TIMI & GRACE scores = <strong>PROGNOSTIC</strong> after ACS diagnosis, NOT for initial triage.</div>
+    </div>
+
+    <!-- Flowchart: Approach to Chest Pain -->
+    <div class="sub chest">
+      <h3>Algorithm: Priority Questions for Acute Chest Pain</h3>
+      <div class="flow">
+        <div class="flow-box urgent">1. Could it be acute LIFE-THREATENING? → Unstable IHD, Aortic Dissection, PE, Pneumothorax</div>
+        <div class="flow-arrow">↓ No</div>
+        <div class="flow-box action">2. Could it cause serious complications if chronic? → Stable angina, Aortic stenosis, Pulmonary HTN</div>
+        <div class="flow-arrow">↓ No</div>
+        <div class="flow-box action">3. Could it be an acute condition needing specific treatment? → Pericarditis, Pneumonia, Herpes zoster</div>
+        <div class="flow-arrow">↓ No</div>
+        <div class="flow-box green">4. Could it be a treatable chronic condition? → GERD, PUD, Esophageal spasm, Gallbladder disease, Musculoskeletal</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="tbl-wrap">
+        <table class="chest">
+          <tr><th>Condition</th><th>Hallmark PE Findings</th></tr>
+          <tr><td><strong>ACS</strong></td><td>Diaphoresis, tachycardia, hypotension, crackles, S3, MR murmur (or normal)</td></tr>
+          <tr><td><strong>Pulmonary Embolism</strong></td><td>Tachycardia + dyspnea (≥90%); pleuritic pain; Levine's sign absent</td></tr>
+          <tr><td><strong>Aortic Dissection</strong></td><td>Pulse differential (&gt;30%); severe HTN; Abrupt onset + widened mediastinum = &gt;80% probability</td></tr>
+          <tr><td><strong>Esophageal Rupture</strong></td><td>Emesis; subcutaneous emphysema; pneumothorax (20%); Mackler's triad</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub chest">
+      <h3>Levine's Sign & Physical Exam Pearls</h3>
+      <div class="grid2">
+        <div class="card">
+          <h4>Levine's Sign</h4>
+          <p>Clenched fist held against the sternum — suggestive of ischemic chest pain.</p>
+        </div>
+        <div class="card">
+          <h4>ECG Patterns to Know</h4>
+          <ul>
+            <li><strong>PE:</strong> Sinus tachycardia; S1Q3T3 (Lead I: S-wave; Lead III: Q-wave + inverted T)</li>
+            <li><strong>Pericarditis:</strong> Diffuse ST elevation + PR depression (not one coronary territory)</li>
+            <li><strong>STEMI:</strong> Localized ST elevation + reciprocal changes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== MCQ SECTION ===================== -->
+<section id="mcq" class="mcq">
+  <div class="section-header">
+    <span class="num">Review</span>
+    <h2>📝 High-Yield MCQ Practice</h2>
+  </div>
+  <div class="section-body">
+    <p style="color:var(--muted);font-size:12px;margin-bottom:1rem">Click an option to check your answer. Click again to reveal the explanation.</p>
+
+    <!-- Q1 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.01 · Respiratory Approach</div>
+      <div class="mcq-q">1. A patient describes dyspnea as an "inability to get a deep breath" along with chest tightness. He is a 65-year-old smoker. Which pathophysiologic mechanism BEST explains his dyspnea?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Increased drive to breathe (air hunger) as in CHF</li>
+        <li onclick="answer(this,'correct')">B. Hyperinflation of COPD causing restricted tidal volume</li>
+        <li onclick="answer(this,'wrong')">C. Bronchoconstriction causing chest tightness of asthma</li>
+        <li onclick="answer(this,'wrong')">D. Deconditioning from sedentary lifestyle</li>
+      </ul>
+      <div class="mcq-explain">"Cannot get a deep breath / unsatisfying breath" = Hyperinflation (COPD, asthma) or restricted tidal volume. "Chest tightness" = bronchoconstriction. Both are consistent with COPD pathophysiology.</div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.01 · COPD Classification</div>
+      <div class="mcq-q">2. A COPD patient has FEV₁/FVC = 0.65, FEV₁ = 55% predicted. He has had 2 moderate exacerbations this year (not requiring hospitalization). His CAT score = 14. What is his GOLD 2023 ABE classification?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Group A</li>
+        <li onclick="answer(this,'wrong')">B. Group B</li>
+        <li onclick="answer(this,'correct')">C. Group E</li>
+        <li onclick="answer(this,'wrong')">D. Group C (old system)</li>
+      </ul>
+      <div class="mcq-explain">Group E = ≥2 moderate exacerbations OR ≥1 hospitalization, regardless of symptom burden. In 2023, old Groups C and D are unified into Group E based on exacerbation history. FEV₁ = 55% = GOLD 2.</div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.02 · Hemoptysis</div>
+      <div class="mcq-q">3. A 45-year-old woman presents with hemoptysis coinciding with her menstrual period. No other symptoms. CXR is normal. What is the most likely diagnosis?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Pulmonary embolism</li>
+        <li onclick="answer(this,'wrong')">B. Bronchiectasis</li>
+        <li onclick="answer(this,'correct')">C. Pulmonary endometriosis (catamenial hemoptysis)</li>
+        <li onclick="answer(this,'wrong')">D. Tuberculosis</li>
+      </ul>
+      <div class="mcq-explain">Catamenial hemoptysis = cyclic hemoptysis linked to menstruation due to ectopic endometrial tissue in the lungs (pulmonary endometriosis). Classic presentation: hemoptysis occurring with/around menses, normal CXR.</div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.02 · Cyanosis</div>
+      <div class="mcq-q">4. A patient with severe anemia (Hgb = 5 g/dL) and SaO₂ = 84%. He does NOT appear cyanotic. Why?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. SaO₂ above the threshold for cyanosis</li>
+        <li onclick="answer(this,'wrong')">B. Compensatory polycythemia is present</li>
+        <li onclick="answer(this,'correct')">C. The absolute amount of reduced hemoglobin remains below 4 g/dL despite low SaO₂</li>
+        <li onclick="answer(this,'wrong')">D. Peripheral vasoconstriction prevents cyanosis</li>
+      </ul>
+      <div class="mcq-explain">Cyanosis requires reduced Hgb in capillaries to EXCEED 40 g/L (4 g/dL) in absolute terms. With Hgb = 5 g/dL and SaO₂ = 84%, reduced Hgb ≈ 5 × 0.16 = ~0.8 g/dL — still below the threshold. Cyanosis depends on absolute, not relative, amount of deoxyhemoglobin.</div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.03 · CVD Epidemiology</div>
+      <div class="mcq-q">5. A region still experiencing high rates of rheumatic heart disease and malnutrition. Infant mortality is high. Which stage of epidemiologic transition is this?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'correct')">A. Stage 1 — Pestilence and Famine</li>
+        <li onclick="answer(this,'wrong')">B. Stage 2 — Receding Pandemics</li>
+        <li onclick="answer(this,'wrong')">C. Stage 3 — Degenerative and Man-Made Diseases</li>
+        <li onclick="answer(this,'wrong')">D. Stage 5 — Inactivity and Obesity</li>
+      </ul>
+      <div class="mcq-explain">Stage 1 = Pestilence & Famine: predominance of malnutrition and infectious diseases; high infant and child mortality; life expectancy ~30 years; predominant CVD = RHD and cardiomyopathies from infection/malnutrition. CVD deaths &lt;10%.</div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.04 · Murmurs</div>
+      <div class="mcq-q">6. A patient's heart murmur becomes LOUDER upon standing and SOFTER upon squatting. This dynamic pattern is most consistent with:</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Aortic Stenosis</li>
+        <li onclick="answer(this,'wrong')">B. Mitral Regurgitation</li>
+        <li onclick="answer(this,'correct')">C. Hypertrophic Obstructive Cardiomyopathy (HOCM)</li>
+        <li onclick="answer(this,'wrong')">D. Pulmonary Stenosis</li>
+      </ul>
+      <div class="mcq-explain">HOCM and MVP both get LOUDER with decreased preload (standing, Valsalva) and SOFTER with increased preload (squatting). Standing ↓ LV volume → worse obstruction in HOCM. All other murmurs generally behave the opposite way.</div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.04 · Murmurs</div>
+      <div class="mcq-q">7. After a premature ventricular contraction, a 70-year-old's systolic murmur becomes significantly LOUDER. This finding most strongly suggests:</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'correct')">A. Aortic Stenosis</li>
+        <li onclick="answer(this,'wrong')">B. Mitral Regurgitation</li>
+        <li onclick="answer(this,'wrong')">C. Tricuspid Regurgitation</li>
+        <li onclick="answer(this,'wrong')">D. VSD</li>
+      </ul>
+      <div class="mcq-explain">Post-PVC potentiation: AS murmur ↑ after PVC due to increased LV filling → ↑ contractility → ↑ forward flow → louder. MR murmur is UNCHANGED after PVC (minimal change in LV-LA gradient). This is the classic bedside test to distinguish AS from MR at the apex.</div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.04 · Syncope</div>
+      <div class="mcq-q">8. A patient loses consciousness. A witness describes brief, irregular limb jerks. Upon recovery, the patient is immediately alert and oriented. 30 minutes before the event, the patient felt nauseous, pale, and sweaty. Most likely diagnosis:</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'correct')">A. Vasovagal syncope</li>
+        <li onclick="answer(this,'wrong')">B. Generalized tonic-clonic seizure</li>
+        <li onclick="answer(this,'wrong')">C. Cataplexy</li>
+        <li onclick="answer(this,'wrong')">D. Psychiatric disorder</li>
+      </ul>
+      <div class="mcq-explain">Key features of vasovagal syncope: prodrome (diaphoresis, pallor, nausea = autonomic activation), brief myoclonic movements during event (&lt;30s), and IMMEDIATE reorientation upon recovery. Seizures have prolonged postictal confusion. The prodrome distinguishes this from psychiatric disorders.</div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.05 · HTN</div>
+      <div class="mcq-q">9. A patient has consistent office BP readings of 158/94 mmHg on 3 visits. Home BP averages 122/78 mmHg. What is the correct label for this pattern?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Sustained hypertension</li>
+        <li onclick="answer(this,'wrong')">B. Masked hypertension</li>
+        <li onclick="answer(this,'correct')">C. White coat hypertension</li>
+        <li onclick="answer(this,'wrong')">D. Normotensive</li>
+      </ul>
+      <div class="mcq-explain">White coat hypertension = high BP in clinic/office but NORMAL at home. Affects ~15–20% of patients with elevated office BP. Opposite is masked hypertension (normal in office, high at home — more dangerous as it doubles CVD risk).</div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.05 · Chest Discomfort</div>
+      <div class="mcq-q">10. A patient describes SUDDEN onset of severe "tearing" chest pain radiating to the back between the shoulder blades. BP difference between arms. Which initial test is most helpful?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Troponin</li>
+        <li onclick="answer(this,'wrong')">B. D-dimer</li>
+        <li onclick="answer(this,'correct')">C. CT angiography of the chest</li>
+        <li onclick="answer(this,'wrong')">D. Echocardiography</li>
+      </ul>
+      <div class="mcq-explain">Classic aortic dissection presentation: tearing/ripping pain, abrupt onset, pulse differential, posterior radiation (back/between shoulder blades). CT angiography = gold standard for diagnosis. Abrupt onset + pulse differential + widened mediastinum on CXR = &gt;80% probability of dissection.</div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.05 · Ischemic Heart Disease</div>
+      <div class="mcq-q">11. A 58-year-old develops chest pain at rest that is more severe than usual and occurs with minimal exertion over the past 2 days. ECG shows ST depression. Troponin is NEGATIVE. Most likely diagnosis?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Stable angina</li>
+        <li onclick="answer(this,'correct')">B. Unstable angina</li>
+        <li onclick="answer(this,'wrong')">C. NSTEMI</li>
+        <li onclick="answer(this,'wrong')">D. STEMI</li>
+      </ul>
+      <div class="mcq-explain">Unstable angina = part of ACS spectrum (plaque rupture → thrombosis) but WITHOUT myocardial injury. Key: angina at rest or with decreasing exertion + NEGATIVE troponin = unstable angina. If troponin positive = NSTEMI. If ST elevation = STEMI (complete occlusion).</div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.04 · Murmurs</div>
+      <div class="mcq-q">12. A low-pitched diastolic rumble best heard at the cardiac apex in the left lateral decubitus position, associated with an opening snap shortly after S2. Most likely cause:</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'correct')">A. Mitral Stenosis</li>
+        <li onclick="answer(this,'wrong')">B. Aortic Regurgitation</li>
+        <li onclick="answer(this,'wrong')">C. Tricuspid Stenosis</li>
+        <li onclick="answer(this,'wrong')">D. Left atrial myxoma</li>
+      </ul>
+      <div class="mcq-explain">Classic mitral stenosis: low-pitched rumble at apex in LLD with bell, opening snap (high-pitched, shortly after S2), loud S1. Most common cause = rheumatic fever. Shorter A2-OS interval = more severe MS. Presystolic accentuation present in sinus rhythm.</div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.02 · Hypoxia</div>
+      <div class="mcq-q">13. Which type of hypoxia is ONLY PARTIALLY corrected by delivering 100% oxygen?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Hypoventilation</li>
+        <li onclick="answer(this,'wrong')">B. V/Q mismatch</li>
+        <li onclick="answer(this,'correct')">C. Right-to-left intrapulmonary shunt</li>
+        <li onclick="answer(this,'wrong')">D. Anemic hypoxia</li>
+      </ul>
+      <div class="mcq-explain">V/Q mismatch and hypoventilation are CORRECTED by 100% O₂. Right-to-left shunts (intrapulmonary like atelectasis, OR extrapulmonary like cyanotic CHD) are only PARTIALLY corrected because shunted blood bypasses alveoli and cannot be oxygenated regardless of FiO₂.</div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.05 · Chest Discomfort</div>
+      <div class="mcq-q">14. Which HEART Score result allows safe early discharge of a chest pain patient?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'correct')">A. Score of 0–3 (low risk)</li>
+        <li onclick="answer(this,'wrong')">B. Score of 4–6 (intermediate risk)</li>
+        <li onclick="answer(this,'wrong')">C. Score ≥7 (high risk)</li>
+        <li onclick="answer(this,'wrong')">D. Score of 5 with negative troponin</li>
+      </ul>
+      <div class="mcq-explain">HEART Score: 0–3 = Low risk → safe for early discharge/outpatient follow-up. ≥4 = Not low risk → admit for further workup. Components: History, ECG, Age, Risk factors, Troponin (each 0–2). Sensitivity 99.1%, Specificity 25.7%.</div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.03 · Physical Exam</div>
+      <div class="mcq-q">15. A patient's JVP rises rather than falls upon inspiration. This finding is called:</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Hepatojugular reflux</li>
+        <li onclick="answer(this,'wrong')">B. Pulsus paradoxus</li>
+        <li onclick="answer(this,'correct')">C. Kussmaul's sign</li>
+        <li onclick="answer(this,'wrong')">D. Corrigan's pulse</li>
+      </ul>
+      <div class="mcq-explain">Kussmaul's sign = paradoxical RISE in JVP with inspiration (normally JVP should fall with inspiration). Seen in constrictive pericarditis, restrictive cardiomyopathy, and RV infarction. The stiff pericardium prevents accommodation of increased venous return.</div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.04 · Murmurs</div>
+      <div class="mcq-q">16. A 25-year-old presents with a continuous "machinery" murmur best heard at the left infraclavicular region, associated with bounding pulses. Diagnosis?</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Ventricular Septal Defect</li>
+        <li onclick="answer(this,'wrong')">B. Aortic Stenosis</li>
+        <li onclick="answer(this,'correct')">C. Patent Ductus Arteriosus (PDA)</li>
+        <li onclick="answer(this,'wrong')">D. Ruptured Sinus of Valsalva</li>
+      </ul>
+      <div class="mcq-explain">PDA = classic cause of continuous murmur; "machinery" quality; peaks at S2; best heard left infraclavicular area. Associated with wide pulse pressure and bounding pulses due to runoff into pulmonary circulation during diastole.</div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.01 · Cough</div>
+      <div class="mcq-q">17. A patient on lisinopril develops a dry cough 3 weeks after starting the drug. The best management is:</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. Add codeine cough suppressant</li>
+        <li onclick="answer(this,'wrong')">B. Reduce the dose of lisinopril by half</li>
+        <li onclick="answer(this,'wrong')">C. Switch to a beta-blocker</li>
+        <li onclick="answer(this,'correct')">D. Discontinue ACE inhibitor for 1 month and observe</li>
+      </ul>
+      <div class="mcq-explain">ACE inhibitor-induced cough: affects 5–30% of users; NOT dose-dependent (so reducing dose won't help); caused by bradykinin accumulation sensitizing sensory nerve endings. Treatment = discontinue ACE-I for 1 month and observe. Can switch to ARB (does NOT cause cough).</div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="mcq-item">
+      <div class="mcq-meta">2.04 · Syncope</div>
+      <div class="mcq-q">18. In orthostatic hypotension, the diagnostic criterion is:</div>
+      <ul class="mcq-opts">
+        <li onclick="answer(this,'wrong')">A. SBP drops &gt;10 mmHg within 1 min of standing</li>
+        <li onclick="answer(this,'correct')">B. SBP drops ≥20 mmHg OR DBP drops ≥10 mmHg within 3 min of standing, without compensatory HR increase</li>
+        <li onclick="answer(this,'wrong')">C. SBP drops &gt;30 mmHg with inspiratory effort</li>
+        <li onclick="answer(this,'wrong')">D. DBP drops &gt;20 mmHg upon assuming upright posture</li>
+      </ul>
+      <div class="mcq-explain">Orthostatic hypotension criterion: ↓ SBP ≥20 mmHg OR ↓ DBP ≥10 mmHg within 3 minutes of standing, WITHOUT compensatory heart rate increase. "Delayed" OH occurs beyond 3 min. "Initial" OH occurs within 15 sec (transient mismatch, not autonomic failure).</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== BUZZWORDS ===================== -->
+<section id="buzz" class="buzz">
+  <div class="section-header">
+    <span class="num">Quick Ref</span>
+    <h2>⚡ Buzzword-Association Guide</h2>
+  </div>
+  <div class="section-body">
+
+    <div class="sub" style="border-color:var(--resp)">
+      <h3 style="color:var(--resp)">🫁 Respiratory</h3>
+      <div class="bz-grid">
+        <div class="bz-card"><div class="bz-word">Inability to get a deep breath</div><div class="bz-meaning">Hyperinflation → COPD / Asthma</div></div>
+        <div class="bz-card"><div class="bz-word">Air hunger</div><div class="bz-meaning">CHF / PE / Severe airway obstruction</div></div>
+        <div class="bz-card"><div class="bz-word">Chest tightness</div><div class="bz-meaning">Bronchoconstriction / Myocardial ischemia</div></div>
+        <div class="bz-card"><div class="bz-word">Orthopnea</div><div class="bz-meaning">CHF / Obesity / GERD-triggered asthma</div></div>
+        <div class="bz-card"><div class="bz-word">Platypnea</div><div class="bz-meaning">Left atrial myxoma / Hepatopulmonary syndrome</div></div>
+        <div class="bz-card"><div class="bz-word">Catamenial hemoptysis</div><div class="bz-meaning">Pulmonary endometriosis</div></div>
+        <div class="bz-card"><div class="bz-word">Rasmussen's aneurysm</div><div class="bz-meaning">TB complication → erodes cavity wall</div></div>
+        <div class="bz-card"><div class="bz-word">Pink frothy sputum</div><div class="bz-meaning">Pulmonary edema (cardiac)</div></div>
+        <div class="bz-card"><div class="bz-word">Ground glass on CXR + hemoptysis not apparent</div><div class="bz-meaning">Diffuse Alveolar Hemorrhage (DAH)</div></div>
+        <div class="bz-card"><div class="bz-word">Parasitic mimic of TB</div><div class="bz-meaning">Paragonimiasis</div></div>
+        <div class="bz-card"><div class="bz-word">Post-nasal drip + throat clearing</div><div class="bz-meaning">Upper Airway Cough Syndrome</div></div>
+        <div class="bz-card"><div class="bz-word">Cough worse talking/laughing, more in women</div><div class="bz-meaning">Cough Hypersensitivity Syndrome</div></div>
+        <div class="bz-card"><div class="bz-word">Dry cough after starting medication</div><div class="bz-meaning">ACE inhibitor cough (bradykinin)</div></div>
+        <div class="bz-card"><div class="bz-word">Sputum eosinophils &gt;3%, no obstruction</div><div class="bz-meaning">Eosinophilic bronchitis</div></div>
+      </div>
+    </div>
+
+    <div class="sub" style="border-color:var(--hemo)">
+      <h3 style="color:var(--hemo)">🩸 Hemoptysis/Hypoxia/Cyanosis</h3>
+      <div class="bz-grid">
+        <div class="bz-card"><div class="bz-word">Leading cause of massive hemoptysis</div><div class="bz-meaning">Bronchiectasis</div></div>
+        <div class="bz-card"><div class="bz-word">Most common in US (small hemoptysis)</div><div class="bz-meaning">Viral bronchitis</div></div>
+        <div class="bz-card"><div class="bz-word">Most common worldwide (developing)</div><div class="bz-meaning">Tuberculosis</div></div>
+        <div class="bz-card"><div class="bz-word">Procedure of choice to control hemoptysis</div><div class="bz-meaning">Bronchial artery embolization</div></div>
+        <div class="bz-card"><div class="bz-word">Histotoxic hypoxia</div><div class="bz-meaning">Cyanide poisoning; high blood O₂, can't use it</div></div>
+        <div class="bz-card"><div class="bz-word">CO poisoning effect on Hgb</div><div class="bz-meaning">Left shift of O₂-Hgb dissociation curve</div></div>
+        <div class="bz-card"><div class="bz-word">HIF-1</div><div class="bz-meaning">Master regulator of hypoxia response genes</div></div>
+        <div class="bz-card"><div class="bz-word">Chronic mountain sickness</div><div class="bz-meaning">&gt;13,000 ft; blunted respiratory drive; polycythemia; RVH from pulmonary HTN</div></div>
+        <div class="bz-card"><div class="bz-word">Schamroth sign absent</div><div class="bz-meaning">Clubbing of digits</div></div>
+        <div class="bz-card"><div class="bz-word">Peripheral cyanosis NOT associated with</div><div class="bz-meaning">Clubbing</div></div>
+        <div class="bz-card"><div class="bz-word">Cyanosis threshold (absolute)</div><div class="bz-meaning">Reduced Hgb &gt;4 g/dL in capillary blood</div></div>
+        <div class="bz-card"><div class="bz-word">Pulmonary arteries + hypoxia</div><div class="bz-meaning">CONSTRICT (unlike systemic → dilate)</div></div>
+      </div>
+    </div>
+
+    <div class="sub" style="border-color:var(--cvd)">
+      <h3 style="color:var(--cvd)">❤️ CVD / Physical Exam</h3>
+      <div class="bz-grid">
+        <div class="bz-card"><div class="bz-word">JVP rises with inspiration</div><div class="bz-meaning">Kussmaul's sign → constrictive pericarditis</div></div>
+        <div class="bz-card"><div class="bz-word">SBP falls &gt;10 mmHg with inspiration</div><div class="bz-meaning">Pulsus paradoxus → tamponade, severe asthma</div></div>
+        <div class="bz-card"><div class="bz-word">Alternating strong/weak pulses</div><div class="bz-meaning">Pulsus alternans → severe LV dysfunction</div></div>
+        <div class="bz-card"><div class="bz-word">Water-hammer / Corrigan's pulse</div><div class="bz-meaning">Aortic regurgitation</div></div>
+        <div class="bz-card"><div class="bz-word">Parvus et tardus carotid</div><div class="bz-meaning">Severe Aortic Stenosis</div></div>
+        <div class="bz-card"><div class="bz-word">Bisferiens pulse</div><div class="bz-meaning">AR+AS, or HOCM</div></div>
+        <div class="bz-card"><div class="bz-word">a wave absent in JVP</div><div class="bz-meaning">Atrial fibrillation (no atrial contraction)</div></div>
+        <div class="bz-card"><div class="bz-word">Large v wave in JVP</div><div class="bz-meaning">Tricuspid regurgitation</div></div>
+        <div class="bz-card"><div class="bz-word">Sustained/heaving PMI</div><div class="bz-meaning">Pressure overload (AS, HTN)</div></div>
+        <div class="bz-card"><div class="bz-word">Hyperdynamic PMI</div><div class="bz-meaning">Volume overload (MR, AR)</div></div>
+        <div class="bz-card"><div class="bz-word">Parasternal heave</div><div class="bz-meaning">RV hypertrophy / pulmonary HTN</div></div>
+        <div class="bz-card"><div class="bz-word">Wide fixed split S2</div><div class="bz-meaning">ASD</div></div>
+        <div class="bz-card"><div class="bz-word">Paradoxical S2 split</div><div class="bz-meaning">LBBB, severe AS</div></div>
+        <div class="bz-card"><div class="bz-word">S3</div><div class="bz-meaning">Volume overload (CHF, MR, AR); normal in youth</div></div>
+        <div class="bz-card"><div class="bz-word">S4</div><div class="bz-meaning">Stiff ventricle (HTN, AS, HCM, ischemia)</div></div>
+      </div>
+    </div>
+
+    <div class="sub" style="border-color:var(--murmur)">
+      <h3 style="color:var(--murmur)">🔊 Murmurs & Syncope</h3>
+      <div class="bz-grid">
+        <div class="bz-card"><div class="bz-word">Radiates to carotids</div><div class="bz-meaning">Aortic Stenosis</div></div>
+        <div class="bz-card"><div class="bz-word">Radiates to axilla</div><div class="bz-meaning">Mitral Regurgitation</div></div>
+        <div class="bz-card"><div class="bz-word">Louder with inspiration (Carvallo's)</div><div class="bz-meaning">Tricuspid Regurgitation (right-sided)</div></div>
+        <div class="bz-card"><div class="bz-word">Louder with Valsalva/standing</div><div class="bz-meaning">HOCM and MVP</div></div>
+        <div class="bz-card"><div class="bz-word">Gallavardin dissociation</div><div class="bz-meaning">AS radiating to apex → mimics MR</div></div>
+        <div class="bz-card"><div class="bz-word">Austin Flint murmur</div><div class="bz-meaning">Chronic AR → functional MS mimic at apex</div></div>
+        <div class="bz-card"><div class="bz-word">Graham Steell murmur</div><div class="bz-meaning">Pulmonic regurgitation due to pulmonary HTN</div></div>
+        <div class="bz-card"><div class="bz-word">Carey-Coombs murmur</div><div class="bz-meaning">Acute rheumatic fever → edematous mitral valve</div></div>
+        <div class="bz-card"><div class="bz-word">Opening snap + low-pitched rumble</div><div class="bz-meaning">Mitral Stenosis</div></div>
+        <div class="bz-card"><div class="bz-word">Machinery murmur</div><div class="bz-meaning">PDA (Patent Ductus Arteriosus)</div></div>
+        <div class="bz-card"><div class="bz-word">Smaller VSD = louder murmur</div><div class="bz-meaning">High pressure gradient with small orifice</div></div>
+        <div class="bz-card"><div class="bz-word">Stokes-Adams attack</div><div class="bz-meaning">Syncope from bradycardia/asystole</div></div>
+        <div class="bz-card"><div class="bz-word">Torsades de pointes</div><div class="bz-meaning">Polymorphic VT in long QT → syncope/sudden death</div></div>
+        <div class="bz-card"><div class="bz-word">Slow-flat-slow on EEG</div><div class="bz-meaning">Vasovagal syncope pattern</div></div>
+      </div>
+    </div>
+
+    <div class="sub" style="border-color:var(--chest)">
+      <h3 style="color:var(--chest)">💉 Chest Pain & HTN</h3>
+      <div class="bz-grid">
+        <div class="bz-card"><div class="bz-word">Tearing/ripping pain → back between shoulder blades</div><div class="bz-meaning">Aortic Dissection</div></div>
+        <div class="bz-card"><div class="bz-word">Worse supine, better leaning forward</div><div class="bz-meaning">Pericarditis</div></div>
+        <div class="bz-card"><div class="bz-word">Levine's sign</div><div class="bz-meaning">Clenched fist on sternum → ischemic pain</div></div>
+        <div class="bz-card"><div class="bz-word">Hampton's hump / Westermark's sign</div><div class="bz-meaning">Pulmonary embolism on CXR</div></div>
+        <div class="bz-card"><div class="bz-word">Widened mediastinum + abrupt pain</div><div class="bz-meaning">Aortic Dissection</div></div>
+        <div class="bz-card"><div class="bz-word">Diffuse ST elevation + PR depression</div><div class="bz-meaning">Acute Pericarditis</div></div>
+        <div class="bz-card"><div class="bz-word">S1Q3T3 on ECG</div><div class="bz-meaning">Pulmonary Embolism</div></div>
+        <div class="bz-card"><div class="bz-word">20 minutes of ischemia</div><div class="bz-meaning">Threshold for irreversible myocardial injury</div></div>
+        <div class="bz-card"><div class="bz-word">Troponin preferred biomarker</div><div class="bz-meaning">Higher specificity vs CK-MB; high-sensitivity versions enable 1–2 hr rule-out</div></div>
+        <div class="bz-card"><div class="bz-word">5th Korotkoff sound</div><div class="bz-meaning">Diastolic BP</div></div>
+        <div class="bz-card"><div class="bz-word">Smaller cuff = overestimates BP</div><div class="bz-meaning">Always size cuff appropriately</div></div>
+        <div class="bz-card"><div class="bz-word">Masked HTN double risk</div><div class="bz-meaning">2× CVD and all-cause mortality vs normotensive</div></div>
+        <div class="bz-card"><div class="bz-word">Fibers in renal cortical collecting duct</div><div class="bz-meaning">ENaC (amiloride-sensitive) → aldosterone target</div></div>
+        <div class="bz-card"><div class="bz-word">Most common cause of death in HTN</div><div class="bz-meaning">Hypertensive heart disease (LV hypertrophy → CHF)</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function answer(el, type) {
+  const opts = el.parentElement.querySelectorAll('li');
+  const explain = el.closest('.mcq-item').querySelector('.mcq-explain');
+  
+  if (el.classList.contains('correct') || el.classList.contains('wrong')) {
+    explain.classList.toggle('show');
+    return;
+  }
+  
+  opts.forEach(o => {
+    o.classList.remove('correct','wrong');
+    o.style.pointerEvents = 'none';
+  });
+  el.classList.add(type);
+  el.style.pointerEvents = 'auto';
+  
+  // Find and show correct answer
+  if (type === 'wrong') {
+    const correctText = el.closest('.mcq-item').querySelector('.mcq-explain');
+    // highlight correct
+  }
+  
+  explain.classList.add('show');
+}
+
+// Active nav highlighting
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+current ? '#2c2416' : '';
+    a.style.borderColor = a.getAttribute('href') === '#'+current ? '#c47c2a' : 'transparent';
+  });
+});
+</script>
+
+</body>
+</html>
