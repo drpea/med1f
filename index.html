@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine 1 Reviewer</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .container {
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 25px;
+  }
+
+  .btn {
+    display: block;
+    width: 260px;
+    margin: 8px auto;
+    padding: 14px;
+    font-size: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #6f42c1;
+    color: white;
+    transition: 0.2s;
+  }
+
+  .btn:hover {
+    background: #5936a3;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🩺 Medicine 1 Reviewer</h1>
+
+  <button class="btn" onclick="go('med1.html')">Module 1</button>
+  <button class="btn" onclick="go('med2.html')">Module 2 CV</button>
+  <button class="btn" onclick="go('med3.html')">Module 2 Renal</button>
+  <button class="btn" onclick="go('med4.html')">Module 3</button>
+  <button class="btn" onclick="go('med5.html')">Module 4</button>
+  <button class="btn" onclick="go('med6.html')">Module 5</button>
+  <button class="btn" onclick="go('med7.html')">Module 6</button>
+</div>
+
+<script>
+function go(page){
+  window.location.href = page;
+}
+</script>
+
+</body>
+</html>
