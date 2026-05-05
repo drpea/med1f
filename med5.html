@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High-Yield Reviewer: Rheumatology & Immunology</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf8f3;
+    --warm-white: #fffef9;
+    --sage: #7a9e87;
+    --sage-light: #e8f0ea;
+    --sage-dark: #4a7a5a;
+    --rose: #c97b84;
+    --rose-light: #faeaec;
+    --rose-dark: #9e4f59;
+    --amber: #c4853a;
+    --amber-light: #fdf3e3;
+    --amber-dark: #8a5a1a;
+    --blue: #4a7aaa;
+    --blue-light: #e4edf6;
+    --blue-dark: #2a5a8a;
+    --purple: #7a5aaa;
+    --purple-light: #eee8f6;
+    --lavender: #9a8abf;
+    --teal: #3a8a8a;
+    --teal-light: #e0f0f0;
+    --red-flag: #d94f4f;
+    --red-flag-light: #fdeaea;
+    --text-dark: #2a2520;
+    --text-mid: #5a5550;
+    --text-light: #8a8580;
+    --border: #e0ddd5;
+    --shadow: 0 2px 12px rgba(42,37,32,0.08);
+    --shadow-lg: 0 8px 32px rgba(42,37,32,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    font-size: 14px;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #2d5a3d 0%, #4a7a5a 40%, #3a6a5a 70%, #2a4a4a 100%);
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-lg);
+  }
+  .header-inner { max-width: 1300px; margin: 0 auto; }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2rem;
+  }
+  .header p { font-size: 0.82rem; opacity: 0.75; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* ── Nav ── */
+  .nav-bar {
+    background: var(--warm-white);
+    border-bottom: 2px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 90px;
+    z-index: 90;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .nav-bar::-webkit-scrollbar { height: 3px; }
+  .nav-bar::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 2px; }
+  .nav-inner { max-width: 1300px; margin: 0 auto; display: flex; gap: 0; }
+  .nav-btn {
+    padding: 0.85rem 1.2rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-light);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  .nav-btn:hover { color: var(--sage-dark); }
+  .nav-btn.active { color: var(--sage-dark); border-bottom-color: var(--sage); }
+
+  /* ── Main ── */
+  .main { max-width: 1300px; margin: 0 auto; padding: 1.5rem 2rem 4rem; }
+
+  /* ── Section ── */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── Section Header ── */
+  .section-head {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--text-dark);
+    margin-bottom: 0.2rem;
+  }
+  .section-head p { color: var(--text-light); font-size: 0.82rem; }
+
+  /* ── Grid ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem; }
+  @media(max-width:900px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .card.sage { border-left: 4px solid var(--sage); }
+  .card.rose { border-left: 4px solid var(--rose); }
+  .card.amber { border-left: 4px solid var(--amber); }
+  .card.blue { border-left: 4px solid var(--blue); }
+  .card.purple { border-left: 4px solid var(--purple); }
+  .card.teal { border-left: 4px solid var(--teal); }
+  .card.red { border-left: 4px solid var(--red-flag); background: var(--red-flag-light); }
+  .card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.7rem;
+    color: var(--text-dark);
+  }
+  .card.sage h3 { color: var(--sage-dark); }
+  .card.rose h3 { color: var(--rose-dark); }
+  .card.amber h3 { color: var(--amber-dark); }
+  .card.blue h3 { color: var(--blue-dark); }
+  .card.purple h3 { color: var(--purple); }
+  .card.teal h3 { color: var(--teal); }
+  .card.red h3 { color: var(--red-flag); }
+
+  /* ── Table ── */
+  .table-wrap { overflow-x: auto; margin-bottom: 1.2rem; border-radius: 10px; box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; background: var(--warm-white); font-size: 0.82rem; }
+  thead th {
+    padding: 0.7rem 0.9rem;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--border);
+  }
+  tbody td { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--cream); }
+  .th-sage { background: var(--sage); color: white; }
+  .th-rose { background: var(--rose); color: white; }
+  .th-amber { background: var(--amber); color: white; }
+  .th-blue { background: var(--blue); color: white; }
+  .th-purple { background: var(--purple); color: white; }
+  .th-teal { background: var(--teal); color: white; }
+  .th-red { background: var(--red-flag); color: white; }
+  .th-dark { background: var(--text-dark); color: white; }
+  .highlight { background: #fff8e8; font-weight: 600; }
+  .highlight-sage { background: var(--sage-light); }
+  .highlight-rose { background: var(--rose-light); }
+  .highlight-blue { background: var(--blue-light); }
+
+  /* ── Badge ── */
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .badge-sage { background: var(--sage-light); color: var(--sage-dark); }
+  .badge-rose { background: var(--rose-light); color: var(--rose-dark); }
+  .badge-amber { background: var(--amber-light); color: var(--amber-dark); }
+  .badge-blue { background: var(--blue-light); color: var(--blue-dark); }
+  .badge-red { background: var(--red-flag-light); color: var(--red-flag); }
+
+  /* ── Pill list ── */
+  ul.pill-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  ul.pill-list li {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.75rem;
+    color: var(--text-mid);
+  }
+
+  /* ── Bullet list ── */
+  ul.bullets { list-style: none; padding: 0; }
+  ul.bullets li { padding: 0.25rem 0 0.25rem 1.2rem; position: relative; font-size: 0.82rem; color: var(--text-mid); }
+  ul.bullets li::before { content: "•"; position: absolute; left: 0; color: var(--sage); font-weight: 700; }
+  ul.bullets.rose li::before { color: var(--rose); }
+  ul.bullets.amber li::before { color: var(--amber); }
+  ul.bullets.blue li::before { color: var(--blue); }
+  ul.bullets.red li::before { color: var(--red-flag); }
+  ul.bullets li strong { color: var(--text-dark); }
+
+  /* ── Flowchart ── */
+  .flow-wrap { background: var(--warm-white); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.2rem; box-shadow: var(--shadow); overflow-x: auto; }
+  .flow-title { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 1.2rem; color: var(--text-dark); }
+  .flow-row { display: flex; align-items: flex-start; justify-content: flex-start; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4rem; }
+  .flow-box {
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+    min-width: 120px;
+    max-width: 220px;
+    line-height: 1.3;
+  }
+  .flow-box.start { background: var(--text-dark); color: white; }
+  .flow-box.q { background: var(--blue-light); border: 2px solid var(--blue); color: var(--blue-dark); }
+  .flow-box.yes { background: var(--sage-light); border: 2px solid var(--sage); color: var(--sage-dark); }
+  .flow-box.no { background: var(--rose-light); border: 2px solid var(--rose); color: var(--rose-dark); }
+  .flow-box.dx { background: var(--amber-light); border: 2px solid var(--amber); color: var(--amber-dark); }
+  .flow-box.red { background: var(--red-flag-light); border: 2px solid var(--red-flag); color: var(--red-flag); }
+  .flow-box.purple { background: var(--purple-light); border: 2px solid var(--purple); color: var(--purple); }
+  .flow-arrow { font-size: 1.1rem; color: var(--text-light); align-self: center; }
+  .flow-label { font-size: 0.7rem; font-weight: 700; color: var(--text-light); align-self: center; text-transform: uppercase; }
+  .flow-down { text-align: center; font-size: 1.2rem; color: var(--text-light); margin: 0.2rem 0; line-height: 1; }
+  .flow-indent { margin-left: 2rem; }
+  .flow-branch { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-start; margin: 0.3rem 0; }
+  .flow-branch-col { display: flex; flex-direction: column; gap: 0.3rem; align-items: center; }
+
+  /* ── Compare boxes ── */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 1.2rem; box-shadow: var(--shadow); }
+  .compare-col { padding: 1.1rem; }
+  .compare-col.left { background: var(--sage-light); border-right: 1px solid var(--border); }
+  .compare-col.right { background: var(--rose-light); }
+  .compare-col h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.6rem; }
+  .compare-col.left h4 { color: var(--sage-dark); }
+  .compare-col.right h4 { color: var(--rose-dark); }
+
+  /* ── Subsection title ── */
+  .sub-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--text-dark);
+    margin: 1.5rem 0 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── Alert box ── */
+  .alert {
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.82rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .alert .icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .alert.red { background: var(--red-flag-light); border-left: 4px solid var(--red-flag); color: var(--red-flag); }
+  .alert.amber { background: var(--amber-light); border-left: 4px solid var(--amber); color: var(--amber-dark); }
+  .alert.sage { background: var(--sage-light); border-left: 4px solid var(--sage); color: var(--sage-dark); }
+  .alert.blue { background: var(--blue-light); border-left: 4px solid var(--blue); color: var(--blue-dark); }
+
+  /* ── MCQ Section ── */
+  .mcq-item { background: var(--warm-white); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
+  .mcq-q { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.8rem; color: var(--text-dark); }
+  .mcq-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-bottom: 0.8rem; }
+  .mcq-opt {
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    background: var(--cream);
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mcq-opt:hover { border-color: var(--sage); background: var(--sage-light); color: var(--sage-dark); }
+  .mcq-opt.correct { background: var(--sage-light); border-color: var(--sage); color: var(--sage-dark); font-weight: 700; }
+  .mcq-opt.wrong { background: var(--rose-light); border-color: var(--rose); color: var(--rose-dark); }
+  .mcq-explain { font-size: 0.78rem; color: var(--text-light); padding: 0.6rem 0.8rem; background: var(--cream); border-radius: 6px; display: none; line-height: 1.5; }
+  .mcq-explain.show { display: block; }
+  .mcq-btn {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--sage);
+    border-radius: 6px;
+    background: var(--sage);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .mcq-num { font-size: 0.7rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+
+  /* ── Buzzwords ── */
+  .buzz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.7rem; margin-bottom: 1.2rem; }
+  .buzz-item { background: var(--warm-white); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.9rem; }
+  .buzz-item .dx { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); margin-bottom: 0.2rem; }
+  .buzz-item .kw { font-size: 0.8rem; color: var(--text-dark); font-weight: 500; }
+
+  /* ── Divider ── */
+  .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+  /* ── Score display ── */
+  #score-display { font-size: 0.85rem; color: var(--sage-dark); font-weight: 700; margin-bottom: 1rem; }
+
+  .full-width { grid-column: 1 / -1; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+  .tag {
+    font-size: 0.7rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+  }
+  .tag.sage { background: var(--sage-light); color: var(--sage-dark); }
+  .tag.rose { background: var(--rose-light); color: var(--rose-dark); }
+  .tag.amber { background: var(--amber-light); color: var(--amber-dark); }
+  .tag.blue { background: var(--blue-light); color: var(--blue-dark); }
+  .tag.red { background: var(--red-flag-light); color: var(--red-flag); }
+
+  /* collapsible */
+  .collapsible { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.6rem; overflow: hidden; }
+  .coll-header {
+    padding: 0.7rem 1rem;
+    background: var(--cream);
+    font-weight: 600;
+    font-size: 0.83rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+  .coll-header:hover { background: var(--sage-light); }
+  .coll-icon { transition: transform 0.2s; color: var(--text-light); }
+  .coll-body { padding: 0; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.2s; }
+  .coll-body.open { max-height: 2000px; padding: 0.8rem 1rem; }
+  .coll-icon.open { transform: rotate(180deg); }
+
+  em.hi { background: #fff3cd; padding: 0 3px; border-radius: 3px; font-style: normal; font-weight: 600; }
+  em.hi2 { background: #d4edda; padding: 0 3px; border-radius: 3px; font-style: normal; font-weight: 600; }
+  em.hi3 { background: #f8d7da; padding: 0 3px; border-radius: 3px; font-style: normal; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <h1>⚕ High-Yield Reviewer</h1>
+    <p>Rheumatology · Immunology · Hypersensitivity · Autoantibodies</p>
+  </div>
+</div>
+
+<div class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('rheum-basics')">🦴 Rheum Basics</button>
+    <button class="nav-btn" onclick="showSection('diseases')">🔬 Key Diseases</button>
+    <button class="nav-btn" onclick="showSection('synovial')">💧 Synovial Fluid</button>
+    <button class="nav-btn" onclick="showSection('hypersensitivity')">⚡ Hypersensitivity</button>
+    <button class="nav-btn" onclick="showSection('autoab')">🧬 Autoantibodies</button>
+    <button class="nav-btn" onclick="showSection('urticaria')">🌿 Urticaria & Allergy</button>
+    <button class="nav-btn" onclick="showSection('algorithms')">🗺️ Algorithms</button>
+    <button class="nav-btn" onclick="showSection('mcq')">📝 MCQ Practice</button>
+    <button class="nav-btn" onclick="showSection('buzzwords')">⚡ Buzzwords</button>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 1: RHEUMATOLOGY BASICS
+════════════════════════════════════════════════════════ -->
+<div class="section active" id="rheum-basics">
+  <div class="section-head">
+    <h2>Approach to Rheumatologic Disorders</h2>
+    <p>Master the systematic approach before jumping to diagnoses</p>
+  </div>
+
+  <div class="alert red">
+    <span class="icon">🚩</span>
+    <span><strong>RED FLAGS requiring urgent attention:</strong> Fever (rule out infection/malignancy) · Unexplained weight loss · Temple headache + scalp tenderness (Giant Cell Arteritis) · Loss of sensation/motor function · Difficulty urinating/defecating</span>
+  </div>
+
+  <!-- Articular vs Periarticular -->
+  <div class="sub-title">Step 1: Articular vs. Periarticular</div>
+  <div class="compare">
+    <div class="compare-col left">
+      <h4>🔵 Articular (Joint Itself)</h4>
+      <ul class="bullets">
+        <li>Deep-seated pain</li>
+        <li>Pain on <strong>BOTH</strong> active AND passive ROM</li>
+        <li>Involves synovium, cartilage, bone</li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <h4>🔴 Periarticular (Outside Joint)</h4>
+      <ul class="bullets rose">
+        <li>Direct/localized pain</li>
+        <li>Pain worse on <strong>ACTIVE ROM only</strong></li>
+        <li>Tendons, muscles, bursa, ligaments</li>
+        <li>Focal: strain, bursitis, tendonitis</li>
+        <li>Widespread: polymyalgia, fibromyalgia</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Chronology -->
+  <div class="sub-title">Step 2: Chronology & Onset</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-sage"><th>Timing</th><th>Definition</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Acute</strong></td><td>&lt; 2 weeks</td><td>Gout, Septic arthritis, Reactive arthritis</td></tr>
+        <tr><td><strong>Subacute</strong></td><td>2–6 weeks</td><td>Transitional presentations</td></tr>
+        <tr class="highlight-sage"><td><strong>Chronic</strong></td><td>≥ 6 weeks</td><td>RA, OA, Ankylosing spondylitis</td></tr>
+        <tr><td><strong>Abrupt onset</strong></td><td>Minutes to hours</td><td>Trauma, Gout, Septic arthritis, Pseudogout</td></tr>
+        <tr><td><strong>Insidious onset</strong></td><td>Weeks to months</td><td>RA, OA</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Evolution -->
+  <div class="sub-title">Step 3: How Symptoms Evolved</div>
+  <div class="grid-3">
+    <div class="card amber">
+      <h3>⏱ Intermittent/Episodic</h3>
+      <ul class="bullets amber"><li>Comes and goes, pain-free intervals</li><li><strong>Classic: Gouty arthritis</strong></li></ul>
+    </div>
+    <div class="card blue">
+      <h3>➕ Additive</h3>
+      <ul class="bullets blue"><li>New joints added without resolution of previous</li><li>RA, Psoriatic arthritis, SLE</li></ul>
+    </div>
+    <div class="card rose">
+      <h3>🔀 Migratory</h3>
+      <ul class="bullets rose"><li>Joint resolves, then another is affected</li><li><strong>Classic: Rheumatic fever</strong></li><li>Also: Gonococcal arthritis</li></ul>
+    </div>
+  </div>
+
+  <!-- Inflammatory vs Non-inflammatory -->
+  <div class="sub-title">Step 4: Inflammatory vs. Non-inflammatory</div>
+  <div class="compare">
+    <div class="compare-col left">
+      <h4>🔥 Inflammatory</h4>
+      <ul class="bullets">
+        <li>Prolonged morning stiffness <strong>(&gt;30 min)</strong></li>
+        <li>Improves with activity / worsens with rest</li>
+        <li>Joint swelling, erythema, warmth</li>
+        <li>Systemic features: fever, weight loss, fatigue</li>
+        <li>↑ ESR, ↑ CRP, anemia of chronic disease</li>
+        <li><em>Ex: RA, SLE, gout</em></li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <h4>⚙️ Non-Inflammatory / Mechanical</h4>
+      <ul class="bullets rose">
+        <li>Morning stiffness <strong>(&lt;30 min)</strong></li>
+        <li>Worsens with activity / improves with rest</li>
+        <li>Crepitus, bony enlargement</li>
+        <li>No systemic features</li>
+        <li>Normal inflammatory markers</li>
+        <li><em>Ex: Osteoarthritis</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Number of joints -->
+  <div class="sub-title">Step 5: Number & Distribution of Joints</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-blue"><th>Pattern</th><th>Definition</th><th>Diseases</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Monoarticular</strong></td><td>1 joint</td><td>Septic arthritis, Gout (early), OA, TB arthritis</td></tr>
+        <tr><td><strong>Oligoarticular</strong></td><td>2–3 joints</td><td>Reiter's/Reactive arthritis, Psoriatic arthritis</td></tr>
+        <tr class="highlight-blue"><td><strong>Polyarticular</strong></td><td>&gt;4 joints</td><td>SLE, RA, OA (advanced)</td></tr>
+        <tr><td><strong>Symmetric Polyarticular</strong></td><td>Both sides equally</td><td>RA, SLE, OA</td></tr>
+        <tr><td><strong>Asymmetric Oligoarticular</strong></td><td>Unequal sides</td><td>Psoriatic, Reactive, Gout, Sarcoid, Spondyloarthritis</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Distribution -->
+  <div class="sub-title">Joint Location Clues</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-amber"><th>Location</th><th>Think of...</th></tr></thead>
+      <tbody>
+        <tr><td><strong>DIP joints</strong></td><td>Osteoarthritis (Heberden's nodes), Psoriatic arthritis, Reactive arthritis</td></tr>
+        <tr><td><strong>PIP joints</strong></td><td>OA (Bouchard's nodes), SLE, RA, Psoriatic arthritis</td></tr>
+        <tr class="highlight"><td><strong>MCP joints</strong></td><td><em class="hi">RA</em>, Pseudogout, Hemochromatosis — <em>RA SPARES DIPs!</em></td></tr>
+        <tr><td><strong>Wrist</strong></td><td>RA, Pseudogout, Gonococcal arthritis, Carpal tunnel</td></tr>
+        <tr><td><strong>1st MTP (big toe)</strong></td><td><em class="hi">GOUT</em> (podagra)</td></tr>
+        <tr><td><strong>Upper extremity dominant</strong></td><td>RA, OA</td></tr>
+        <tr><td><strong>Lower extremity dominant</strong></td><td>Reactive arthritis, Gout (early), OA</td></tr>
+        <tr><td><strong>Axial skeleton</strong></td><td>OA (most common), Ankylosing spondylitis; RA rarely (except cervical)</td></tr>
+        <tr class="highlight"><td><strong>1st CMC (thumb base)</strong></td><td>Osteoarthritis</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Extra-articular features -->
+  <div class="sub-title">Extra-Articular Features & Their Diagnoses</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-rose"><th>Feature</th><th>Think of...</th></tr></thead>
+      <tbody>
+        <tr><td>🦋 <strong>Malar rash</strong></td><td>SLE</td></tr>
+        <tr><td>🌿 <strong>Psoriatic plaques</strong></td><td>Psoriatic arthritis</td></tr>
+        <tr><td>🧂 <strong>Salt & pepper skin</strong></td><td>Scleroderma</td></tr>
+        <tr><td>🔴 <strong>Palpable purpura</strong></td><td>Vasculitis</td></tr>
+        <tr class="highlight-rose"><td>💧 <strong>Oral ulcers</strong></td><td>SLE, Behçet's syndrome</td></tr>
+        <tr><td>💇 <strong>Alopecia</strong></td><td>SLE</td></tr>
+        <tr><td>💅 <strong>Nail pitting / onycholysis</strong></td><td>Psoriatic arthritis</td></tr>
+        <tr><td>🫘 <strong>Subcutaneous nodules (extensors)</strong></td><td>RA (rheumatoid nodules)</td></tr>
+        <tr><td>🫘 <strong>Tophaceous nodules</strong></td><td>Gout (ear pinna, joints)</td></tr>
+        <tr><td>👁️ <strong>Uveitis / conjunctivitis</strong></td><td>Reactive arthritis, RA, Behçet's, Sjogren's</td></tr>
+        <tr><td>🫁 <strong>Interstitial Lung Disease</strong></td><td>Scleroderma, Polymyositis (14% of CTD)</td></tr>
+        <tr><td>🫀 <strong>Raynaud's phenomenon</strong></td><td>Scleroderma, SLE, MCTD</td></tr>
+        <tr><td>🌡️ <strong>Fever</strong></td><td>SLE, Infection (septic arthritis)</td></tr>
+        <tr><td>💪 <strong>Proximal muscle weakness</strong></td><td>Polymyositis, Dermatomyositis</td></tr>
+        <tr><td>🧬 <strong>Dactylitis</strong> (sausage digits)</td><td>Psoriatic arthritis, Reactive arthritis</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Drug-induced -->
+  <div class="sub-title">Drug-Induced MSK Disorders</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-purple"><th>Drug</th><th>MSK Complication</th></tr></thead>
+      <tbody>
+        <tr><td>Glucocorticoids</td><td>Myopathy, Avascular necrosis, Osteoporosis, <em class="hi">can precipitate Gout</em></td></tr>
+        <tr><td>Diuretics / Pyrazinamide / Aspirin (low-dose)</td><td>Gout (↑ uric acid)</td></tr>
+        <tr><td>Statins</td><td>Myopathy (statin-induced, anti-HMG-CoA reductase Ab)</td></tr>
+        <tr><td>Hydroxychloroquine</td><td>Myopathy, Cardiomyopathy</td></tr>
+        <tr><td>Bisphosphonates</td><td>Atypical fractures, Avascular necrosis</td></tr>
+        <tr><td>TNF inhibitors</td><td>Psoriasis (paradoxical)</td></tr>
+        <tr><td>Allopurinol (initiation)</td><td>Precipitates acute gout flare</td></tr>
+        <tr><td>Cisplatin / Bleomycin / Beta-blockers</td><td>Raynaud's phenomenon</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert amber">
+    <span class="icon">💊</span>
+    <span><strong>Key trick:</strong> During treatment of dermatomyositis/polymyositis with steroids, if muscle weakness returns — check CPK. <em>High CPK = disease flare</em>. <em>Normal/low CPK = steroid myopathy</em> → reduce steroids.</span>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 2: KEY DISEASES
+════════════════════════════════════════════════════════ -->
+<div class="section" id="diseases">
+  <div class="section-head">
+    <h2>Key Rheumatologic Diseases</h2>
+    <p>High-yield features for OA, Gout, RA, SLE, and Septic Arthritis</p>
+  </div>
+
+  <!-- OA -->
+  <div class="sub-title">1. Osteoarthritis (OA)</div>
+  <div class="grid-2">
+    <div class="card sage">
+      <h3>🦴 Clinical Features</h3>
+      <ul class="bullets">
+        <li>Most common arthritis; elderly; rises with age</li>
+        <li>Morning stiffness <strong>&lt;30 minutes</strong></li>
+        <li>Pain DURING or just AFTER activity → resolves with rest</li>
+        <li>Crepitus, bony enlargement, mild swelling</li>
+        <li><strong>No systemic symptoms</strong></li>
+        <li>Heberden's nodes (DIP), Bouchard's nodes (PIP)</li>
+        <li>Chronic (&gt;6 wks), non-inflammatory</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>🔬 Workup</h3>
+      <ul class="bullets amber">
+        <li><strong>No blood tests routinely needed</strong> for OA</li>
+        <li>X-ray: only if atypical or pain persists → joint space narrowing, osteophytes, subchondral sclerosis</li>
+        <li>Do NOT diagnose OA in young patients</li>
+        <li>Affects: hands, hips, knees, spine (cervical &amp; lumbar)</li>
+        <li>Can be mono or polyarticular at onset</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Gout -->
+  <div class="sub-title">2. Gout</div>
+  <div class="alert amber"><span class="icon">⚠️</span><span>Serum uric acid is <strong>NOT</strong> confirmatory for gout! In acute attacks, uric acid can be normal due to cytokine-driven renal excretion. Wait for inflammation to subside before testing.</span></div>
+  <div class="grid-3">
+    <div class="card amber">
+      <h3>⚡ Clinical Features</h3>
+      <ul class="bullets amber">
+        <li>Middle-aged to elderly men, postmenopausal women</li>
+        <li>Hyperuricemia <strong>&gt;6.8 mg/dL</strong></li>
+        <li><strong>Acute monoarthritis</strong> → can progress to polyarticular</li>
+        <li><strong>1st MTP joint (big toe)</strong> most common = podagra</li>
+        <li>Also: tarsal joints, ankles, knees</li>
+        <li>Tophus (ear pinna, olecranon, Achilles)</li>
+        <li>Pain-free intervals between attacks</li>
+        <li>Acute: abrupt onset, severe pain, erythema</li>
+      </ul>
+    </div>
+    <div class="card rose">
+      <h3>🎯 Triggers</h3>
+      <ul class="bullets rose">
+        <li>Alcohol</li>
+        <li><strong>Starting urate-lowering therapy</strong> (Allopurinol/Febuxostat)</li>
+        <li>High-purine foods</li>
+        <li>Acute illness/stress/surgery</li>
+        <li>Diuretics, low-dose ASA, Pyrazinamide</li>
+        <li><strong>Dehydration</strong> (explains early morning attacks &amp; summer flares)</li>
+        <li>Fructose (soft drinks, iced tea, milk tea)</li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <h3>🔬 Diagnosis</h3>
+      <ul class="bullets blue">
+        <li>Gold standard: <strong>Needle-shaped MSU crystals</strong> on polarized microscopy</li>
+        <li>Crystals: <strong>negatively birefringent</strong> (yellow parallel to compensator)</li>
+        <li>vs CPPD (pseudogout): weakly <em>positive</em> birefringent, rhomboid-shaped</li>
+        <li>X-ray: "rat-bite" erosions with overhanging edges</li>
+        <li>Ultrasound: <strong>double contour sign</strong> on cartilage</li>
+        <li>Target uric acid: <strong>&lt;6 mg/dL</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- RA -->
+  <div class="sub-title">3. Rheumatoid Arthritis (RA)</div>
+  <div class="grid-2">
+    <div class="card sage">
+      <h3>🩺 Clinical Features</h3>
+      <ul class="bullets">
+        <li>Women 30–50 y/o; chronic immune-mediated</li>
+        <li>Chronic <strong>symmetric polyarthritis</strong></li>
+        <li>Morning stiffness <strong>&gt;1 hour</strong></li>
+        <li>MCP, PIP, wrist involvement — <strong>SPARES DIP!</strong></li>
+        <li>Additive joint involvement</li>
+        <li>Systemic: low-grade fever, weight loss, fatigue</li>
+        <li>Rheumatoid nodules (extensors)</li>
+        <li>Deformities: ulnar deviation, swan-neck, boutonnière, Z-thumb</li>
+        <li>Extra-articular: ILD, vasculitis, scleritis, anemia</li>
+        <li>Atlantoaxial subluxation (cervical spine)</li>
+      </ul>
+    </div>
+    <div class="card rose">
+      <h3>📊 2010 ACR/EULAR Criteria (Score ≥6 = RA)</h3>
+      <ul class="bullets rose">
+        <li>1 large joint = 0 pts</li>
+        <li>2–10 large joints = 1 pt</li>
+        <li>1–3 small joints = 2 pts</li>
+        <li>4–10 small joints = 3 pts</li>
+        <li><strong>&gt;10 joints = 5 pts</strong></li>
+        <li>Negative RF &amp; ACPA = 0</li>
+        <li>Low-positive RF or ACPA = 2 pts</li>
+        <li><strong>High-positive RF or ACPA = 3 pts</strong></li>
+        <li>Normal CRP &amp; ESR = 0 pts</li>
+        <li>Abnormal CRP or ESR = 1 pt</li>
+        <li>Duration &lt;6 wks = 0; ≥6 wks = 1 pt</li>
+      </ul>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-sage"><th>Serology</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr class="highlight-sage"><td><strong>Anti-CCP (ACPA)</strong></td><td>More <em>specific</em> for RA (98%); predicts erosive disease; may appear years before diagnosis</td></tr>
+        <tr><td><strong>Rheumatoid Factor (RF)</strong></td><td>Less specific; positive in ~80% RA; also positive in infections, Sjogren's, SLE, normal individuals</td></tr>
+        <tr><td>Both positive</td><td>More aggressive joint disease with erosions</td></tr>
+        <tr><td>20% RA are RF-negative</td><td>40% seronegative in early RA — use Anti-CCP</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SLE -->
+  <div class="sub-title">4. Systemic Lupus Erythematosus (SLE)</div>
+  <div class="grid-2">
+    <div class="card purple">
+      <h3>🌟 Key Features</h3>
+      <ul class="bullets">
+        <li>&gt;90% female; childbearing age</li>
+        <li>Multisystem: joints, skin, kidneys, lungs, CNS</li>
+        <li>Relapsing-remitting course</li>
+        <li>ANA is entry criterion: must be <strong>≥1:80</strong> on HEp-2 cells</li>
+        <li>Negative ANA → effectively rules out SLE</li>
+        <li>Need <strong>≥10 points</strong> total to classify as SLE</li>
+      </ul>
+    </div>
+    <div class="card rose">
+      <h3>🔑 SLE-Specific Antibodies</h3>
+      <ul class="bullets rose">
+        <li><strong>Anti-dsDNA</strong> → specific; correlates with nephritis &amp; disease activity</li>
+        <li><strong>Anti-Smith (Anti-Sm)</strong> → highly specific for SLE (10-40%)</li>
+        <li>ANA peripheral/rim pattern → specific for SLE</li>
+        <li>Low complement (↓C3, ↓C4) → active disease</li>
+        <li>Antiphospholipid antibodies → thrombosis risk</li>
+      </ul>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-purple"><th>Domain</th><th>Manifestation</th><th>Score</th></tr></thead>
+      <tbody>
+        <tr><td>Constitutional</td><td>Fever</td><td>2</td></tr>
+        <tr><td>Hematologic</td><td>Leukopenia (3), Thrombocytopenia (4), Autoimmune hemolysis (4)</td><td>3–4</td></tr>
+        <tr><td>Neuropsychiatric</td><td>Delirium (2), Psychosis (3), Seizure (5)</td><td>2–5</td></tr>
+        <tr class="highlight-rose"><td>Mucocutaneous</td><td>Alopecia (2), Oral ulcers (2), Discoid (4), <strong>Acute cutaneous lupus (6)</strong></td><td>2–6</td></tr>
+        <tr><td>Serosal</td><td>Pleural/pericardial effusion (5), Pericarditis (6)</td><td>5–6</td></tr>
+        <tr class="highlight-sage"><td>Musculoskeletal</td><td>Joint involvement</td><td>6</td></tr>
+        <tr><td>Renal</td><td>Proteinuria &gt;0.5g/24h (4), Renal biopsy class II/V (8), class III/IV (10)</td><td>4–10</td></tr>
+        <tr class="highlight"><td>Antiphospholipid Ab</td><td>Anti-cardiolipin / Anti-β2GP1 / Lupus anticoagulant</td><td>2</td></tr>
+        <tr><td>Complement proteins</td><td>Low C3 OR low C4 (3), Low C3 AND low C4 (4)</td><td>3–4</td></tr>
+        <tr class="highlight-rose"><td>SLE-specific Ab</td><td><strong>Anti-dsDNA OR Anti-Smith</strong></td><td>6</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Septic Arthritis -->
+  <div class="sub-title">5. Septic Arthritis</div>
+  <div class="alert red"><span class="icon">🚨</span><span><strong>Medical emergency!</strong> Rapid cartilage destruction if untreated. Always do arthrocentesis in acute monoarthritis.</span></div>
+  <div class="grid-2">
+    <div class="card red">
+      <h3>🦠 Clinical Features</h3>
+      <ul class="bullets red">
+        <li>Triad: <strong>Fever (40-60%)</strong>, joint pain, limited ROM</li>
+        <li>Note: fever may be absent in TB arthritis</li>
+        <li>Typically monoarticular</li>
+        <li>Evolves over days to weeks</li>
+        <li><strong>Risk factors:</strong> DM, age &gt;65, immunocompromised, prosthetic joint, trauma, alcohol</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>🦠 Etiologic Organisms</h3>
+      <ul class="bullets amber">
+        <li><strong>Staph aureus</strong> — most common; skin breakdown, prosthetic joint</li>
+        <li><strong>Neisseria gonorrhoeae</strong> — young sexually active; migratory; tenosynovitis; pustular rash; culture often negative</li>
+        <li><strong>Streptococcal</strong> — splenic dysfunction</li>
+        <li><strong>Gram-negative</strong> — immunocompromised, GI source</li>
+        <li><strong>Mycobacterial/Fungal</strong> — immunocompromised</li>
+        <li><strong>Lyme (Spirochete)</strong> — tick exposure; knee most common</li>
+        <li><strong>Brucella</strong> — animal contact</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 3: SYNOVIAL FLUID
+════════════════════════════════════════════════════════ -->
+<div class="section" id="synovial">
+  <div class="section-head">
+    <h2>Synovial Fluid Analysis</h2>
+    <p>Critical tool for joint diagnosis — always indicated in acute monoarthritis</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr class="th-teal">
+          <th>Type</th><th>Appearance</th><th>WBC Count</th><th>Predominant Cell</th><th>Viscosity</th><th>Conditions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-sage"><td><strong>Normal</strong></td><td>Clear, pale straw</td><td>&lt;200/µL</td><td>Mononuclear</td><td>High</td><td>Normal joint</td></tr>
+        <tr><td><strong>Non-Inflammatory</strong></td><td>Clear, amber, viscous</td><td>&lt;2,000/µL</td><td>Mononuclear</td><td>High</td><td>OA, trauma</td></tr>
+        <tr class="highlight"><td><strong>Inflammatory</strong></td><td>Turbid, yellow<br>("pineapple juice")</td><td>2,000–50,000/µL</td><td>PMN (predominant)</td><td>↓ Reduced</td><td>RA, Gout, Pseudogout, Reactive arthritis</td></tr>
+        <tr class="highlight-rose"><td><strong>Septic</strong></td><td>Opaque, purulent</td><td><strong>&gt;50,000/µL</strong></td><td>PMN (&gt;75%)</td><td>↓↓ Low</td><td>Septic arthritis</td></tr>
+        <tr><td><strong>Hemorrhagic</strong></td><td>Bloody</td><td>Variable</td><td>RBCs</td><td>Variable</td><td>Trauma, coagulopathy, AVN</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert amber"><span class="icon">⚠️</span><span><strong>Key trap:</strong> In gout, WBC can reach 50,000/µL — potentially overlapping with septic range. Always do crystal analysis AND culture together. Tophaceous fluid can look purulent!</span></div>
+
+  <!-- Crystal analysis -->
+  <div class="sub-title">Crystal Analysis</div>
+  <div class="compare">
+    <div class="compare-col left">
+      <h4>🧊 Gout — MSU Crystals</h4>
+      <ul class="bullets">
+        <li>Needle-shaped</li>
+        <li><strong>Negatively birefringent</strong></li>
+        <li>Yellow when parallel to compensator</li>
+        <li>Seen both intra- and extracellularly</li>
+        <li>Synovial WBC: 2,000–60,000/µL</li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <h4>💎 Pseudogout — CPPD Crystals</h4>
+      <ul class="bullets rose">
+        <li>Rhomboid-shaped (shorter, blunt)</li>
+        <li><strong>Weakly positively birefringent</strong></li>
+        <li>Blue when parallel to compensator</li>
+        <li>Calcium pyrophosphate dihydrate</li>
+        <li>Chondrocalcinosis on X-ray</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Indications -->
+  <div class="sub-title">When to Do Arthrocentesis</div>
+  <div class="grid-2">
+    <div class="card teal">
+      <h3>✅ Always Do Arthrocentesis</h3>
+      <ul class="bullets">
+        <li>Acute monoarthritis (rule out septic/gout)</li>
+        <li>Suspected infectious arthropathy</li>
+        <li>Suspected crystal-induced arthropathy</li>
+        <li>Before starting steroid injection (rule out infection)</li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <h3>🩻 Imaging Indications</h3>
+      <ul class="bullets blue">
+        <li><strong>X-ray:</strong> Trauma, chronic infection, monoarticular, baseline assessment</li>
+        <li><strong>Ultrasound:</strong> Baker's cyst, rotator cuff, bursitis, double contour sign (gout)</li>
+        <li><strong>CT:</strong> Sacroiliitis, herniated disc, spinal stenosis, stress fracture</li>
+        <li><strong>MRI:</strong> AVN (use MRI not X-ray!), osteomyelitis, septic arthritis, soft tissue injury</li>
+        <li><strong>Bone scan:</strong> Metastatic survey, Paget's disease, occult arthritis</li>
+      </ul>
+    </div>
+  </div>
+  <div class="alert blue"><span class="icon">🧠</span><span><strong>Critical pearl:</strong> SLE patient on chronic steroids with sudden progressive hip pain → <strong>Do MRI</strong> (not X-ray) immediately to rule out avascular necrosis.</span></div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 4: HYPERSENSITIVITY
+════════════════════════════════════════════════════════ -->
+<div class="section" id="hypersensitivity">
+  <div class="section-head">
+    <h2>Hypersensitivity Reactions</h2>
+    <p>Gell & Coombs classification — must know all four types cold</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr class="th-rose">
+          <th>Type</th><th>Name</th><th>Mediator</th><th>Timing</th><th>Effector</th><th>Antigen</th><th>Classic Diseases</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-rose">
+          <td><strong>I</strong></td>
+          <td>Immediate / Anaphylactic</td>
+          <td><strong>IgE</strong></td>
+          <td>15–30 min (delayed: 10–12h)</td>
+          <td>Mast cell / Basophil</td>
+          <td>Exogenous</td>
+          <td>Allergic rhinitis, Urticaria, Asthma, <em class="hi3">Anaphylaxis</em></td>
+        </tr>
+        <tr>
+          <td><strong>II</strong></td>
+          <td>Cytotoxic</td>
+          <td><strong>IgG or IgM</strong></td>
+          <td>Minutes to hours</td>
+          <td>Macrophages; Complement</td>
+          <td>Cell-surface (endogenous) or hapten</td>
+          <td>Goodpasture's, Drug-induced hemolytic anemia, ITP, Autoimmune hemolytic anemia</td>
+        </tr>
+        <tr class="highlight-blue">
+          <td><strong>III</strong></td>
+          <td>Immune Complex</td>
+          <td><strong>IgG (+ IgM)</strong></td>
+          <td>3–10 hours (Arthus reaction)</td>
+          <td>Neutrophils + Complement</td>
+          <td>Soluble antigen</td>
+          <td><em class="hi">SLE</em>, Serum sickness, Hypersensitivity pneumonitis, RA*, Lupus nephritis</td>
+        </tr>
+        <tr class="highlight-sage">
+          <td><strong>IV</strong></td>
+          <td>Delayed / Cell-mediated</td>
+          <td><strong>None (T-cell mediated)</strong></td>
+          <td>48–72 hours</td>
+          <td>T cells / Macrophages</td>
+          <td>Exogenous</td>
+          <td>Contact dermatitis, TB (PPD test), Leprosy, RA, Transplant rejection</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Type I Detail -->
+  <div class="sub-title">Type I in Detail — Pathophysiology</div>
+  <div class="grid-2">
+    <div class="card rose">
+      <h3>🔄 Mechanism (in order)</h3>
+      <ol style="padding-left:1.2rem; font-size:0.82rem; color:var(--text-mid); line-height:1.8;">
+        <li>First exposure → Allergen activates B cells</li>
+        <li>Plasma cells produce <strong>IgE</strong> (sensitization)</li>
+        <li>IgE binds to mast cells via FcεRI</li>
+        <li>Re-exposure → Allergen cross-links IgE on mast cells</li>
+        <li><strong>Degranulation</strong> → release of pre-formed mediators</li>
+        <li>Clinical manifestations ensue</li>
+      </ol>
+    </div>
+    <div class="card amber">
+      <h3>💊 Pharmacologic Mediators</h3>
+      <ul class="bullets amber">
+        <li><strong>Pre-formed:</strong> Histamine (bronchoconstriction, vasodilation), Tryptase, Kininogenase, ECF-A</li>
+        <li><strong>Newly formed ("on-call"):</strong></li>
+        <li>Leukotriene C4 &amp; D4 — same as histamine but <em class="hi">1000x more potent!</em></li>
+        <li>Leukotriene B4 — attracts basophils</li>
+        <li>Prostaglandin D2 — edema, pain</li>
+        <li>PAF (Platelet Activating Factor) — platelet aggregation</li>
+        <li>Cytokines (TNF, IL-1 through 6)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Type IV subtypes -->
+  <div class="sub-title">Type IV Subtypes</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-sage"><th>Subtype</th><th>Timing</th><th>Histology</th><th>Site</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Contact</strong></td><td>48–72 h</td><td>Lymphocytes → Macrophages; epidermal edema</td><td>Epidermal</td><td>Poison ivy, heavy metals, latex</td></tr>
+        <tr class="highlight-sage"><td><strong>Tuberculin</strong></td><td>48–72 h</td><td>Lymphocytes, monocytes, macrophages</td><td>Intradermal</td><td>Mantoux/PPD test, Lepromin test</td></tr>
+        <tr><td><strong>Granuloma</strong></td><td>21–28 days</td><td>Macrophages, epithelioid cells, giant cells, fibrosis</td><td>Persistent antigen/foreign body</td><td>TB, Leprosy, Crohn's</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Immune checkpoint -->
+  <div class="sub-title">Immune Regulation: Checkpoints</div>
+  <div class="grid-2">
+    <div class="card blue">
+      <h3>🛑 CTLA-4</h3>
+      <ul class="bullets blue">
+        <li>Upregulated after T-cell activation</li>
+        <li>Competes with CD28 for B7-1/B7-2 binding</li>
+        <li>Delivers <strong>inhibitory</strong> signals</li>
+        <li>Restricts T-cell proliferation</li>
+        <li>Enhances Treg function</li>
+        <li>Blockade: Acts during <strong>early T-cell priming</strong> (lymph nodes)</li>
+        <li>Drug: <strong>Ipilimumab</strong> (anti-CTLA-4)</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <h3>🛑 PD-1 / PD-L1</h3>
+      <ul class="bullets">
+        <li>Expressed on activated &amp; exhausted T-cells</li>
+        <li>PD-L1/L2 expressed on tumor cells &amp; APCs</li>
+        <li>Promotes T-cell exhaustion in chronic antigen exposure</li>
+        <li>Blockade: Reverses exhaustion in <strong>peripheral tissues &amp; tumors</strong></li>
+        <li>Drug: <strong>Nivolumab, Pembrolizumab</strong> (anti-PD-1)</li>
+        <li><strong>Atezolizumab</strong> (anti-PD-L1)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="alert sage"><span class="icon">🧬</span><span>Combination CTLA-4 + PD-1 blockade = stronger antitumor response but higher risk of immune-related adverse effects (autoimmunity).</span></div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 5: AUTOANTIBODIES
+════════════════════════════════════════════════════════ -->
+<div class="section" id="autoab">
+  <div class="section-head">
+    <h2>Autoantibodies</h2>
+    <p>ANA patterns, ENAs, ANCA, Anti-CCP, RF — master the associations</p>
+  </div>
+
+  <!-- ANA Basics -->
+  <div class="sub-title">Antinuclear Antibodies (ANA)</div>
+  <div class="alert blue"><span class="icon">💡</span><span>ANA is a <strong>screening test</strong>. It NEVER rules IN a disease on its own. A negative ANA effectively rules out SLE. Up to 30% of normal individuals may be ANA positive (usually low titer).</span></div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-blue"><th>ANA Pattern</th><th>Specificity</th><th>Associated Autoantibody</th><th>Disease</th></tr></thead>
+      <tbody>
+        <tr class="highlight-rose"><td><strong>Peripheral/Rim</strong></td><td><em class="hi3">Specific for SLE</em></td><td>Anti-dsDNA</td><td>SLE</td></tr>
+        <tr><td><strong>Diffuse/Homogenous</strong></td><td>Non-specific (2nd most common)</td><td>Anti-nucleoprotein, Histone</td><td>SLE, RA, Drug-induced SLE</td></tr>
+        <tr class="highlight"><td><strong>Speckled</strong></td><td>Non-specific (<em>most common</em>)</td><td>RNP, Sm, Ro(SS-A), La(SS-B), Scl-70, PM</td><td>SLE, MCTD, Sjogren's, Scleroderma</td></tr>
+        <tr class="highlight-blue"><td><strong>Centromere</strong></td><td>Specific for limited scleroderma</td><td>—</td><td>CREST syndrome / Limited Systemic Sclerosis</td></tr>
+        <tr><td><strong>Nucleolar</strong></td><td>Relatively specific for scleroderma</td><td>—</td><td>Diffuse Systemic Sclerosis (Scleroderma)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ANA titers -->
+  <div class="grid-2">
+    <div class="card blue">
+      <h3>📊 ANA in Normal Individuals</h3>
+      <ul class="bullets blue">
+        <li>≥1:40 → 20-30% normal persons</li>
+        <li>≥1:80 → 10-12% normal persons</li>
+        <li>≥1:160 → 5% normal persons</li>
+        <li>≥1:320 → 3% normal persons</li>
+        <li>Higher titer = higher likelihood of disease</li>
+        <li>For SLE: must be ≥1:80 on HEp-2 cells</li>
+        <li>MCTD: often exceeds 1:10,000!</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>🎯 When ANA Testing is Required for Dx</h3>
+      <ul class="bullets amber">
+        <li>Drug-induced lupus: 100%</li>
+        <li>MCTD: 100%</li>
+        <li>Autoimmune hepatitis: 100%</li>
+        <li>SLE: 99-100%</li>
+        <li>Systemic sclerosis: 97%</li>
+        <li>Sjogren's: 48-96%</li>
+        <li>PM/DM: 40-80%</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ENA table -->
+  <div class="sub-title">Anti-Extractable Nuclear Antigens (ENAs)</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-purple"><th>Antibody</th><th>Disease</th><th>Key Associations</th></tr></thead>
+      <tbody>
+        <tr class="highlight-rose">
+          <td><strong>Anti-dsDNA</strong></td>
+          <td><em class="hi3">SLE (specific)</em></td>
+          <td>Correlates with nephritis &amp; disease activity; present ≥73% SLE; rim/peripheral ANA pattern</td>
+        </tr>
+        <tr class="highlight-rose">
+          <td><strong>Anti-Smith (Sm)</strong></td>
+          <td><em class="hi3">Highly specific for SLE</em></td>
+          <td>10-40% SLE; associated with renal &amp; CNS disease; speckled pattern</td>
+        </tr>
+        <tr class="highlight-blue">
+          <td><strong>Anti-RNP</strong></td>
+          <td>SLE, <em class="hi">MCTD (defining feature)</em></td>
+          <td>40-60% SLE; Raynaud's, myositis, arthritis, esophageal dysmotility; milder renal disease in SLE</td>
+        </tr>
+        <tr>
+          <td><strong>Anti-Ro/SSA</strong></td>
+          <td>Sjogren's (75%), SLE (40%)</td>
+          <td>Photosensitivity, subacute cutaneous lupus, neonatal lupus, congenital heart block, ILD; ANA-negative SLE</td>
+        </tr>
+        <tr>
+          <td><strong>Anti-La/SSB</strong></td>
+          <td>Sjogren's (87%)</td>
+          <td>Vasculitis, glandular dysfunction, purpura, leukopenia; RARELY without anti-Ro</td>
+        </tr>
+        <tr class="highlight-sage">
+          <td><strong>Anti-Scl-70 (anti-topoisomerase)</strong></td>
+          <td>Diffuse Scleroderma</td>
+          <td>Associated with ILD, diffuse skin disease</td>
+        </tr>
+        <tr>
+          <td><strong>Anti-Jo-1</strong></td>
+          <td>PM/DM (20-30%)</td>
+          <td>Antisynthetase syndrome: ILD, arthritis, Raynaud's, mechanic's hands, sclerodactyly, fever</td>
+        </tr>
+        <tr>
+          <td><strong>Anti-SRP</strong></td>
+          <td>PM/DM</td>
+          <td>Acute onset, severe, resistant to therapy, cardiac involvement, higher mortality; LESS ILD/arthritis than Jo-1</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ANCA -->
+  <div class="sub-title">Antineutrophil Cytoplasmic Antibodies (ANCAs)</div>
+  <div class="alert sage"><span class="icon">🧪</span><span>ANCAs characteristically occur in vasculitic syndromes. They are autoantibodies against cytoplasmic constituents of granulocytes (neutrophils &amp; monocytes).</span></div>
+
+  <div class="compare">
+    <div class="compare-col left">
+      <h4>c-ANCA (Cytoplasmic)</h4>
+      <ul class="bullets">
+        <li>Target: <strong>PR3 (Proteinase-3)</strong></li>
+        <li>Diffuse granular cytoplasmic staining</li>
+        <li>Often precedes disease; may guide treatment</li>
+        <li>&gt;90% systemic Wegener's (GPA)</li>
+        <li>75% limited Wegener's</li>
+        <li>50% microscopic polyarteritis</li>
+        <li><em>98% specific for GPA, microscopic polyarteritis, idiopathic crescentic GN</em></li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <h4>p-ANCA (Perinuclear)</h4>
+      <ul class="bullets rose">
+        <li>Target: <strong>MPO (myeloperoxidase)</strong> — major</li>
+        <li>Also: elastase, lactoferrin, cathepsin G</li>
+        <li>Localized nuclear staining</li>
+        <li>NOT useful unless confirmed by anti-MPO testing</li>
+        <li>Occurs in: Churg-Strauss (EGPA), Crescentic GN, Microscopic polyarteritis</li>
+        <li>Also non-vasculitis: IBD, drugs, endocarditis, cystic fibrosis</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-teal"><th>ANCA-Associated Vasculitis</th><th>Key Features</th></tr></thead>
+      <tbody>
+        <tr class="highlight-sage"><td><strong>Granulomatosis with Polyangiitis (GPA/Wegener's)</strong></td><td>Upper &amp; lower respiratory tract granulomas + glomerulonephritis; <em>c-ANCA/PR3 predominant</em></td></tr>
+        <tr><td><strong>Microscopic Polyangiitis</strong></td><td>Necrotizing vasculitis, no granulomas; GN + pulmonary capillaritis; p-ANCA/MPO</td></tr>
+        <tr class="highlight"><td><strong>Eosinophilic GPA (Churg-Strauss)</strong></td><td>Asthma + peripheral eosinophilia + extravascular granulomas + vasculitis; p-ANCA/MPO</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Anti-CCP and RF -->
+  <div class="sub-title">Anti-CCP & Rheumatoid Factor</div>
+  <div class="grid-2">
+    <div class="card rose">
+      <h3>🎯 Anti-CCP (ACPA)</h3>
+      <ul class="bullets rose">
+        <li>Autoantibody against cyclic citrullinated peptides</li>
+        <li><strong>98% specific for RA</strong> (highly specific!)</li>
+        <li>Sensitivity: 68%</li>
+        <li>May appear <em>years before clinical RA</em></li>
+        <li>Predicts erosive/aggressive disease</li>
+        <li>Useful for undifferentiated arthritis → predicts RA development</li>
+        <li>Negative: &lt;20 EU; Strong positive: ≥60 EU</li>
+      </ul>
+    </div>
+    <div class="card sage">
+      <h3>🧪 Rheumatoid Factor (RF)</h3>
+      <ul class="bullets">
+        <li>IgM antibody against Fc portion of IgG</li>
+        <li>Present in ~80% RA patients</li>
+        <li>20% RA are seronegative; 40% in early RA</li>
+        <li><strong>Non-specific</strong> — positive in many diseases AND normal people</li>
+        <li>Also positive: SLE, Sjogren's, Scleroderma, Cryoglobulinemia</li>
+        <li>Non-rheumatic: aging, bacterial endocarditis, TB, hepatitis, sarcoidosis</li>
+        <li>Higher RF = subcutaneous nodules, ILD, vasculitis in RA</li>
+        <li>Screening: Sjogren's, Cryoglobulinemia</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Big Autoab Summary table -->
+  <div class="sub-title">Master Autoantibody Summary Table</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-dark"><th>Autoantibody</th><th>Disease</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr class="highlight-rose"><td>Anti-dsDNA</td><td>SLE (specific)</td><td>Correlates with nephritis &amp; activity; rim ANA</td></tr>
+        <tr class="highlight-rose"><td>Anti-Smith</td><td>SLE (highly specific)</td><td>10-40% SLE; renal &amp; CNS</td></tr>
+        <tr class="highlight-blue"><td>Anti-RNP</td><td>MCTD (defining); SLE</td><td>Milder renal; Raynaud's, myositis</td></tr>
+        <tr><td>Anti-Ro/SSA</td><td>Sjogren's &gt; SLE</td><td>Neonatal lupus, CHB, photosensitivity; ANA-negative SLE</td></tr>
+        <tr><td>Anti-La/SSB</td><td>Sjogren's (87%)</td><td>Never without anti-Ro; glandular dysfunction</td></tr>
+        <tr class="highlight-sage"><td>Anti-Scl-70</td><td>Diffuse Scleroderma</td><td>ILD, diffuse skin; nucleolar ANA</td></tr>
+        <tr><td>Anti-centromere</td><td>CREST (Limited Scleroderma)</td><td>Better prognosis than diffuse</td></tr>
+        <tr class="highlight"><td>Anti-Jo-1</td><td>PM/DM</td><td>Antisynthetase: ILD + mechanic's hands + Raynaud's</td></tr>
+        <tr><td>Anti-SRP</td><td>PM/DM (severe)</td><td>Cardiac, treatment-resistant, high mortality</td></tr>
+        <tr class="highlight-blue"><td>Anti-CCP (ACPA)</td><td>RA (98% specific)</td><td>Predicts erosive disease; appears before symptoms</td></tr>
+        <tr><td>RF</td><td>RA (80%), but non-specific</td><td>Also SLE, Sjogren's, infections, normal people</td></tr>
+        <tr class="highlight-rose"><td>c-ANCA / anti-PR3</td><td>GPA (Wegener's)</td><td>&gt;90% systemic GPA; precedes flares</td></tr>
+        <tr class="highlight-sage"><td>p-ANCA / anti-MPO</td><td>Microscopic polyangiitis, EGPA</td><td>Must confirm with anti-MPO; non-specific pattern</td></tr>
+        <tr><td>Anti-histone</td><td>Drug-induced lupus</td><td>Diffuse ANA pattern</td></tr>
+        <tr><td>ASO titer</td><td>Rheumatic fever</td><td>Post-streptococcal reactive arthritis</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 6: URTICARIA & ALLERGY
+════════════════════════════════════════════════════════ -->
+<div class="section" id="urticaria">
+  <div class="section-head">
+    <h2>Urticaria, Angioedema, Allergic Rhinitis & Anaphylaxis</h2>
+    <p>Type I hypersensitivity manifestations — key clinical distinctions</p>
+  </div>
+
+  <!-- Urticaria vs Angioedema -->
+  <div class="sub-title">Urticaria vs. Angioedema</div>
+  <div class="compare">
+    <div class="compare-col left">
+      <h4>🌿 Urticaria (Hives)</h4>
+      <ul class="bullets">
+        <li>Superficial dermis</li>
+        <li>Well-circumscribed wheals, blanched centers</li>
+        <li><strong>Intensely pruritic</strong></li>
+        <li>Migratory; lasts <strong>&lt;24 hours each</strong></li>
+        <li>No scarring</li>
+        <li>Any body area</li>
+        <li>Acute: &lt;6 weeks | Chronic: &gt;6 weeks</li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <h4>💧 Angioedema</h4>
+      <ul class="bullets rose">
+        <li>Deeper dermis + subcutaneous tissue</li>
+        <li>Dramatic swelling — periorbital, perioral</li>
+        <li><strong>Pain &gt; pruritus</strong></li>
+        <li>Resolves over hours to days</li>
+        <li>Upper airway → life-threatening!</li>
+        <li>GI → abdominal colic/vomiting</li>
+        <li>Minimal erythema</li>
+        <li>~40% have both urticaria &amp; angioedema</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Physical Urticaria -->
+  <div class="sub-title">Physical Urticarias</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-rose"><th>Type</th><th>Trigger</th><th>Key Feature</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Dermographism</strong></td><td>Stroking skin</td><td>Most common physical urticaria; linear wheals; 2-5% population; not atopic</td></tr>
+        <tr><td><strong>Cholinergic</strong></td><td>Heat, fever, exercise</td><td>Small 1-2mm wheals; triggered by heat NOT passive warming</td></tr>
+        <tr class="highlight-rose"><td><strong>Cold urticaria</strong></td><td>Cold exposure</td><td>Risk vascular collapse with cold-water immersion; systemic reactions</td></tr>
+        <tr><td><strong>Pressure</strong></td><td>Sustained pressure</td><td>Delayed swelling; accompanies chronic idiopathic urticaria</td></tr>
+        <tr><td><strong>Solar</strong></td><td>Sunlight</td><td>Spectrum-specific (different wavelengths)</td></tr>
+        <tr><td><strong>Aquagenic</strong></td><td>Water (any temp)</td><td>Rare; associated with polycythemia vera</td></tr>
+        <tr><td><strong>Vibratory</strong></td><td>Vibration</td><td>Occupational; may coexist with cholinergic</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- HAE -->
+  <div class="sub-title">Hereditary Angioedema (HAE)</div>
+  <div class="grid-3">
+    <div class="card amber">
+      <h3>🧬 Types</h3>
+      <ul class="bullets amber">
+        <li>Autosomal dominant — fully penetrant</li>
+        <li>SERPING1 gene mutation</li>
+        <li><strong>Type 1 (85%)</strong>: ↓C1INH quantity</li>
+        <li><strong>Type 2</strong>: Dysfunctional C1INH</li>
+        <li><strong>Type 3</strong>: Normal C1INH; factor XII mutation</li>
+        <li>Mechanism: Excessive bradykinin</li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <h3>🔬 Labs</h3>
+      <ul class="bullets blue">
+        <li>Types 1&2: ↓C2, ↓C4 (activated C1)</li>
+        <li>↓C1 function, ↓C1q</li>
+        <li>Type 3: Normal complement, Factor XII mutation</li>
+        <li>ACE inhibitors → impair bradykinin degradation → angioedema</li>
+      </ul>
+    </div>
+    <div class="card rose">
+      <h3>💊 Treatment</h3>
+      <ul class="bullets rose">
+        <li>Prophylaxis: C1INH infusion, Lanadelumab</li>
+        <li>Pre-op: ε-aminocaproic acid</li>
+        <li>Acute attack: C1INH (plasma/recombinant), Icatibant (bradykinin-2 receptor antagonist), Ecallantide</li>
+        <li>If none available: Fresh frozen plasma</li>
+        <li>No antihistamines/steroids (bradykinin-mediated, not IgE)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Anaphylaxis -->
+  <div class="sub-title">Anaphylaxis</div>
+  <div class="alert red"><span class="icon">🚨</span><span><strong>FIRST-LINE:</strong> Epinephrine IM (not subcut, not IV first-line) in supine position every 5-20 min. Supine position prevents "empty ventricle syndrome."</span></div>
+  <div class="grid-2">
+    <div class="card red">
+      <h3>⚡ Clinical Features</h3>
+      <ul class="bullets red">
+        <li>Uniphasic (80-90%) vs Biphasic (10-20%)</li>
+        <li>Airway: Laryngeal edema, stridor, bronchospasm</li>
+        <li>CV: Hypotension, tachycardia, collapse</li>
+        <li>Skin: Urticaria, flushing, pruritus</li>
+        <li>GI: Nausea, vomiting, abdominal pain</li>
+        <li>Fatal: CV collapse or respiratory failure</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h3>💉 Treatment Hierarchy</h3>
+      <ol style="padding-left:1.2rem; font-size:0.82rem; color:var(--text-mid); line-height:1.8;">
+        <li><strong>Epinephrine IM</strong> — first-line!</li>
+        <li>IV fluids — intractable hypotension</li>
+        <li>Antihistamines — urticaria/angioedema adjunct</li>
+        <li>Glucocorticoids — prevent biphasic reaction</li>
+        <li>O2/Albuterol — bronchospasm</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Allergic rhinitis -->
+  <div class="sub-title">Allergic Rhinitis Treatment</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-sage"><th>Drug Class</th><th>Examples</th><th>Key Notes</th></tr></thead>
+      <tbody>
+        <tr class="highlight-sage"><td><strong>Intranasal glucocorticoids</strong></td><td>Beclomethasone, Fluticasone, Budesonide, Triamcinolone</td><td><em class="hi2">Most effective overall</em> — nasal congestion, rhinitis, ocular symptoms</td></tr>
+        <tr><td>Oral H1 antihistamines</td><td>Fexofenadine, Loratadine, Cetirizine, Levocetirizine</td><td>Good for sneezing, rhinorrhea, itching; less for congestion</td></tr>
+        <tr><td>Nasal antihistamines</td><td>Azelastine, Olopatadine</td><td>Allergic AND vasomotor rhinitis; causes dysgeusia</td></tr>
+        <tr class="highlight"><td>Decongestants</td><td>Phenylephrine, Oxymetazoline</td><td><em>Max 7-14 days</em> → rebound rhinitis (rhinitis medicamentosa) if longer</td></tr>
+        <tr><td>Montelukast (CysLT1 antagonist)</td><td>Montelukast</td><td>Less effective than antihistamines/steroids; neuropsychiatric risks</td></tr>
+        <tr><td>Immunotherapy (SCIT/SLIT)</td><td>—</td><td>3-5 years; confirmed allergen; contraindicated in CV disease/unstable asthma</td></tr>
+        <tr><td>Cromolyn sodium</td><td>—</td><td>Inhibits mast cell degranulation; use prophylactically; effective for mild symptoms</td></tr>
+        <tr><td>Topical ipratropium</td><td>—</td><td>Anticholinergic; reduces rhinorrhea; good for perennial nonallergic rhinitis</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 7: ALGORITHMS
+════════════════════════════════════════════════════════ -->
+<div class="section" id="algorithms">
+  <div class="section-head">
+    <h2>Clinical Algorithms & Approaches</h2>
+    <p>Step-by-step flowcharts for common clinical scenarios</p>
+  </div>
+
+  <!-- MSK Algorithm -->
+  <div class="flow-wrap">
+    <div class="flow-title">🦴 Approach to Musculoskeletal Complaint</div>
+    <div class="flow-row">
+      <div class="flow-box start">MSK Complaint</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box q">Is it acute, focal, or monoarticular?</div>
+    </div>
+    <div class="flow-branch">
+      <div class="flow-branch-col">
+        <div class="flow-box yes">YES</div>
+        <div class="flow-box red">⚠️ Consider RED FLAGS:<br>Gout · Septic arthritis · Fracture · Vascular ischemia · Carpal tunnel</div>
+      </div>
+      <div class="flow-branch-col">
+        <div class="flow-box no">NO → Proceed</div>
+        <div class="flow-box q">Step 2: Is it articular?</div>
+        <div class="flow-branch">
+          <div class="flow-branch-col">
+            <div class="flow-box no">NO</div>
+            <div class="flow-box dx">Non-articular:<br>Fibromyalgia · PMR · Bursitis · Tendinitis · Myopathy</div>
+          </div>
+          <div class="flow-branch-col">
+            <div class="flow-box yes">YES → Step 3</div>
+            <div class="flow-box q">Complaint &gt;6 weeks?</div>
+            <div class="flow-branch">
+              <div class="flow-branch-col">
+                <div class="flow-box no">NO (&lt;6 wks) Acute</div>
+                <div class="flow-box dx">Acute arthritis · Septic arthritis · Gout · Pseudogout · Reactive arthritis</div>
+              </div>
+              <div class="flow-branch-col">
+                <div class="flow-box yes">YES → Step 4</div>
+                <div class="flow-box q">Inflammation present?<br>(stiffness, swelling, ↑ESR/CRP)</div>
+                <div class="flow-branch">
+                  <div class="flow-branch-col">
+                    <div class="flow-box no">NO</div>
+                    <div class="flow-box q">DIP, CMC1, hip, knee?</div>
+                    <div class="flow-branch">
+                      <div class="flow-branch-col">
+                        <div class="flow-box yes">YES</div>
+                        <div class="flow-box dx">Osteoarthritis (elderly only)</div>
+                      </div>
+                      <div class="flow-branch-col">
+                        <div class="flow-box no">NO</div>
+                        <div class="flow-box dx">Osteonecrosis · Charcot · Hemochromatosis</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flow-branch-col">
+                    <div class="flow-box yes">YES → Step 5</div>
+                    <div class="flow-box q">How many joints?</div>
+                    <div class="flow-branch">
+                      <div class="flow-branch-col">
+                        <div class="flow-box no">1–3 joints</div>
+                        <div class="flow-box dx">Mono/Oligoarthritis:<br>TB/Fungal · Psoriatic · Reactive · Pauci-JIA</div>
+                      </div>
+                      <div class="flow-branch-col">
+                        <div class="flow-box yes">&gt;3 joints → Polyarthritis</div>
+                        <div class="flow-box q">Symmetric?</div>
+                        <div class="flow-branch">
+                          <div class="flow-branch-col">
+                            <div class="flow-box no">Asymmetric</div>
+                            <div class="flow-box dx">Psoriatic · Reactive · Enteropathic</div>
+                          </div>
+                          <div class="flow-branch-col">
+                            <div class="flow-box yes">Symmetric</div>
+                            <div class="flow-box q">PIP, MCP, MTP?</div>
+                            <div class="flow-branch">
+                              <div class="flow-branch-col">
+                                <div class="flow-box yes">YES</div>
+                                <div class="flow-box dx">Rheumatoid Arthritis</div>
+                              </div>
+                              <div class="flow-branch-col">
+                                <div class="flow-box no">NO</div>
+                                <div class="flow-box dx">SLE · Scleroderma · Polymyositis</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hand Pain -->
+  <div class="flow-wrap">
+    <div class="flow-title">✋ Approach to Hand Pain</div>
+    <div class="flow-row">
+      <div class="flow-box start">Hand Pain</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box q">Unilateral or Bilateral?</div>
+    </div>
+    <div class="flow-branch">
+      <div class="flow-branch-col">
+        <div class="flow-box yes">Unilateral / Focal</div>
+        <div class="flow-box dx">Trauma · Overuse · Crystal arthritis<br>Infection · De Quervain's tenosynovitis</div>
+      </div>
+      <div class="flow-branch-col">
+        <div class="flow-box no">Bilateral</div>
+        <div class="flow-branch">
+          <div class="flow-branch-col">
+            <div class="flow-box dx">Degenerative (OA)</div>
+          </div>
+          <div class="flow-branch-col">
+            <div class="flow-box dx">Inflammatory (RA, SLE, Psoriatic)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;">
+      <div class="table-wrap">
+        <table>
+          <thead><tr class="th-amber"><th>Joint</th><th>Diseases</th></tr></thead>
+          <tbody>
+            <tr><td>DIP</td><td>OA (Heberden's), Psoriatic, Reactive arthritis — <strong>RA SPARES DIP</strong></td></tr>
+            <tr class="highlight"><td>PIP</td><td>OA (Bouchard's), SLE, <strong>RA</strong>, Psoriatic arthritis</td></tr>
+            <tr class="highlight-rose"><td>MCP</td><td><strong>RA</strong>, Pseudogout, Hemochromatosis</td></tr>
+            <tr><td>Wrist</td><td>RA, Pseudogout, Gonococcal arthritis, Carpal tunnel</td></tr>
+            <tr><td>1st CMC</td><td>OA (basal joint)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Knee pain -->
+  <div class="flow-wrap">
+    <div class="flow-title">🦵 Approach to Knee Pain</div>
+    <div class="flow-row">
+      <div class="flow-box start">Knee Pain</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box q">Traumatic?</div>
+    </div>
+    <div class="flow-branch">
+      <div class="flow-branch-col">
+        <div class="flow-box yes">YES — Traumatic</div>
+        <div class="flow-box dx">Meniscal tear · ACL/PCL tear · Fracture · Dislocation</div>
+      </div>
+      <div class="flow-branch-col">
+        <div class="flow-box no">NO — Non-Traumatic</div>
+        <div class="flow-box q">Intrinsic or Extrinsic (referred)?</div>
+        <div class="flow-branch">
+          <div class="flow-branch-col">
+            <div class="flow-box dx">Extrinsic: Spine pathology, Spinal stenosis</div>
+          </div>
+          <div class="flow-branch-col">
+            <div class="flow-box yes">Intrinsic</div>
+            <div class="flow-branch">
+              <div class="flow-branch-col">
+                <div class="flow-box no">Intraarticular</div>
+                <div class="flow-box dx">Structural: Meniscal, ACL, fracture<br>Inflammatory: RA, Gout, Septic arthritis, Reactive arthritis</div>
+              </div>
+              <div class="flow-branch-col">
+                <div class="flow-box yes">Periarticular</div>
+                <div class="flow-box dx">Anterior: MCL injury, Bursitis<br>Posterior: Baker's cyst<br>Medial: Prepatellar bursitis, Patellofemoral pain<br>Lateral: Iliotibial band syndrome</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gout vs Septic Algorithm -->
+  <div class="flow-wrap">
+    <div class="flow-title">🔴 Acute Monoarthritis: Gout vs. Septic</div>
+    <div class="flow-row">
+      <div class="flow-box start">Acute monoarthritis</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box red">ALWAYS do arthrocentesis!</div>
+    </div>
+    <div class="flow-row" style="margin-top:0.5rem;">
+      <div class="flow-box q">Synovial fluid WBC?</div>
+    </div>
+    <div class="flow-branch">
+      <div class="flow-branch-col">
+        <div class="flow-box yes">2,000-50,000 (Inflammatory)</div>
+        <div class="flow-box q">Crystals on polarized microscopy?</div>
+        <div class="flow-branch">
+          <div class="flow-branch-col">
+            <div class="flow-box yes">Needle-shaped, negative birefringent</div>
+            <div class="flow-box dx">GOUT (MSU crystals)</div>
+          </div>
+          <div class="flow-branch-col">
+            <div class="flow-box yes">Rhomboid, positive birefringent</div>
+            <div class="flow-box dx">PSEUDOGOUT (CPPD)</div>
+          </div>
+        </div>
+      </div>
+      <div class="flow-branch-col">
+        <div class="flow-box no">&gt;50,000 (Septic range)</div>
+        <div class="flow-box red">Presumed Septic Arthritis</div>
+        <div class="flow-box dx">Start antibiotics · Culture · Note: Gout can reach 50,000 too!</div>
+      </div>
+    </div>
+    <div class="alert amber" style="margin-top:0.8rem;"><span class="icon">⚠️</span><span>Never rely on WBC alone — gout can mimic septic arthritis (WBC up to 60,000). Always request crystals AND culture.</span></div>
+  </div>
+
+  <!-- SLE Diagnosis Algorithm -->
+  <div class="flow-wrap">
+    <div class="flow-title">🦋 SLE Classification Algorithm</div>
+    <div class="flow-row">
+      <div class="flow-box start">Suspected SLE</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box q">ANA ≥1:80 on HEp-2? (Entry criterion)</div>
+    </div>
+    <div class="flow-branch">
+      <div class="flow-branch-col">
+        <div class="flow-box no">Negative ANA</div>
+        <div class="flow-box dx">Do NOT classify as SLE</div>
+      </div>
+      <div class="flow-branch-col">
+        <div class="flow-box yes">Positive ANA ≥1:80</div>
+        <div class="flow-box q">Apply additive criteria (clinical + immunologic)</div>
+        <div class="flow-down">↓</div>
+        <div class="flow-box q">Total score ≥10 points?</div>
+        <div class="flow-branch">
+          <div class="flow-branch-col">
+            <div class="flow-box yes">YES</div>
+            <div class="flow-box dx">SLE confirmed</div>
+          </div>
+          <div class="flow-branch-col">
+            <div class="flow-box no">NO (&lt;10)</div>
+            <div class="flow-box dx">Not SLE by criteria</div>
+          </div>
+        </div>
+        <div class="alert sage" style="margin-top:0.5rem; font-size:0.75rem;"><span class="icon">💡</span><span>Within each domain, only count the highest-scoring criterion. Same manifestation must not have a better explanation than SLE.</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 8: MCQ
+════════════════════════════════════════════════════════ -->
+<div class="section" id="mcq">
+  <div class="section-head">
+    <h2>MCQ Practice Questions</h2>
+    <p>Click options to test yourself, then reveal the explanation</p>
+  </div>
+  <div id="score-display">Score: 0 / 0 answered</div>
+
+  <!-- Q1 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 1 · Rheumatology Basics</div>
+    <div class="mcq-q">A 45-year-old woman with long-standing RA develops sudden, progressive hip pain and difficulty ambulating. X-ray of the hip is normal. What is the most appropriate next step?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. Repeat X-ray in 6 weeks</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">B. MRI of the hip</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">C. Bone scan</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. Arthrocentesis of the hip</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">MRI is the imaging of choice for avascular necrosis (AVN), which is a known complication in RA patients on chronic glucocorticoids. X-rays are often normal in early AVN. MRI detects early subchondral changes before X-ray findings appear. Bone scan can detect occult arthritis but is less sensitive/specific for AVN. Key rule: SLE/RA patients on chronic steroids + progressive hip pain → Do MRI, not X-ray.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 2 · Gout</div>
+    <div class="mcq-q">A 53-year-old man presents with acute swelling of the right first MTP joint. Serum uric acid is 5.8 mg/dL. Which statement is MOST accurate?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. Normal uric acid rules out gout</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">B. Normal uric acid can occur during acute gout attacks</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">C. Serum uric acid is confirmatory for gout if elevated</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. Arthrocentesis is not necessary if clinical features are classic</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">During acute gout attacks, inflammatory cytokines increase uric acid excretion in urine, causing serum levels to temporarily normalize. Thus, a normal uric acid does NOT rule out gout. Serum uric acid is NOT confirmatory for gout regardless of the level. The gold standard is needle-shaped, negatively birefringent MSU crystals on polarized microscopy from arthrocentesis fluid.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 3 · Synovial Fluid</div>
+    <div class="mcq-q">Arthrocentesis of an acutely swollen knee reveals turbid, yellow fluid with WBC 25,000/µL, predominantly neutrophils, no crystals seen, and culture is pending. How is this fluid classified?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. Normal</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">B. Non-inflammatory</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">C. Inflammatory</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. Septic</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">Inflammatory fluid: WBC 2,000-50,000/µL, turbid/yellow ("pineapple juice"), PMN predominance, reduced viscosity. At 25,000/µL, this is inflammatory. Septic requires >50,000/µL typically. However, always send culture and crystal analysis — gout can reach up to 60,000/µL mimicking septic fluid!</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 4 · RA Criteria</div>
+    <div class="mcq-q">A patient has: 7 small joints involved, high-positive RF, elevated CRP, and symptoms for 3 months. What is their ACR/EULAR RA classification score?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. 6</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">B. 7</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">C. 8</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. 9</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">Score breakdown: 4-10 small joints = 3 pts; High-positive RF = 3 pts; Abnormal CRP = 1 pt; Duration >6 weeks (3 months) = 1 pt. Total = 8 points. Score ≥6 classifies as RA. Note: >10 joints = 5 pts (highest joint score).</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 5 · Hypersensitivity</div>
+    <div class="mcq-q">A 20-year-old develops bronchospasm within 20 minutes of eating peanuts. The primary mediator responsible for the initial mast cell binding is:</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. IgG</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">B. IgE</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">C. IgM</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. Complement C5a</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">Type I (Immediate) hypersensitivity is mediated by IgE. On first exposure, allergen → B cells → plasma cells → IgE production. IgE binds to FcεRI on mast cells (sensitization). On re-exposure, allergen cross-links IgE → mast cell degranulation → release of histamine, leukotrienes, prostaglandins → clinical manifestations (urticaria, bronchospasm, anaphylaxis).</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 6 · Autoantibodies</div>
+    <div class="mcq-q">A 28-year-old woman with SLE has positive Anti-RNP with absent renal involvement. Which statement best describes anti-RNP in SLE?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. Highly specific for SLE</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">B. Associated with milder disease and absence of nephritis in SLE</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">C. Defines lupus nephritis</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. Associated with anti-Ro/SSA</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">Anti-RNP is the defining antibody for Mixed Connective Tissue Disease (MCTD). In SLE, anti-RNP is associated with a milder form with less/absent renal involvement. It is associated with Raynaud's phenomenon, myositis, esophageal dysmotility, sclerodactyly, and arthritis. Anti-dsDNA and Anti-Sm are specific for SLE; anti-dsDNA correlates with nephritis activity.</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 7 · ANCA</div>
+    <div class="mcq-q">A 35-year-old man presents with hemoptysis, sinusitis, and hematuria. Biopsy shows granulomatous vasculitis. Which ANCA pattern is most expected?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">A. c-ANCA / Anti-PR3</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">B. p-ANCA / Anti-MPO</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">C. p-ANCA / Anti-elastase</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. ANA peripheral pattern</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">This is classic Granulomatosis with Polyangiitis (GPA/Wegener's) — upper AND lower respiratory tract + glomerulonephritis. GPA is classically associated with c-ANCA targeting PR3 (Proteinase-3). >90% of systemic GPA patients are c-ANCA/PR3 positive. p-ANCA/MPO is associated with microscopic polyangiitis and Churg-Strauss (eosinophilic GPA).</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 8 · Septic Arthritis</div>
+    <div class="mcq-q">A 25-year-old sexually active man presents with migratory arthritis, tenosynovitis, and a pustular rash. Synovial culture is negative. Most likely organism?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. Staphylococcus aureus</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">B. Neisseria gonorrhoeae</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">C. Streptococcus species</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. Brucella species</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">The triad of migratory joint involvement + tenosynovitis + pustular rash in a young, sexually active person = Gonococcal (Disseminated Gonococcal Infection) septic arthritis. Key feature: culture is frequently NEGATIVE (unlike Staph arthritis where culture is usually positive). Complement deficiency is a risk factor. Always elicit sexual history. Staph aureus is most common overall but presents with non-migratory, single joint involvement.</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 9 · SLE</div>
+    <div class="mcq-q">Which ANA pattern is MOST specific for SLE?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. Speckled pattern</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">B. Diffuse/homogenous pattern</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">C. Peripheral/rim pattern</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. Centromere pattern</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">The Peripheral/Rim pattern is specific for SLE — it occurs due to antibodies directed against DNA (anti-dsDNA). The Speckled pattern is the most common ANA pattern overall but is non-specific (found in SLE, MCTD, Sjogren's, Scleroderma, RA). Centromere = Limited Scleroderma/CREST. Nucleolar = Diffuse Scleroderma.</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 10 · Urticaria/Angioedema</div>
+    <div class="mcq-q">A patient develops recurrent angioedema without urticaria, no allergen trigger identified. Labs show low C4. Most likely diagnosis?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. IgE-mediated allergic angioedema</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">B. Cholinergic urticaria</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">C. Hereditary angioedema (HAE Type 1 or 2)</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. Urticarial vasculitis</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">Angioedema WITHOUT urticaria + low complement (C4) → think Hereditary Angioedema (HAE). HAE is bradykinin-mediated (not IgE), so antihistamines/steroids are ineffective. Types 1&2: C1INH deficiency/dysfunction → activated C1 depletes C4 (and C2). Key feature: no urticaria, recurrent attacks, family history, GI colic. Treatment: C1INH infusion, Icatibant, Ecallantide for acute attacks.</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 11 · Hypersensitivity Types</div>
+    <div class="mcq-q">Goodpasture's syndrome involves antibodies against glomerular basement membrane antigens. Which type of hypersensitivity is this?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. Type I</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">B. Type II</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">C. Type III</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. Type IV</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">Type II (Cytotoxic) hypersensitivity involves antibodies (IgG or IgM) directed against cell-surface or tissue-bound antigens. Goodpasture's syndrome = anti-GBM antibodies attacking insoluble/cell-bound antigens → complement activation → cell lysis. Type III involves soluble immune complexes (SLE, serum sickness). Type IV is T-cell mediated (TB, contact dermatitis).</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="mcq-item">
+    <div class="mcq-num">Question 12 · Drug-induced MSK</div>
+    <div class="mcq-q">A patient treated with glucocorticoids for polymyositis develops worsening muscle weakness. CPK is stable and low. What should you do?</div>
+    <div class="mcq-options">
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">A. Increase steroid dose (disease flare)</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'correct')">B. Reduce steroid dose (steroid myopathy)</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">C. Add hydroxychloroquine</div>
+      <div class="mcq-opt" onclick="mcqSelect(this,'wrong')">D. Order muscle biopsy immediately</div>
+    </div>
+    <button class="mcq-btn" onclick="toggleExplain(this)">Show Explanation</button>
+    <div class="mcq-explain">Key clinical pearl: When a patient on glucocorticoids for PM/DM develops new muscle weakness — check CPK. HIGH CPK = disease flare (increase steroids). STABLE/LOW CPK = steroid-induced myopathy (reduce steroids to <20mg/day). If weakness improves after reducing steroids, this confirms steroid myopathy. This distinction is critical because the management is opposite!</div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     SECTION 9: BUZZWORDS
+════════════════════════════════════════════════════════ -->
+<div class="section" id="buzzwords">
+  <div class="section-head">
+    <h2>Buzzwords & High-Yield Mnemonics</h2>
+    <p>Instant recognition triggers for exams</p>
+  </div>
+
+  <div class="sub-title">Disease Buzzwords</div>
+  <div class="buzz-grid">
+    <div class="buzz-item"><div class="dx">Gout</div><div class="kw">Podagra · Rat-bite erosions · Double contour sign · Negative birefringence · Hyperuricemia >6.8</div></div>
+    <div class="buzz-item"><div class="dx">Pseudogout</div><div class="kw">Rhomboid crystals · Weakly positive birefringent · Chondrocalcinosis · CPPD</div></div>
+    <div class="buzz-item"><div class="dx">Rheumatoid Arthritis</div><div class="kw">MCP/PIP (spares DIP) · Morning stiffness >1h · Symmetric · Ulnar deviation · Swan-neck · Boutonnière · Rheumatoid nodules</div></div>
+    <div class="buzz-item"><div class="dx">SLE</div><div class="kw">Malar rash · Oral ulcers · Alopecia · Lupus nephritis · Malar rash · Anti-dsDNA · Anti-Sm · Rim/peripheral ANA</div></div>
+    <div class="buzz-item"><div class="dx">Osteoarthritis</div><div class="kw">Heberden's (DIP) · Bouchard's (PIP) · Crepitus · Morning stiffness <30 min · No systemic sx · Weight-bearing pain</div></div>
+    <div class="buzz-item"><div class="dx">Septic Arthritis</div><div class="kw">Triad: fever + pain + ↓ROM · Staph aureus · Medical emergency · WBC >50k · Do arthrocentesis!</div></div>
+    <div class="buzz-item"><div class="dx">Gonococcal Arthritis</div><div class="kw">Young/sexually active · Migratory · Tenosynovitis · Pustular rash · Culture negative · Complement deficiency</div></div>
+    <div class="buzz-item"><div class="dx">Reactive Arthritis (Reiter's)</div><div class="kw">Can't see, can't pee, can't climb a tree (urethritis + conjunctivitis + arthritis) · Post-STI/GI infection</div></div>
+    <div class="buzz-item"><div class="dx">Psoriatic Arthritis</div><div class="kw">Nail pitting · Dactylitis · Asymmetric · DIP involvement · Psoriatic plaques</div></div>
+    <div class="buzz-item"><div class="dx">Ankylosing Spondylitis</div><div class="kw">Young male · Axial skeleton · Morning stiffness >1h improves with exercise · Sacroiliitis · Bamboo spine</div></div>
+    <div class="buzz-item"><div class="dx">Scleroderma (Diffuse)</div><div class="kw">Salt & pepper skin · Raynaud's · GERD · Dysphagia · ILD · Anti-Scl-70 · Nucleolar ANA</div></div>
+    <div class="buzz-item"><div class="dx">CREST/Limited Scleroderma</div><div class="kw">Calcinosis · Raynaud's · Esophageal dysmotility · Sclerodactyly · Telangiectasia · Anti-centromere</div></div>
+    <div class="buzz-item"><div class="dx">Sjogren's Syndrome</div><div class="kw">Sicca (dry eyes/mouth) · Anti-Ro/SSA · Anti-La/SSB · RF positive · Lymphoma risk (watch for disappearing RF)</div></div>
+    <div class="buzz-item"><div class="dx">MCTD</div><div class="kw">Features of SLE + Scleroderma + PM/DM · Anti-RNP defining · Milder renal disease · Very high ANA (>1:1000)</div></div>
+    <div class="buzz-item"><div class="dx">Polymyositis/Dermatomyositis</div><div class="kw">Proximal muscle weakness · ↑CPK · Anti-Jo-1 · Mechanic's hands · DM → Lymphoma! · Heliotrope rash (DM)</div></div>
+    <div class="buzz-item"><div class="dx">De Quervain's Tenosynovitis</div><div class="kw">Radial wrist pain · Stenographer · Positive Finkelstein test · Periarticular · Monoarticular · Non-inflammatory</div></div>
+    <div class="buzz-item"><div class="dx">Polymyalgia Rheumatica</div><div class="kw">Elderly >60 · Bilateral shoulder/hip girdle pain · Very high ESR · Steroid-responsive · RF & CCP negative</div></div>
+    <div class="buzz-item"><div class="dx">Giant Cell Arteritis</div><div class="kw">Temple headache + scalp tenderness · Visual loss risk · Associated with PMR · Red flag!</div></div>
+    <div class="buzz-item"><div class="dx">GPA (Wegener's)</div><div class="kw">Upper + lower respiratory + kidneys · c-ANCA/PR3 · Granulomatous vasculitis · Saddle nose</div></div>
+    <div class="buzz-item"><div class="dx">Churg-Strauss (EGPA)</div><div class="kw">Asthma + eosinophilia + vasculitis · p-ANCA/MPO · Extravascular granulomas</div></div>
+    <div class="buzz-item"><div class="dx">Hereditary Angioedema</div><div class="kw">Autosomal dominant · SERPING1 · Low C4 · Bradykinin-mediated · No urticaria · No antihistamines!</div></div>
+    <div class="buzz-item"><div class="dx">Drug-induced Lupus</div><div class="kw">Anti-histone antibodies · 100% ANA · Hydralazine · Procainamide · Isoniazid · Resolves on stopping drug</div></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">Laboratory Test Quick Reference</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-dark"><th>Lab Test</th><th>High Yield Points</th></tr></thead>
+      <tbody>
+        <tr class="highlight-rose"><td>ANA</td><td>Screening for SLE (not diagnostic alone); negative ANA rules out SLE; positive in 30% normals at low titer; SLE requires ≥1:80</td></tr>
+        <tr><td>Anti-dsDNA</td><td>Specific for SLE; correlates with DISEASE ACTIVITY and nephritis</td></tr>
+        <tr class="highlight-rose"><td>Anti-Smith</td><td>Highly specific for SLE (10-40%); associated with CNS and renal disease</td></tr>
+        <tr><td>Anti-RNP</td><td>Defines MCTD; in SLE = milder renal disease</td></tr>
+        <tr class="highlight-blue"><td>Anti-CCP</td><td>98% specific for RA; appears years before symptoms; predicts erosive disease</td></tr>
+        <tr><td>RF</td><td>Present 80% RA but non-specific; positive in Sjogren's, SLE, infections, normals</td></tr>
+        <tr class="highlight-sage"><td>Serum Uric Acid</td><td>NOT confirmatory for gout! Can be normal during acute attack. Target <6 mg/dL for treatment</td></tr>
+        <tr><td>ESR & CRP</td><td>Non-specific inflammatory markers; useful for monitoring; very high in PMR</td></tr>
+        <tr class="highlight"><td>Complement (C3/C4)</td><td>Low in active SLE (immune complex consumption); normal in RA</td></tr>
+        <tr><td>CPK</td><td>High in PM/DM flare; stable/low in steroid myopathy</td></tr>
+        <tr><td>ASO titer</td><td>Rheumatic fever, post-streptococcal reactive arthritis</td></tr>
+        <tr class="highlight-blue"><td>ANCA</td><td>c-ANCA/PR3 = GPA; p-ANCA/MPO = microscopic polyangiitis, EGPA; confirm p-ANCA with anti-MPO</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">Key "Don't Miss" Pearls</div>
+  <div class="grid-2">
+    <div class="card red">
+      <h3>🚨 Common Traps</h3>
+      <ul class="bullets red">
+        <li>Normal uric acid ≠ rules out gout</li>
+        <li>RF positive ≠ RA (non-specific!)</li>
+        <li>ANA positive ≠ SLE (30% normals positive)</li>
+        <li>Negative ANA → effectively rules out SLE</li>
+        <li>Gout WBC can reach 50,000 → mimics septic!</li>
+        <li>Never delay MRI in SLE + hip pain (AVN)</li>
+        <li>Dermatomyositis → screen for lymphoma!</li>
+        <li>p-ANCA alone is non-specific → confirm with anti-MPO</li>
+      </ul>
+    </div>
+    <div class="card sage">
+      <h3>💡 High-Yield Pearls</h3>
+      <ul class="bullets">
+        <li>RA spares DIP joints — if DIP involved, think OA or psoriatic</li>
+        <li>Migratory arthritis = Rheumatic fever or Gonococcal</li>
+        <li>Morning stiffness &lt;30 min = OA; &gt;1 hour = RA/inflammatory</li>
+        <li>Gout triggers: alcohol, diuretics, stress, surgery, starting allopurinol</li>
+        <li>Anti-La/SSB: very rare without anti-Ro/SSA</li>
+        <li>Sjogren's: disappearing RF → onset of lymphoma!</li>
+        <li>Steroid myopathy: CPK normal/low; treat by reducing steroids</li>
+        <li>Leukotriene C4/D4: 1000x more potent than histamine</li>
+        <li>HAE: bradykinin-mediated → antihistamines and steroids DON'T work</li>
+        <li>Anti-Jo-1 antisynthetase: ILD + mechanic's hands + Raynaud's</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- /main -->
+
+<script>
+  // ── Tab Navigation ──
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── MCQ ──
+  let answered = 0, correct = 0;
+  function mcqSelect(el, type) {
+    const parent = el.closest('.mcq-item');
+    if (parent.dataset.answered) return; // lock after first click
+    parent.dataset.answered = '1';
+    answered++;
+    const opts = parent.querySelectorAll('.mcq-opt');
+    opts.forEach(o => o.style.pointerEvents = 'none');
+    el.classList.add(type);
+    // reveal correct if wrong
+    if (type === 'wrong') {
+      opts.forEach(o => { if (o.onclick.toString().includes("'correct'")) o.classList.add('correct'); });
+    } else {
+      correct++;
+    }
+    updateScore();
+  }
+  function updateScore() {
+    document.getElementById('score-display').textContent = `Score: ${correct} / ${answered} answered (${Math.round(correct/answered*100)||0}%)`;
+  }
+  function toggleExplain(btn) {
+    const exp = btn.nextElementSibling;
+    exp.classList.toggle('show');
+    btn.textContent = exp.classList.contains('show') ? 'Hide Explanation' : 'Show Explanation';
+  }
+
+  // ── Collapsible ──
+  document.querySelectorAll('.coll-header').forEach(h => {
+    h.addEventListener('click', () => {
+      const body = h.nextElementSibling;
+      const icon = h.querySelector('.coll-icon');
+      body.classList.toggle('open');
+      icon.classList.toggle('open');
+    });
+  });
+</script>
+</body>
+</html>

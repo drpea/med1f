@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GI High-Yield Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --bg2: #eee9e0;
+    --card: #ffffff;
+    --accent1: #c84b31;
+    --accent2: #2c6e7a;
+    --accent3: #5a7a2e;
+    --accent4: #7a4e2c;
+    --accent5: #5c3d8f;
+    --text: #1a1a1a;
+    --text2: #444;
+    --text3: #666;
+    --border: #d8d0c5;
+    --yellow: #f5c842;
+    --yellowbg: #fffae8;
+    --redbg: #fdf0ee;
+    --greenbg: #f0f7ec;
+    --bluebg: #edf5f7;
+    --purplebg: #f3f0f9;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --shadow-lg: 0 4px 24px rgba(0,0,0,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(247,244,239,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    height: 52px;
+    display: flex; align-items: center; gap: 4px;
+    flex-wrap: wrap;
+  }
+  nav span {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--accent1);
+    margin-right: 12px;
+  }
+  nav a {
+    color: var(--text2); text-decoration: none;
+    font-size: 12.5px; font-weight: 600;
+    padding: 4px 10px; border-radius: 20px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover { background: var(--accent1); color: white; }
+
+  /* LAYOUT */
+  .container { max-width: 1080px; margin: 0 auto; padding: 80px 24px 60px; }
+
+  /* HERO */
+  .hero {
+    text-align: center; padding: 40px 0 32px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem; font-weight: 900;
+    color: var(--text);
+    line-height: 1.1;
+  }
+  .hero h1 em { color: var(--accent1); font-style: normal; }
+  .hero p { color: var(--text3); margin-top: 10px; font-size: 14px; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin: 40px 0 16px;
+  }
+  .section-number {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 700;
+    color: white; flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card h3 .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block; flex-shrink: 0;
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media(max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* TABLES */
+  .tbl-wrap { overflow-x: auto; margin-bottom: 16px; }
+  table {
+    width: 100%; border-collapse: collapse;
+    background: var(--card);
+    border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    font-size: 13.5px;
+  }
+  thead tr { background: var(--text); color: white; }
+  thead th {
+    padding: 10px 14px; text-align: left;
+    font-weight: 700; font-size: 12.5px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  tbody tr:nth-child(even) { background: var(--bg); }
+  tbody tr:hover { background: var(--bg2); }
+  td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  td:first-child { font-weight: 600; color: var(--accent2); }
+
+  /* HIGHLIGHT BOXES */
+  .hy-box {
+    border-radius: 8px; padding: 14px 18px; margin-bottom: 12px;
+    border-left: 4px solid;
+    font-size: 14px;
+  }
+  .hy-box.red { background: var(--redbg); border-color: var(--accent1); }
+  .hy-box.blue { background: var(--bluebg); border-color: var(--accent2); }
+  .hy-box.green { background: var(--greenbg); border-color: var(--accent3); }
+  .hy-box.yellow { background: var(--yellowbg); border-color: #c9a700; }
+  .hy-box.purple { background: var(--purplebg); border-color: var(--accent5); }
+  .hy-box strong { font-weight: 700; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 12px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .badge.red { background: #fde0da; color: var(--accent1); }
+  .badge.blue { background: #d6edf1; color: var(--accent2); }
+  .badge.green { background: #ddefd0; color: var(--accent3); }
+  .badge.yellow { background: #fef3c7; color: #92660a; }
+  .badge.purple { background: #e8e3f5; color: var(--accent5); }
+
+  /* ALGORITHM FLOW */
+  .flow {
+    display: flex; flex-direction: column; align-items: center; gap: 0;
+    margin: 16px 0;
+  }
+  .flow-box {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 8px; padding: 10px 20px;
+    text-align: center; min-width: 220px; max-width: 360px;
+    font-size: 13.5px; font-weight: 600;
+    box-shadow: var(--shadow);
+  }
+  .flow-arrow {
+    font-size: 20px; color: var(--text3);
+    line-height: 1; padding: 3px 0;
+  }
+  .flow-branch {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    width: 100%; margin-top: 0;
+  }
+  .flow-branch .flow-box { min-width: 0; }
+
+  /* MCQ */
+  .mcq-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 22px; margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .mcq-q { font-weight: 600; font-size: 14px; margin-bottom: 12px; color: var(--text); }
+  .mcq-opt {
+    display: block; padding: 8px 14px; border-radius: 6px;
+    margin: 5px 0; cursor: pointer; font-size: 13.5px;
+    border: 1.5px solid var(--border);
+    transition: all 0.15s; background: var(--bg);
+    user-select: none;
+  }
+  .mcq-opt:hover { border-color: var(--accent2); background: var(--bluebg); }
+  .mcq-opt.correct { background: #ddefd0; border-color: var(--accent3); color: #2a5010; font-weight: 700; }
+  .mcq-opt.wrong { background: #fde0da; border-color: var(--accent1); color: #6b1a0c; text-decoration: line-through; }
+  .mcq-explain {
+    display: none; margin-top: 10px; padding: 10px 14px;
+    background: var(--yellowbg); border-radius: 6px; font-size: 13px;
+    border-left: 3px solid #c9a700; color: var(--text2);
+  }
+  .mcq-explain.show { display: block; }
+
+  /* BUZZWORD TABLE */
+  .buzz-wrap { columns: 2; gap: 20px; }
+  @media(max-width:700px) { .buzz-wrap { columns: 1; } }
+  .buzz-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 10px;
+    break-inside: avoid; font-size: 13.5px;
+  }
+  .buzz-term {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px; font-weight: 600;
+    color: var(--accent1); display: block; margin-bottom: 3px;
+  }
+
+  /* LIST STYLES */
+  ul.hy { list-style: none; padding-left: 0; }
+  ul.hy li {
+    padding: 5px 0 5px 22px; position: relative;
+    font-size: 13.5px; border-bottom: 1px solid var(--bg2);
+  }
+  ul.hy li:last-child { border-bottom: none; }
+  ul.hy li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--accent1); font-size: 12px; top: 7px;
+  }
+
+  /* GRADING */
+  .grade-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 0; border-bottom: 1px solid var(--bg2);
+    font-size: 13.5px;
+  }
+  .grade-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 13px; flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* SCROLLTOP */
+  #scrolltop {
+    position: fixed; bottom: 24px; right: 24px;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent1); color: white;
+    border: none; cursor: pointer; font-size: 18px;
+    box-shadow: var(--shadow-lg); z-index: 99;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  #scrolltop.show { opacity: 1; }
+
+  hr.section-divider {
+    border: none; border-top: 2px solid var(--border);
+    margin: 40px 0;
+  }
+
+  /* COLOR HELPERS */
+  .c1 { color: var(--accent1); }
+  .c2 { color: var(--accent2); }
+  .c3 { color: var(--accent3); }
+  .c5 { color: var(--accent5); }
+  .bold { font-weight: 700; }
+
+  /* FORMULA */
+  .formula {
+    background: var(--bg2); border-radius: 8px; padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    text-align: center; margin: 10px 0; border: 1px solid var(--border);
+    font-weight: 600; color: var(--accent2);
+  }
+
+  /* DRUG TABLE COLOR HEADER VARIANTS */
+  .thead-red thead tr { background: var(--accent1); }
+  .thead-blue thead tr { background: var(--accent2); }
+  .thead-green thead tr { background: var(--accent3); }
+  .thead-purple thead tr { background: var(--accent5); }
+  .thead-dark thead tr { background: #333; }
+
+  /* STICKY SUBSECTION HEADER */
+  .sticky-sub {
+    position: sticky; top: 52px; z-index: 50;
+    background: var(--bg);
+    padding: 6px 0;
+    margin-bottom: 8px;
+  }
+  .sticky-sub h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--accent2);
+    border-bottom: 2px solid var(--accent2);
+    padding-bottom: 4px;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span>GI High-Yield</span>
+  <a href="#dysphagia">Dysphagia</a>
+  <a href="#nausea">N&amp;V</a>
+  <a href="#diarrhea">Diarrhea</a>
+  <a href="#constipation">Constipation</a>
+  <a href="#gib">GI Bleeding</a>
+  <a href="#liver">Liver Disease</a>
+  <a href="#mcq">MCQ</a>
+  <a href="#buzzwords">Buzzwords</a>
+</nav>
+
+<div class="container">
+
+<div class="hero">
+  <h1>Gastrointestinal Disorders<br><em>High-Yield Reviewer</em></h1>
+  <p>Medicine 1 · Comprehensive Review · All High-Yield Topics</p>
+</div>
+
+<!-- ================================================ -->
+<!-- DYSPHAGIA -->
+<!-- ================================================ -->
+<div id="dysphagia">
+<div class="section-header">
+  <div class="section-number" style="background:var(--accent1)">1</div>
+  <h2 style="color:var(--accent1)">Dysphagia, Nausea & Vomiting</h2>
+</div>
+
+<div class="hy-box red">
+  <strong>KEY DISTINCTIONS:</strong> Dysphagia = difficulty swallowing | Odynophagia = painful swallowing | Aphagia = inability to swallow | Globus pharyngeus = foreign body sensation in neck (does NOT interfere with swallowing)
+</div>
+
+<div class="tbl-wrap">
+<table class="thead-red">
+  <thead><tr><th>Feature</th><th>Oropharyngeal Dysphagia</th><th>Esophageal Dysphagia</th></tr></thead>
+  <tbody>
+    <tr><td>Location of symptoms</td><td>Neck, nasal regurgitation, aspiration, ENT symptoms</td><td>Chest or neck, food impaction</td></tr>
+    <tr><td>Food type</td><td>Solids AND liquids from onset</td><td>Solids first → progressive (structural); solids + liquids (motor)</td></tr>
+    <tr><td>Mechanism</td><td>Structural or Propulsive (neurogenic/myogenic)</td><td>Structural or Propulsive</td></tr>
+    <tr><td>Key etiologies</td><td>Stroke, Parkinson's, ALS, Zenker's, Neoplasm</td><td>Schatzki's ring, EoE, Peptic stricture, Achalasia, Scleroderma, Cancer</td></tr>
+    <tr><td>Hoarseness</td><td>PRECEDES dysphagia (laryngeal); FOLLOWS dysphagia (recurrent laryngeal nerve malignancy)</td><td>—</td></tr>
+    <tr><td>Workup</td><td>Fluoroscopic swallow study; ENT + neuro eval</td><td>Upper endoscopy (single most useful test)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="grid-2">
+<div class="card">
+  <h3><span class="dot" style="background:var(--accent1)"></span>Esophageal Motor Disorders <span class="badge red">HY</span></h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Disorder</th><th>Peristalsis</th><th>LES Relaxation</th></tr></thead>
+    <tbody>
+      <tr><td>Achalasia</td><td>Absent</td><td>FAILED (impaired)</td></tr>
+      <tr><td>Diffuse Esophageal Spasm (DES)</td><td>Disordered, nonperistaltic</td><td>NORMAL</td></tr>
+      <tr><td>Scleroderma</td><td>Absent contractility</td><td>Severely weak LES</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="hy-box yellow" style="margin-top:8px">⚡ Lumen &lt;1.3 cm → solid food dysphagia. Circumferential lesions (cancer) more likely to cause dysphagia.</div>
+</div>
+<div class="card">
+  <h3><span class="dot" style="background:var(--accent2)"></span>Structural Causes by Pattern</h3>
+  <ul class="hy">
+    <li><strong>Intermittent solids only:</strong> Schatzki's ring</li>
+    <li><strong>Progressive solids only:</strong> Neoplasm (most dangerous)</li>
+    <li><strong>Variable solids:</strong> Peptic stricture, Eosinophilic esophagitis</li>
+    <li><strong>With odynophagia:</strong> Pill esophagitis, Infectious esophagitis (candida, herpes – immunocompromised)</li>
+    <li><strong>Zenker's diverticulum:</strong> Elderly + regurgitation of food + halitosis → stenosis of cricopharyngeus at Killian's dehiscence</li>
+  </ul>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- NAUSEA & VOMITING -->
+<div id="nausea">
+<div class="sticky-sub"><h3>Nausea & Vomiting</h3></div>
+
+<div class="hy-box blue"><strong>Vomiting is centrally coordinated by the brainstem.</strong> Nausea involves the cerebral cortex (cognitive + emotional input). Treatment is PATHWAY-SPECIFIC.</div>
+
+<div class="tbl-wrap">
+<table class="thead-blue">
+  <thead><tr><th>Site</th><th>Trigger</th><th>Receptors</th></tr></thead>
+  <tbody>
+    <tr><td>Brain</td><td>Unpleasant thoughts/smell</td><td>—</td></tr>
+    <tr><td>Non-gastric afferents</td><td>Bowel obstruction, mesenteric ischemia</td><td>—</td></tr>
+    <tr><td>Gastroduodenal vagal afferents</td><td>Gastric irritants, cisplatin</td><td>5-HT3</td></tr>
+    <tr><td>Labyrinth pathways</td><td>Motion sickness, inner ear disorder</td><td>M1, H1</td></tr>
+    <tr><td>Area Postrema (CTZ)</td><td>Drugs, bacterial toxins, uremia, hypoxia, ketoacidosis</td><td>5-HT3, M1, H1, D2, NK1</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="hy-box yellow"><strong>⭐ Cisplatin:</strong> ACUTE vomiting → 5-HT3 pathway (use ondansetron). DELAYED vomiting → NK1 pathway (use aprepitant).</div>
+<div class="hy-box yellow"><strong>⭐ Surgeries</strong> (intraabdominal, orthopedic) → postoperative vomiting in up to 25% of cases.</div>
+
+<div class="tbl-wrap" style="margin-top:12px">
+<table class="thead-blue">
+  <thead><tr><th>Vomitus Character</th><th>Suggests</th></tr></thead>
+  <tbody>
+    <tr><td>Hematemesis (blood)</td><td>Ulcer, malignancy, Mallory-Weiss tear</td></tr>
+    <tr><td>Bilious vomiting</td><td>Rules OUT gastric obstruction</td></tr>
+    <tr><td>Feculent vomiting</td><td>Distal intestinal/colonic obstruction</td></tr>
+    <tr><td>Undigested food</td><td>Zenker's diverticulum, achalasia</td></tr>
+    <tr><td>Days-old food particles</td><td>Severe gastric emptying delay (gastroparesis)</td></tr>
+    <tr><td>Within 1 hr of eating</td><td>Gastroparesis, pyloric obstruction</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="tbl-wrap" style="margin-top:12px">
+<table class="thead-dark">
+  <thead><tr><th>Agent Class</th><th>Examples</th><th>Clinical Use</th></tr></thead>
+  <tbody>
+    <tr><td>Antihistaminergic (H1/M1)</td><td>Dimenhydrinate, Meclizine, Scopolamine</td><td>Motion sickness, inner ear disease</td></tr>
+    <tr><td>Antidopaminergic (D2)</td><td>Prochlorperazine, Haloperidol</td><td>Drug/toxin/metabolic-induced emesis; CTZ-mediated</td></tr>
+    <tr><td>5-HT3 Antagonist ⭐</td><td>Ondansetron, Granisetron</td><td>Chemo (acute), radiation, postop, opioid-induced</td></tr>
+    <tr><td>NK1 Antagonist ⭐</td><td>Aprepitant, Fosaprepitant</td><td>Chemo-induced DELAYED emesis; gastroparesis</td></tr>
+    <tr><td>Tricyclic antidepressant</td><td>Amitriptyline</td><td>Functional/cyclic vomiting syndrome</td></tr>
+    <tr><td>Prokinetics</td><td>Metoclopramide (5-HT4+D2 blocker)</td><td>Gastroparesis, ileus — risk of dystonia/dyskinesia</td></tr>
+    <tr><td>Peripheral D2 blocker</td><td>Domperidone</td><td>Gastroparesis — does NOT cross BBB, fewer CNS SE</td></tr>
+    <tr><td>5-HT4 agonist</td><td>Prucalopride</td><td>Gastroparesis, chronic constipation</td></tr>
+    <tr><td>Somatostatin analogue</td><td>Octreotide</td><td>Intestinal pseudo-obstruction; esophageal varices</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ================================================ -->
+<!-- DIARRHEA -->
+<!-- ================================================ -->
+<div id="diarrhea">
+<div class="section-header">
+  <div class="section-number" style="background:var(--accent2)">2</div>
+  <h2 style="color:var(--accent2)">Diarrhea</h2>
+</div>
+
+<div class="grid-3">
+  <div class="hy-box blue"><strong>Acute:</strong> &lt;2 weeks</div>
+  <div class="hy-box yellow"><strong>Persistent:</strong> 2–4 weeks</div>
+  <div class="hy-box red"><strong>Chronic:</strong> &gt;4 weeks</div>
+</div>
+
+<div class="sticky-sub"><h3>Acute Diarrhea — High-Yield Points</h3></div>
+
+<div class="hy-box red"><strong>⭐ &gt;90% caused by infectious agents</strong> (fecal-oral). Cornerstone of diagnosis: STOOL MICROSCOPY.</div>
+
+<div class="tbl-wrap">
+<table class="thead-red">
+  <thead><tr><th>Food</th><th>Organism</th></tr></thead>
+  <tbody>
+    <tr><td>Raw/uncooked chicken</td><td>Salmonella, Campylobacter, Shigella</td></tr>
+    <tr><td>Undercooked hamburger</td><td>Enterohemorrhagic E. coli O157:H7</td></tr>
+    <tr><td>Fried rice / reheated food</td><td>Bacillus cereus</td></tr>
+    <tr><td>Dairy, mayonnaise, creams</td><td>S. aureus, Salmonella</td></tr>
+    <tr><td>Eggs</td><td>Salmonella</td></tr>
+    <tr><td>Raw seafood</td><td>Vibrio, Salmonella, Hepatitis A</td></tr>
+    <tr><td>Soft cheeses / deli meats</td><td>Listeria</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="grid-2" style="margin-top:12px">
+<div>
+<div class="tbl-wrap">
+<table class="thead-red">
+  <thead><tr><th>Traveler's Destination</th><th>Organism</th></tr></thead>
+  <tbody>
+    <tr><td>Latin America, Africa, Asia</td><td>ETEC / EAEC (most common)</td></tr>
+    <tr><td>Russia</td><td>Giardia</td></tr>
+    <tr><td>Nepal</td><td>Cyclospora</td></tr>
+    <tr><td>Campers/swimmers</td><td>Giardia</td></tr>
+    <tr><td>Cruise ships</td><td>Norovirus</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div>
+<div class="tbl-wrap">
+<table class="thead-dark">
+  <thead><tr><th>Setting</th><th>Most Common Organism</th></tr></thead>
+  <tbody>
+    <tr><td>Hospitalized / recent antibiotics</td><td>C. difficile</td></tr>
+    <tr><td>Daycare / family members</td><td>Shigella, Giardia, Cryptosporidium, Rotavirus</td></tr>
+    <tr><td>Hemochromatosis</td><td>Vibrio, Yersinia</td></tr>
+    <tr><td>HIV/AIDS (opportunistic)</td><td>Cryptosporidium, CMV, Mycobacterium, Isospora</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="hy-box red" style="margin-top:8px">
+  <strong>⭐ Critical Indications for Evaluation:</strong> Profuse diarrhea + dehydration | Grossly bloody stools | Fever &gt;38.5°C | Duration &gt;48h without improvement | Recent antibiotics | Age &gt;50 or elderly/immunocompromised | Severe abdominal pain
+</div>
+
+<div class="grid-2" style="margin-top:8px">
+<div class="hy-box yellow"><strong>Empirical Tx:</strong> Febrile dysentery → Ciprofloxacin 500mg BID × 3–5d | Giardiasis → Metronidazole 250mg QID × 7d</div>
+<div class="hy-box green"><strong>Antibiotic prophylaxis:</strong> Rifaximin 200mg TID (entire trip duration) — acts only in gut lumen, NOT for systemic infections. For uncomplicated traveler's diarrhea + hepatic encephalopathy.</div>
+</div>
+
+<div class="hy-box red"><strong>⭐ Loperamide WARNING:</strong> Avoid in febrile dysentery and C. difficile/Salmonella/Shigella infections. Prolonged use → TOXIC MEGACOLON.</div>
+
+<hr class="section-divider">
+
+<div class="sticky-sub"><h3>Chronic Diarrhea — Mechanisms</h3></div>
+
+<div class="tbl-wrap">
+<table class="thead-blue">
+  <thead><tr><th>Mechanism</th><th>Key Features</th><th>Hallmark</th></tr></thead>
+  <tbody>
+    <tr><td>Secretory</td><td>Watery, large-volume, painless; PERSISTS with fasting; normal stool osmolarity; no osmotic gap</td><td>Hormone-producing tumors (carcinoid, VIPoma, gastrinoma)</td></tr>
+    <tr><td>Osmotic</td><td>CEASES with fasting or removal of causative agent; osmotic gap &gt;50 mosmol/L</td><td>Lactase deficiency (most common adult cause), laxative abuse</td></tr>
+    <tr><td>Steatorrheal</td><td>Greasy, foul-smelling, hard-to-flush stools; weight loss; nutritional deficiencies</td><td>Stool fat &gt;7g/day; pancreatic insufficiency &gt;32g/day</td></tr>
+    <tr><td>Inflammatory</td><td>Fever, pain, bleeding; stool leukocytes/calprotectin present</td><td>IBD (Crohn's, UC) — prototype</td></tr>
+    <tr><td>Dysmotility</td><td>IBS — alternates with constipation; ceases at night; relieved by defecation; rarely causes weight loss</td><td>Functional; rule out organic causes first</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="grid-2">
+<div class="card">
+  <h3><span class="dot" style="background:var(--accent2)"></span>Secretory Causes — Hormone Tumors <span class="badge blue">HY</span></h3>
+  <ul class="hy">
+    <li><strong>Carcinoid:</strong> serotonin, histamine, prostaglandins → watery diarrhea ± pellagra-like skin lesions</li>
+    <li><strong>VIPoma (pancreatic cholera):</strong> Massive watery diarrhea &gt;3L/day, hypokalemia, achlorhydria</li>
+    <li><strong>Gastrinoma (Zollinger-Ellison):</strong> excess gastrin → ↑ acid → inactivate pancreatic enzymes → fat maldigestion → diarrhea + refractory PUD</li>
+    <li><strong>Medullary thyroid cancer:</strong> calcitonin → watery diarrhea</li>
+  </ul>
+</div>
+<div class="card">
+  <h3><span class="dot" style="background:var(--accent3)"></span>Steatorrheal Causes <span class="badge green">HY</span></h3>
+  <ul class="hy">
+    <li>Cystic fibrosis, chronic pancreatitis</li>
+    <li>DM type 1 &amp; 2 (pancreatic exocrine insufficiency)</li>
+    <li>Celiac disease (villous atrophy, proximal small bowel; mimic IBS)</li>
+    <li>Whipple's disease: Tropheryma whipplei; arthralgias + fever + lymphadenopathy</li>
+    <li>Tropical sprue: similar to celiac, responds to antibiotics → infectious etiology</li>
+    <li>Pancreatic insufficiency: requires &gt;90% loss of secretory function</li>
+  </ul>
+</div>
+</div>
+
+<div class="hy-box yellow"><strong>⭐ ALL chronic diarrhea:</strong> Colonoscopy mandatory to exclude structural/organic causes. Also stool microbiologic studies to rule out infectious causes.</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ================================================ -->
+<!-- CONSTIPATION -->
+<!-- ================================================ -->
+<div id="constipation">
+<div class="section-header">
+  <div class="section-number" style="background:var(--accent3)">3</div>
+  <h2 style="color:var(--accent3)">Constipation</h2>
+</div>
+
+<div class="hy-box green"><strong>⭐ Most common cause: Inadequate fiber (&lt;25g/day) or fluid intake (&lt;1.5L/day).</strong> Defined as &lt;3 BMs/week + hard/lumpy stools + excessive straining + prolonged defecation + sense of incomplete evacuation.</div>
+
+<div class="grid-2">
+<div class="card">
+  <h3><span class="dot" style="background:var(--accent3)"></span>⭐ ALARM Symptoms → Mandatory Colonoscopy</h3>
+  <ul class="hy">
+    <li>Weight loss</li>
+    <li>Rectal bleeding</li>
+    <li>Anemia with constipation</li>
+    <li>Age &gt;40 years</li>
+  </ul>
+  <div class="hy-box yellow" style="margin-top:8px">If colonoscopy contraindicated → CT Colonography or Barium Enema</div>
+</div>
+<div class="card">
+  <h3><span class="dot" style="background:var(--accent3)"></span>Physical Exam <span class="badge green">Mandatory</span></h3>
+  <ul class="hy">
+    <li><strong>Digital Rectal Exam (DRE) — mandatory</strong> → rule out fecal impaction</li>
+    <li>Signs of evacuation disorder: high anal sphincter tone, failure of perineal descent, paradoxical puborectalis contraction</li>
+    <li>Normal DRE: puborectalis moves POSTERIORLY + perineal descent ≥1.5 cm</li>
+    <li>Dysfunctional: puborectalis moves ANTERIORLY + descent ≤1.5 cm</li>
+  </ul>
+</div>
+</div>
+
+<div class="tbl-wrap">
+<table class="thead-green">
+  <thead><tr><th>Test</th><th>What It Does</th><th>Key Result</th></tr></thead>
+  <tbody>
+    <tr><td>Balloon Expulsion Test</td><td>50mL water balloon in rectum → patient expels</td><td>ABNORMAL: cannot expel balloon with &lt;200g counterweight → evacuation disorder</td></tr>
+    <tr><td>Anorectal Manometry</td><td>Resting anal sphincter pressure</td><td>Anismus = tone &gt;80 mmHg; Also identifies Hirschsprung's (absent rectoanal inhibitory reflex)</td></tr>
+    <tr><td>Defecography (Barium)</td><td>Dynamic barium expulsion, lateral views</td><td>Rectoanal angle, mucosal prolapse, enterocele, rectocele; diagnoses adult Hirschsprung's</td></tr>
+    <tr><td>Radiopaque marker transit</td><td>Ingest markers × 3 days, XR day 4</td><td>80% of markers should be gone by day 5; remaining = delayed transit</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="tbl-wrap" style="margin-top:12px">
+<table class="thead-green">
+  <thead><tr><th>Type</th><th>Treatment</th></tr></thead>
+  <tbody>
+    <tr><td>Normal colonic transit (60%)</td><td>Symptomatic: bulking agents, laxatives, prokinetics</td></tr>
+    <tr><td>Slow transit constipation</td><td>Bulking agents → Osmotic laxatives → Stimulant laxatives; Prokinetics (prucalopride, mosapride, itopride)</td></tr>
+    <tr><td>Pelvic floor dysfunction / anismus</td><td>Biofeedback training (70–80% success rate); balloon expulsion every 2 weeks × 2–4 months</td></tr>
+    <tr><td>Spinal cord / neurologic disorders</td><td>Dedicated bowel regimen: rectal stimulation + enema + timed laxatives</td></tr>
+    <tr><td>Severe / refractory</td><td>Laparoscopic colectomy with ileorectostomy (after 3–6 months failed medical tx)</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ================================================ -->
+<!-- GI BLEEDING -->
+<!-- ================================================ -->
+<div id="gib">
+<div class="section-header">
+  <div class="section-number" style="background:var(--accent4)">4</div>
+  <h2 style="color:var(--accent4)">Gastrointestinal Bleeding</h2>
+</div>
+
+<div class="grid-2">
+<div class="card">
+  <h3><span class="dot" style="background:var(--accent4)"></span>Overt vs Occult GIB</h3>
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr><th>Overt GIB</th><th>Occult GIB</th></tr></thead>
+    <tbody>
+      <tr><td>Hematemesis (coffee-ground), Melena (black tarry stool), Hematochezia (red/maroon from rectum)</td><td>Not visible; lightheadedness, syncope, angina, dyspnea, fatigue, pallor</td></tr>
+      <tr><td>Clinical observation</td><td>FOBT/FIT (3-day Hgb-free diet); iron deficiency anemia</td></tr>
+      <tr><td>PUD, hemorrhoids</td><td>Colon cancer, small bowel angiodysplasia</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+<div class="card">
+  <h3><span class="dot" style="background:var(--accent4)"></span>UGIB vs LGIB <span class="badge red">HY</span></h3>
+  <ul class="hy">
+    <li><strong>Hematemesis</strong> = always UGIB</li>
+    <li><strong>Melena</strong> = blood in GIT ≥14h; 90% of time = UGIB; more proximal = more likely melena</li>
+    <li><strong>Hematochezia (bright red)</strong> = usually LGIB; distal colon/rectum/anal canal; UGIB only if severe and brisk (PUD, varices)</li>
+    <li><strong>Maroon stool</strong> = proximal colon or rapid upper GI source</li>
+    <li><strong>Hyperactive bowel sounds + ↑ BUN</strong> = clues to UGIB</li>
+  </ul>
+</div>
+</div>
+
+<div class="sticky-sub"><h3>Sources of Upper GIB</h3></div>
+
+<div class="tbl-wrap">
+<table class="thead-red">
+  <thead><tr><th>Source</th><th>Key Facts</th></tr></thead>
+  <tbody>
+    <tr><td>Peptic Ulcer (most common, ~50%)</td><td>Forrest classification guides management. H. pylori eradication → rebleed rate &lt;5%. Triple therapy: Amoxicillin 500mg BID + Clarithromycin 500mg BID + PPI BID × 10–14d</td></tr>
+    <tr><td>Mallory-Weiss Tears (~2–10%)</td><td>Vomiting/retching/coughing PRECEDES hematemesis (esp. alcoholics). Gastric side of EG junction (cardia). Stops spontaneously 80–90%; nonbleeding sentinel clot → RARELY rebleeds → no endoscopic therapy needed</td></tr>
+    <tr><td>Esophageal Varices (~2–40%)</td><td>Portal HTN (Hep B + alcohol in PH). HVPG &gt;10 = varices develop; &gt;12 = bleed; &gt;20 = high mortality. TX: EVL (preferred) + IV vasoactive (octreotide/terlipressin/somatostatin) × 2–5d + prophylactic antibiotics (ceftriaxone). TIPS if EVL fails.</td></tr>
+    <tr><td>Erosive disease (~10–15%)</td><td>Most important cause: NSAIDs. Also: alcohol, H. pylori, stress. Stress-related mucosal injury only in critically ill (severe trauma, major surgery, burns &gt;1/3 BSA, coagulopathy, ventilator dependence)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="tbl-wrap" style="margin-top:12px">
+<table class="thead-red">
+  <thead><tr><th>Forrest Class</th><th>Characteristics</th><th>Rebleed Risk</th></tr></thead>
+  <tbody>
+    <tr><td>Ia</td><td>Spurting bleed</td><td>60–100%</td></tr>
+    <tr><td>Ib</td><td>Oozing bleed</td><td>50%</td></tr>
+    <tr><td>IIa</td><td>Non-bleeding visible vessel</td><td>40–50%</td></tr>
+    <tr><td>IIb</td><td>Adherent clot</td><td>20–30%</td></tr>
+    <tr><td>IIc</td><td>Flat pigmented spot</td><td>7–10%</td></tr>
+    <tr><td>III</td><td>Clean base ulcer</td><td>3–5%</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="hy-box yellow">⭐ Endoscopic therapy indicated ONLY for Forrest Ia, IIa, IIb. NOT for IIc and III (low risk → discharge after endoscopy). PPI therapy: 80mg bolus + 8mg/h infusion (constant) OR high-dose intermittent (non-inferior).</div>
+
+<div class="sticky-sub" style="margin-top:24px"><h3>Sources of Lower GIB</h3></div>
+<div class="tbl-wrap">
+<table class="thead-dark">
+  <thead><tr><th>Source</th><th>Key Features</th></tr></thead>
+  <tbody>
+    <tr><td>Hemorrhoids (most common overall)</td><td>Rarely require hospitalization; bright red blood; young patients</td></tr>
+    <tr><td>Diverticulosis (most common serious cause)</td><td>Age &gt;50; abrupt, painless, sometimes massive; often RIGHT colon; stops spontaneously 80–90%. Mgmt: colonoscopy → clipping; if fails → transcatheter arterial embolization → segmental resection</td></tr>
+    <tr><td>Vascular ectasias</td><td>Proximal colon; age &gt;70; may be overt or occult; Heyde's syndrome = vascular ectasias + aortic stenosis → benefit from aortic valve replacement</td></tr>
+    <tr><td>Colorectal cancer (neoplasm)</td><td>Primarily adenocarcinoma; occult or overt</td></tr>
+    <tr><td>IBD (children/adolescents)</td><td>Most common cause of significant GIB in pediatric population</td></tr>
+    <tr><td>Meckel's diverticulum</td><td>Children; painless melena; Tc-99m scan shows ectopic gastric mucosa</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="grid-2" style="margin-top:12px">
+<div class="card">
+  <h3><span class="dot" style="background:var(--accent4)"></span>Initial Assessment of GIB</h3>
+  <ul class="hy">
+    <li><strong>Best initial assessment:</strong> Heart rate and blood pressure (postural changes indicate significant loss)</li>
+    <li>Hemoglobin does NOT fall immediately with acute GIB (may take 72h)</li>
+    <li><strong>Restrictive transfusion:</strong> Transfuse when Hgb &lt;7 g/dL</li>
+    <li>In varices: careful with transfusions → ↑ portal pressure → rebleeding</li>
+    <li>Iron-deficiency anemia: low MCV (microcytosis) + high RDW (anisocytosis)</li>
+  </ul>
+</div>
+<div class="card">
+  <h3><span class="dot" style="background:var(--accent4)"></span>Pre-endoscopic Medications (UGIB)</h3>
+  <ul class="hy">
+    <li><strong>PPI infusion:</strong> ↓ high-risk stigmata; does NOT improve mortality</li>
+    <li><strong>Erythromycin 250mg IV</strong> 30–90 min before endoscopy → better visualization (promotility agent)</li>
+    <li><strong>Antibiotics (quinolone/ceftriaxone):</strong> For CIRRHOTIC patients → ↓ infections, rebleeding, mortality</li>
+    <li><strong>IV Octreotide:</strong> For cirrhotic patients → control bleeding first 12h</li>
+    <li><strong>Upper endoscopy:</strong> Within 24h (most); within 12h for high-risk (hemodynamic instability, cirrhosis)</li>
+  </ul>
+</div>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ================================================ -->
+<!-- LIVER DISEASE -->
+<!-- ================================================ -->
+<div id="liver">
+<div class="section-header">
+  <div class="section-number" style="background:var(--accent5)">5</div>
+  <h2 style="color:var(--accent5)">Approach to Liver Disease</h2>
+</div>
+
+<div class="sticky-sub"><h3>Bilirubin Metabolism</h3></div>
+
+<div class="tbl-wrap">
+<table class="thead-purple">
+  <thead><tr><th>Step</th><th>Enzyme</th><th>Reaction</th></tr></thead>
+  <tbody>
+    <tr><td>1. Production</td><td>Heme oxygenase (microsomal)</td><td>Senescent RBCs → Heme → Biliverdin + Iron</td></tr>
+    <tr><td>2. Uptake by hepatocytes</td><td>Biliverdin reductase (cytosolic)</td><td>Biliverdin → Unconjugated bilirubin (UCB)</td></tr>
+    <tr><td>3. Conjugation</td><td>Glucuronyl transferase (UGT1A1)</td><td>UCB + glucuronic acid → Conjugated bilirubin (CB)</td></tr>
+    <tr><td>4. Excretion ⭐ (rate-limiting)</td><td>Bacterial enzymes</td><td>CB → bile ducts → gut → urobilinogen (20% reabsorbed) → stercobilinogen</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="hy-box yellow">⭐ <strong>Scleral icterus/oral icterus</strong> = earliest signs of jaundice; requires serum bilirubin ≥3 mg/dL. <strong>Tea-colored urine</strong> = bilirubinuria (elevated CB). Greenish jaundice = prolonged obstruction (biliverdin). Yellow-orange = hepatocellular disease.</div>
+
+<div class="grid-2" style="margin-top:8px">
+<div>
+<div class="tbl-wrap">
+<table class="thead-purple">
+  <thead><tr><th>Indirect Hyperbilirubinemia</th><th>Direct Hyperbilirubinemia</th></tr></thead>
+  <tbody>
+    <tr><td>Drugs (Rifampicin, Probenecid)</td><td>Inherited: Dubin-Johnson, Rotor syndrome</td></tr>
+    <tr><td>Inherited: Gilbert's (10–35% ↓ UGT1A1), Crigler-Najjar (Type 1 = complete absence → kernicterus, death; Type 2 = 10% reduction → survives)</td><td rowspan="2">Decreased excretion into bile ductules or backward leakage</td></tr>
+    <tr><td>Hemolytic disorders (inherited/acquired), Ineffective erythropoiesis</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div>
+<div class="card" style="height:fit-content">
+  <h3><span class="dot" style="background:var(--accent5)"></span>Lab Tests: What They Measure</h3>
+  <ul class="hy">
+    <li><strong>ALT, AST</strong> = inflammation/hepatocellular injury</li>
+    <li><strong>Albumin</strong> = liver function (synthetic ability)</li>
+    <li><strong>Clotting factors (II, VII, IX, X)</strong> = synthetic capacity (Vit K-dependent)</li>
+    <li><strong>Normal albumin</strong> = acute process</li>
+    <li><strong>Low albumin</strong> = chronic process (cirrhosis, cancer)</li>
+    <li><strong>PT not correctable with Vit K</strong> = severe hepatocellular injury</li>
+  </ul>
+</div>
+</div>
+</div>
+
+<div class="sticky-sub" style="margin-top:16px"><h3>Hepatocellular vs Cholestatic Patterns</h3></div>
+
+<div class="tbl-wrap">
+<table class="thead-purple">
+  <thead><tr><th>Feature</th><th>Hepatocellular Pattern</th><th>Cholestatic Pattern</th></tr></thead>
+  <tbody>
+    <tr><td>Key lab</td><td>ALT/AST elevated OUT OF PROPORTION to ALP</td><td>ALP elevated OUT OF PROPORTION to ALT/AST</td></tr>
+    <tr><td>Viral hepatitis / toxin</td><td>Aminotransferases &gt;500; ALT ≥ AST</td><td>—</td></tr>
+    <tr><td>Alcoholic hepatitis</td><td>AST:ALT ratio = 2:1; AST rarely &gt;300 U/L</td><td>—</td></tr>
+    <tr><td>PT/INR</td><td>Prolonged; does NOT normalize with Vit K</td><td>Normal or normalizes with Vit K</td></tr>
+    <tr><td>Next step if cholestatic</td><td>—</td><td>ULTRASOUND → dilated ducts = extrahepatic; no dilation = intrahepatic</td></tr>
+    <tr><td>PE findings (hepatocellular)</td><td>Asterixis, spider telangiectasias, stigmata of portal HTN (ascites, splenomegaly, caput medusae)</td><td>Abdominal tenderness, fever, palpable mass, surgical scar</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="grid-2" style="margin-top:8px">
+<div>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th colspan="2">Extrahepatic Cholestasis (dilated ducts)</th></tr></thead>
+  <tbody>
+    <tr><td>Most common cause</td><td>Choledocholithiasis → mild-severe RUQ/epigastric pain; ≥3× ↑ CB + ALP; ascending cholangitis</td></tr>
+    <tr><td>Malignancy</td><td>Cholangiocarcinoma, Pancreatic head malignancy</td></tr>
+    <tr><td>Biliary stricture</td><td>Post-surgery, Primary Sclerosing Cholangitis</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+<div>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th colspan="2">Intrahepatic Cholestasis (no dilated ducts)</th></tr></thead>
+  <tbody>
+    <tr><td>Primary Biliary Cholangitis</td><td>Middle-aged women; progressive destruction of interlobular bile ducts; AMA+ (95% of cases)</td></tr>
+    <tr><td>Primary Sclerosing Cholangitis</td><td>Destruction/fibrosis of larger ducts; 75% have IBD; MRCP/ERCP = pathognomonic segmental strictures</td></tr>
+    <tr><td>Drugs</td><td>Anabolic steroids, contraceptives</td></tr>
+    <tr><td>Cholestasis of pregnancy</td><td>2nd/3rd trimester; estrogen inhibits bile acid flow; resolves post-delivery</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="tbl-wrap" style="margin-top:12px">
+<table class="thead-dark">
+  <thead><tr><th>Imaging</th><th>Use</th></tr></thead>
+  <tbody>
+    <tr><td>Ultrasound</td><td>First-line; detects biliary dilatation; inexpensive, no radiation</td></tr>
+    <tr><td>CT + MRCP</td><td>Better than US for pancreatic head, distal CBD stones</td></tr>
+    <tr><td>ERCP ⭐ (gold standard)</td><td>Identifies choledocholithiasis; THERAPEUTIC (remove stones, place stents)</td></tr>
+    <tr><td>EUS</td><td>Comparable sensitivity/specificity to MRCP; allows biopsy; invasive, requires sedation</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="sticky-sub" style="margin-top:16px"><h3>Ascites</h3></div>
+
+<div class="hy-box purple">Grading: Grade 1 = ultrasound only | Grade 2 = detectable on PE | Grade 3 = marked abdominal distension. Minimum 1500 mL needed to detect on PE (1L not visible). SAAG replaces "exudative/transudative" terminology.</div>
+
+<div class="formula">SAAG = Serum Albumin − Ascitic Albumin</div>
+
+<div class="grid-2">
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>High Gradient (SAAG ≥1.1)</th><th>Low Gradient (SAAG &lt;1.1)</th></tr></thead>
+  <tbody>
+    <tr><td>Cirrhosis, cardiac ascites, Budd-Chiari, portal vein thrombosis, fatty liver of pregnancy, massive liver metastases, sinusoidal obstruction, myxedema</td><td>TB peritonitis, peritoneal carcinomatosis, nephrotic syndrome, pancreatic ascites, biliary ascites, bowel obstruction/infarction</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>Ascitic Protein</th><th>Interpretation</th></tr></thead>
+  <tbody>
+    <tr><td>&lt;1 g/dL</td><td>Cirrhosis; ↑ risk of SBP</td></tr>
+    <tr><td>&lt;2.5 g/dL</td><td>Damaged sinusoids (cirrhosis, late Budd-Chiari)</td></tr>
+    <tr><td>≥2.5 g/dL</td><td>Normal sinusoids (cardiac ascites, early Budd-Chiari)</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+<div class="hy-box red"><strong>⭐ Spontaneous Bacterial Peritonitis (SBP):</strong> ANC ≥250 cells/mm³ (NOT by culture). Turbid ascites. Most common organism: E. coli. Treatment: 3rd gen cephalosporin (ceftriaxone, ceftazidime). In cirrhotic with ascites + new HE → MANDATORY diagnostic paracentesis to rule out SBP.</div>
+
+<div class="tbl-wrap" style="margin-top:8px">
+<table class="thead-purple">
+  <thead><tr><th>Amount of Ascites</th><th>Treatment</th></tr></thead>
+  <tbody>
+    <tr><td>Small</td><td>Dietary sodium restriction (2g/day)</td></tr>
+    <tr><td>Moderate</td><td>Furosemide 40–80mg/day + Spironolactone 100–200mg/day (ratio 40:100); can increase to 160mg and 400mg</td></tr>
+    <tr><td>Massive (&gt;2L)</td><td>Large-volume paracentesis (LVP ≥3L) + IV albumin infusion; TIPS (doesn't improve survival, ↑ HE risk)</td></tr>
+    <tr><td>Refractory</td><td>Persists despite max diuretics + low-Na diet → Midodrine (α1-agonist) or Clonidine (α2-agonist)</td></tr>
+    <tr><td>Malignant</td><td>Serial LVPs, transcutaneous drainage catheter, peritoneovenous shunt, alfapump system</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="sticky-sub" style="margin-top:16px"><h3>Hepatic Encephalopathy</h3></div>
+
+<div class="hy-box purple"><strong>Pathogenesis:</strong> Portal HTN → portosystemic shunting (hepatofugal flow) → ammonia bypasses liver → reaches brain → astrocytes convert ammonia + glutamate → glutamine → astrocyte SWELLING → brain edema → ↑ICP → uncal herniation → death. Treatment for ↑ICP: MANNITOL.</div>
+
+<div class="tbl-wrap">
+<table class="thead-purple">
+  <thead><tr><th>Grade</th><th>Features</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Altered sleep, mood, irritability, inability to maintain attention; CONFUSION only</td></tr>
+    <tr><td>2</td><td>Lethargy, altered speech, memory loss, dysarthria, <strong>ASTERIXIS</strong></td></tr>
+    <tr><td>3</td><td>Progressive stupor, ↓ LOC but responds to stimuli, occasionally aggressive</td></tr>
+    <tr><td>4</td><td>Coma, unresponsive to painful stimuli</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="grid-2" style="margin-top:8px">
+<div class="hy-box yellow">
+  <strong>⭐ Precipitating factors:</strong> Hypokalemia, infection (SBP!), ↑ dietary protein, electrolyte disturbances
+</div>
+<div class="hy-box yellow">
+  <strong>Ammonia levels:</strong> Elevated in HE but do NOT correlate reliably with severity → NOT reliable for diagnosis
+</div>
+</div>
+
+<div class="tbl-wrap" style="margin-top:8px">
+<table class="thead-purple">
+  <thead><tr><th>Treatment</th><th>Details</th></tr></thead>
+  <tbody>
+    <tr><td>Lactulose ⭐ (mainstay)</td><td>Non-absorbable disaccharide → colonic acidification → catharsis → eliminate nitrogenous products. Goal: 2–3 soft stools/day</td></tr>
+    <tr><td>Rifaximin ⭐ (main antibiotic Tx)</td><td>550mg BID; non-absorbable luminal antibiotic; decreases ammonia-producing gut bacteria; few side effects</td></tr>
+    <tr><td>Manage precipitating factors</td><td>Hydration, correct electrolytes, treat infection</td></tr>
+    <tr><td>Avoid protein restriction</td><td>Discouraged — worsens malnutrition</td></tr>
+    <tr><td>Zinc supplementation</td><td>Sometimes helpful in ammonia metabolism</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="hy-box red" style="margin-top:8px">
+  <strong>Hepatic Encephalopathy in Acute Liver Failure:</strong> Rapidly developing HE = required for diagnosis of FULMINANT HEPATIC FAILURE. Associated with brain edema + cerebral herniation risk. Treatment: Mannitol + limit IV fluids. Brain edema is NOT typical in CHRONIC liver cirrhosis.
+</div>
+
+<div class="hy-box yellow" style="margin-top:8px">
+  <strong>Hepatic Hydrothorax:</strong> Fluid leaks through RIGHT diaphragm (thinner due to liver dome) → RIGHT pleural effusion. LEFT-sided effusion in cirrhosis → suspect INFECTION (pneumonia).
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ================================================ -->
+<!-- MCQ -->
+<!-- ================================================ -->
+<div id="mcq">
+<div class="section-header">
+  <div class="section-number" style="background:#333">6</div>
+  <h2>Practice MCQ</h2>
+</div>
+
+<!-- Q1 -->
+<div class="mcq-card">
+  <div class="mcq-q">1. A 45-year-old man presents with progressive dysphagia initially to solids, now to both solids and liquids, with regurgitation of undigested food and chest pain. Manometry shows absent peristalsis and failure of LES relaxation. What is the diagnosis?</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Diffuse Esophageal Spasm</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">B. Achalasia</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">C. Scleroderma</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. Schatzki's ring</label>
+  <div class="mcq-explain">Achalasia = ABSENT peristalsis + FAILED LES relaxation. DES = disordered contractions with NORMAL LES. Scleroderma = absent contractility + SEVERE WEAK LES. Schatzki's ring = intermittent solid food dysphagia only.</div>
+</div>
+
+<!-- Q2 -->
+<div class="mcq-card">
+  <div class="mcq-q">2. A patient receives cisplatin for ovarian cancer. 3 days later, she develops persistent nausea and vomiting despite receiving ondansetron at the time of infusion. The MOST appropriate antiemetic to add is:</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Metoclopramide</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">B. Dimenhydrinate</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">C. Aprepitant</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. Scopolamine</label>
+  <div class="mcq-explain">Cisplatin: ACUTE = 5-HT3 pathway (ondansetron). DELAYED (days 2–5) = NK1 pathway → use Aprepitant (NK1 antagonist). Scopolamine/dimenhydrinate = motion sickness/vestibular.</div>
+</div>
+
+<!-- Q3 -->
+<div class="mcq-card">
+  <div class="mcq-q">3. A 62-year-old with cirrhosis presents with ascites and mental status changes. Paracentesis shows ANC of 450 cells/mm³. What is the treatment?</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Lactulose only</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">B. 3rd generation cephalosporin (e.g., ceftriaxone)</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">C. Metronidazole</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. Furosemide + spironolactone</label>
+  <div class="mcq-explain">SBP diagnosis: ANC ≥250 cells/mm³. Treatment = 3rd gen cephalosporin. SBP is the most common precipitant of HE in cirrhosis with ascites → always perform diagnostic paracentesis in new-onset HE.</div>
+</div>
+
+<!-- Q4 -->
+<div class="mcq-card">
+  <div class="mcq-q">4. A 55-year-old woman has months of pruritus, fatigue, and jaundice. Labs show markedly elevated ALP with mildly elevated ALT/AST. Ultrasound shows NO biliary dilation. AMA is positive. Most likely diagnosis?</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Primary Sclerosing Cholangitis</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">B. Choledocholithiasis</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">C. Primary Biliary Cholangitis</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. Pancreatic head malignancy</label>
+  <div class="mcq-explain">PBC: middle-aged women + AMA+ (95%) + intrahepatic cholestasis (no ductal dilation) + pruritus. PSC: IBD association + segmental strictures on MRCP/ERCP + larger ducts affected. Choledocholithiasis = dilated ducts. Pancreatic head = painless jaundice + dilated ducts.</div>
+</div>
+
+<!-- Q5 -->
+<div class="mcq-card">
+  <div class="mcq-q">5. A 70-year-old man presents with painless, sudden-onset massive hematochezia. He is hemodynamically stable. Colonoscopy identifies a colonic diverticulum with active bleeding. First intervention?</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Segmental surgical resection immediately</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">B. Endoscopic clipping at colonoscopy</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">C. Transcatheter embolization</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. Angiography</label>
+  <div class="mcq-explain">Diverticular bleeding: colonoscopy with clipping is first-line endoscopic therapy. If colonoscopy fails → transcatheter arterial embolization. If still fails/refractory → segmental surgical resection. Spontaneous cessation in 80–90%.</div>
+</div>
+
+<!-- Q6 -->
+<div class="mcq-card">
+  <div class="mcq-q">6. A 35-year-old returns from India with 3 days of watery, large-volume diarrhea that persists during fasting. No fever. Stool osmolarity is normal with no osmotic gap. Most likely mechanism?</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Osmotic diarrhea from carbohydrate malabsorption</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">B. Secretory diarrhea</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">C. Inflammatory diarrhea</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. Steatorrheal diarrhea</label>
+  <div class="mcq-explain">Secretory diarrhea: watery, large-volume, PAINLESS, PERSISTS WITH FASTING, normal stool osmolarity (no osmotic gap). ETEC (traveler's diarrhea) causes secretory diarrhea. Osmotic diarrhea CEASES with fasting. Inflammatory → blood, leukocytes. Steatorrheal → greasy, weight loss.</div>
+</div>
+
+<!-- Q7 -->
+<div class="mcq-card">
+  <div class="mcq-q">7. A patient with Forrest IIb ulcer undergoes endoscopy. The correct management is:</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Discharge with oral PPI only</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">B. Consider endoscopic therapy + intensive PPI</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">C. No endoscopic therapy needed</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. Surgery immediately</label>
+  <div class="mcq-explain">Forrest IIb = adherent clot (20–30% rebleed). Endoscopic therapy MAY be considered. Forrest III (clean base) = discharge after endoscopy. Forrest IIc (flat spot) = once-daily PPI, no endoscopic therapy. Ia, IIa = definite endoscopic therapy.</div>
+</div>
+
+<!-- Q8 -->
+<div class="mcq-card">
+  <div class="mcq-q">8. A 30-year-old woman reports chronic constipation. DRE shows paradoxical ANTERIOR movement of puborectalis during straining and perineal descent of 1.0 cm. Balloon expulsion test: cannot expel balloon. What is the diagnosis?</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Slow transit constipation</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">B. Hirschsprung's disease</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">C. Pelvic floor dysfunction (anismus)</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. IBS-C</label>
+  <div class="mcq-explain">Pelvic floor dysfunction: paradoxical ANTERIOR puborectalis movement + perineal descent ≤1.5cm + failed balloon expulsion. Treatment: biofeedback (70–80% success). Hirschsprung's = absent rectoanal inhibitory reflex on manometry.</div>
+</div>
+
+<!-- Q9 -->
+<div class="mcq-card">
+  <div class="mcq-q">9. A 58-year-old man with alcoholic cirrhosis presents with confusion and asterixis. Serum ammonia is elevated. What is the MOST IMPORTANT next diagnostic step?</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Serial serum ammonia levels</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">B. EEG</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">C. Diagnostic paracentesis</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. Head CT scan</label>
+  <div class="mcq-explain">In cirrhotic patient with ascites + new HE → MANDATORY diagnostic paracentesis to rule out SBP (most lethal precipitating factor). Ammonia doesn't correlate with severity. EEG and CT not first-line. Lactulose should be started, but paracentesis is the critical step.</div>
+</div>
+
+<!-- Q10 -->
+<div class="mcq-card">
+  <div class="mcq-q">10. Serum albumin = 3.2 g/dL; Ascitic albumin = 1.8 g/dL; Ascitic protein = 0.7 g/dL; ANC = 180 cells/mm³. What is the SAAG and interpretation?</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">A. SAAG = 1.4 g/dL → portal hypertension-related ascites; low protein suggests cirrhosis with SBP risk</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">B. SAAG = 1.4 g/dL → malignant ascites</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">C. SAAG = 0.4 g/dL → tuberculous peritonitis</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. ANC ≥250 → SBP confirmed</label>
+  <div class="mcq-explain">SAAG = 3.2 - 1.8 = 1.4 g/dL ≥1.1 → portal hypertension. Ascitic protein &lt;1 g/dL → cirrhosis + ↑ SBP risk. ANC 180 &lt;250 → SBP NOT confirmed (would need ≥250). The pattern (SAAG ≥1.1 + low protein) = decompensated cirrhosis.</div>
+</div>
+
+<!-- Q11 -->
+<div class="mcq-card">
+  <div class="mcq-q">11. A 72-year-old woman presents with painless jaundice, weight loss, and new-onset diabetes. She has no stigmata of chronic liver disease. Labs show predominantly elevated ALP with mild ALT/AST elevation. Most likely diagnosis?</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Decompensated cirrhosis</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">B. Choledocholithiasis</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">C. Hepatocellular carcinoma</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">D. Pancreatic head malignancy</label>
+  <div class="mcq-explain">Classic triad: age &gt;40 + painless progressive jaundice + weight loss = pancreatic head malignancy until proven otherwise. New-onset DM is a known association. Cholestatic pattern (ALP out of proportion). No stigmata of chronic liver disease rules out cirrhosis/HCC. Choledocholithiasis = painful (biliary colic).</div>
+</div>
+
+<!-- Q12 -->
+<div class="mcq-card">
+  <div class="mcq-q">12. Mainstay treatment for hepatic encephalopathy regardless of cause:</div>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">A. Furosemide</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'correct')">B. Lactulose</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">C. Rifaximin alone</label>
+  <label class="mcq-opt" onclick="checkAnswer(this,'wrong')">D. Protein restriction</label>
+  <div class="mcq-explain">Lactulose (non-absorbable disaccharide) = mainstay/first-line regardless of cause. Goal: 2–3 soft stools/day. Rifaximin is adjunct (for patients who tolerate lactulose poorly). Protein restriction is DISCOURAGED (worsens malnutrition). Furosemide = for ascites.</div>
+</div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ================================================ -->
+<!-- BUZZWORDS -->
+<!-- ================================================ -->
+<div id="buzzwords">
+<div class="section-header">
+  <div class="section-number" style="background:#555">7</div>
+  <h2>Buzzword Summary</h2>
+</div>
+<div class="buzz-wrap">
+  <div class="buzz-item"><span class="buzz-term">Killian's dehiscence</span>Weak area where Zenker's diverticulum forms; between thyropharyngeus and cricopharyngeus</div>
+  <div class="buzz-item"><span class="buzz-term">Succussion splash</span>Gastroparesis or pyloric obstruction</div>
+  <div class="buzz-item"><span class="buzz-term">Carotenoderma</span>Yellow skin from carotene-rich foods; SCLERAE SPARED (unlike jaundice)</div>
+  <div class="buzz-item"><span class="buzz-term">Hepatofugal flow</span>Blood flow AWAY from liver; seen in portal HTN → portosystemic shunting</div>
+  <div class="buzz-item"><span class="buzz-term">Forrest Ia</span>Spurting ulcer; highest rebleed risk 60–100%; MUST have endoscopic therapy</div>
+  <div class="buzz-item"><span class="buzz-term">Forrest III / Clean base</span>Near-zero rebleed risk; discharge after endoscopy</div>
+  <div class="buzz-item"><span class="buzz-term">Ascites + ANC ≥250</span>SBP diagnosis; NOT by culture; treat with 3rd-gen cephalosporin</div>
+  <div class="buzz-item"><span class="buzz-term">SAAG ≥1.1</span>Portal hypertension-related ascites</div>
+  <div class="buzz-item"><span class="buzz-term">SAAG &lt;1.1</span>Non-portal HTN (TB peritonitis, carcinomatosis, nephrotic)</div>
+  <div class="buzz-item"><span class="buzz-term">Asterixis ("liver flap")</span>HE Grade 2; have patient extend arms + dorsiflex wrist; sudden movement = positive</div>
+  <div class="buzz-item"><span class="buzz-term">AMA positive</span>Primary Biliary Cholangitis (95% sensitivity); middle-aged women; intrahepatic</div>
+  <div class="buzz-item"><span class="buzz-term">PSC + IBD (75%)</span>Primary Sclerosing Cholangitis; pathognomonic beading on MRCP/ERCP; larger ducts</div>
+  <div class="buzz-item"><span class="buzz-term">AST:ALT = 2:1; AST &lt;300</span>Alcoholic hepatitis; ALT &lt; AST (opposite of viral hepatitis)</div>
+  <div class="buzz-item"><span class="buzz-term">Viral hepatitis / toxin</span>Aminotransferases &gt;500; ALT ≥ AST</div>
+  <div class="buzz-item"><span class="buzz-term">Rifaximin</span>Non-absorbable luminal antibiotic; hepatic encephalopathy + uncomplicated traveler's diarrhea prophylaxis; NOT for systemic infections</div>
+  <div class="buzz-item"><span class="buzz-term">Lactulose goal</span>2–3 soft stools per day; mainstay of HE treatment</div>
+  <div class="buzz-item"><span class="buzz-term">Restrictive transfusion</span>Transfuse when Hgb &lt;7 g/dL in GIB; in varices → careful (↑ portal pressure)</div>
+  <div class="buzz-item"><span class="buzz-term">Heyde's syndrome</span>Bleeding vascular ectasias + aortic stenosis → treat with aortic valve replacement</div>
+  <div class="buzz-item"><span class="buzz-term">Toxic megacolon</span>Most serious complication of prolonged antimotility agent use (loperamide); also surgical indication for severe constipation</div>
+  <div class="buzz-item"><span class="buzz-term">Brainerd diarrhea</span>Abrupt onset, persists ≥4 weeks, up to 3 years; distal small intestine / proximal colon; usually infectious</div>
+  <div class="buzz-item"><span class="buzz-term">HVPG thresholds</span>&gt;10 = varices develop; &gt;12 = bleed; &gt;20 = high mortality + rebleed risk</div>
+  <div class="buzz-item"><span class="buzz-term">Mallory-Weiss</span>Vomiting/retching → hematemesis (alcoholics); gastric side of EGJ; stops spontaneously 80–90%</div>
+  <div class="buzz-item"><span class="buzz-term">ERCP (gold standard)</span>Choledocholithiasis identification + therapeutic (stone removal, stents)</div>
+  <div class="buzz-item"><span class="buzz-term">Right pleural effusion</span>Hepatic hydrothorax (cirrhosis); right diaphragm thinner due to liver dome</div>
+  <div class="buzz-item"><span class="buzz-term">Gilbert's syndrome</span>10–35% ↓ UGT1A1; mild, lifestyle-triggered jaundice; most common inherited indirect hyperbilirubinemia</div>
+  <div class="buzz-item"><span class="buzz-term">Crigler-Najjar Type 1</span>Complete absence of UDPGT → severe jaundice → kernicterus → death in infancy</div>
+  <div class="buzz-item"><span class="buzz-term">Dubin-Johnson / Rotor</span>Asymptomatic direct hyperbilirubinemia; rare inherited conditions</div>
+  <div class="buzz-item"><span class="buzz-term">Scleral icterus threshold</span>Serum bilirubin ≥3 mg/dL; earliest sign of jaundice</div>
+  <div class="buzz-item"><span class="buzz-term">VIPoma (pancreatic cholera)</span>Massive watery diarrhea &gt;3L/day + hypokalemia + achlorhydria (WDHA syndrome)</div>
+  <div class="buzz-item"><span class="buzz-term">Meckel's diverticulum</span>Children; painless melena; Tc-99m scan shows ectopic gastric mucosa in ileum</div>
+  <div class="buzz-item"><span class="buzz-term">C. difficile diagnosis</span>Stool antigen test; negative → antibiotic-associated diarrhea; positive → C. difficile infection</div>
+  <div class="buzz-item"><span class="buzz-term">Biofeedback training</span>70–80% success rate for pelvic floor dysfunction (anismus)</div>
+  <div class="buzz-item"><span class="buzz-term">Balloon expulsion test</span>Cannot expel balloon with &lt;200g = pelvic floor dysfunction</div>
+  <div class="buzz-item"><span class="buzz-term">Achalasia vs DES</span>Achalasia: absent peristalsis + FAILED LES relaxation. DES: disordered contractions + NORMAL LES</div>
+</div>
+</div>
+
+</div><!-- end container -->
+
+<button id="scrolltop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function checkAnswer(el, type) {
+  const parent = el.closest('.mcq-card');
+  if (parent.dataset.answered) return;
+  parent.dataset.answered = true;
+  const opts = parent.querySelectorAll('.mcq-opt');
+  opts.forEach(o => {
+    if (o === el) o.classList.add(type);
+    if (type === 'wrong' && o.dataset.correct) o.classList.add('correct');
+  });
+  // Mark the correct answer if wrong was chosen
+  if (type === 'wrong') {
+    opts.forEach(o => {
+      if (!o.classList.contains('wrong') && !o.classList.contains('correct')) {
+        // do nothing
+      }
+    });
+  }
+  const explain = parent.querySelector('.mcq-explain');
+  if (explain) explain.classList.add('show');
+}
+
+// Mark correct options for auto-reveal on wrong pick
+document.querySelectorAll('.mcq-card').forEach(card => {
+  card.querySelectorAll('.mcq-opt').forEach(opt => {
+    if (opt.getAttribute('onclick') && opt.getAttribute('onclick').includes("'correct'")) {
+      opt.dataset.correct = true;
+    }
+  });
+});
+
+// Modified checkAnswer to reveal correct on wrong
+window.checkAnswer = function(el, type) {
+  const parent = el.closest('.mcq-card');
+  if (parent.dataset.answered) return;
+  parent.dataset.answered = true;
+  el.classList.add(type);
+  if (type === 'wrong') {
+    parent.querySelectorAll('.mcq-opt').forEach(o => {
+      if (o.dataset.correct) o.classList.add('correct');
+    });
+  }
+  const explain = parent.querySelector('.mcq-explain');
+  if (explain) explain.classList.add('show');
+};
+
+// Scroll top button
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrolltop');
+  btn.classList.toggle('show', window.scrollY > 400);
+});
+</script>
+</body>
+</html>

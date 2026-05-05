@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine 1 — High-Yield Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf8f3;
+    --warm-white: #fff9f0;
+    --sage: #6b8f71;
+    --sage-light: #e8f0e9;
+    --teal: #3d7a7a;
+    --teal-light: #e0f0f0;
+    --amber: #c8842a;
+    --amber-light: #fef3e2;
+    --rose: #b5546a;
+    --rose-light: #fceef2;
+    --navy: #2c3e6b;
+    --navy-light: #eef1f8;
+    --lavender: #7c6fa0;
+    --lavender-light: #f0edf7;
+    --text: #2a2420;
+    --text-muted: #6b5f58;
+    --border: #e0d8ce;
+    --shadow: 0 2px 16px rgba(44,36,32,0.07);
+    --shadow-lg: 0 4px 32px rgba(44,36,32,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 14.5px;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, #2c3e6b 0%, #3d7a7a 50%, #6b8f71 100%);
+    color: white;
+    padding: 36px 40px 28px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(44,36,32,0.2);
+  }
+  .site-header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+  }
+  .site-header p { opacity: 0.82; font-size: 0.87rem; font-weight: 300; margin-bottom: 16px; }
+
+  /* TABS */
+  .tab-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.3); }
+  .tab-btn.active { background: white; color: var(--navy); }
+
+  /* MAIN */
+  .main { padding: 28px 40px 60px; max-width: 1400px; margin: 0 auto; }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-header {
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .section-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .section-header p { color: var(--text-muted); font-size: 0.9rem; }
+
+  /* CARDS GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; margin-bottom: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 24px; }
+
+  .card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card h4 { font-size: 0.88rem; font-weight: 600; margin: 10px 0 6px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .card-sage { border-top: 3px solid var(--sage); }
+  .card-sage h3 { color: var(--sage); }
+  .card-teal { border-top: 3px solid var(--teal); }
+  .card-teal h3 { color: var(--teal); }
+  .card-amber { border-top: 3px solid var(--amber); }
+  .card-amber h3 { color: var(--amber); }
+  .card-rose { border-top: 3px solid var(--rose); }
+  .card-rose h3 { color: var(--rose); }
+  .card-navy { border-top: 3px solid var(--navy); }
+  .card-navy h3 { color: var(--navy); }
+  .card-lavender { border-top: 3px solid var(--lavender); }
+  .card-lavender h3 { color: var(--lavender); }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin-bottom: 24px; border-radius: 12px; box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; background: white; font-size: 0.88rem; }
+  th {
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 2px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid #f0ece5; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--warm-white); }
+
+  .th-sage { background: var(--sage-light); color: var(--sage); }
+  .th-teal { background: var(--teal-light); color: var(--teal); }
+  .th-amber { background: var(--amber-light); color: var(--amber); }
+  .th-rose { background: var(--rose-light); color: var(--rose); }
+  .th-navy { background: var(--navy-light); color: var(--navy); }
+  .th-lavender { background: var(--lavender-light); color: var(--lavender); }
+
+  /* BADGE */
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-up { background: #e8f5e9; color: #2e7d32; }
+  .badge-down { background: #fce4ec; color: #b5546a; }
+  .badge-normal { background: #e3f2fd; color: #1565c0; }
+  .badge-warn { background: var(--amber-light); color: var(--amber); }
+  .badge-hl { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+
+  /* ALERT BOXES */
+  .alert {
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .alert-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-sage { background: var(--sage-light); border-left: 4px solid var(--sage); }
+  .alert-amber { background: var(--amber-light); border-left: 4px solid var(--amber); }
+  .alert-rose { background: var(--rose-light); border-left: 4px solid var(--rose); }
+  .alert-teal { background: var(--teal-light); border-left: 4px solid var(--teal); }
+  .alert-navy { background: var(--navy-light); border-left: 4px solid var(--navy); }
+
+  /* FLOWCHART */
+  .flow-wrap {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+    overflow-x: auto;
+  }
+  .flow-wrap h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+    color: var(--navy);
+  }
+  .flow { display: flex; align-items: flex-start; gap: 0; flex-wrap: wrap; justify-content: center; }
+  .flow-node {
+    background: var(--navy-light);
+    border: 2px solid var(--navy);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--navy);
+    min-width: 110px;
+  }
+  .flow-node.diamond {
+    background: var(--amber-light);
+    border-color: var(--amber);
+    color: var(--amber);
+    clip-path: none;
+    border-radius: 6px;
+    font-style: italic;
+  }
+  .flow-node.terminal { background: #e8f5e9; border-color: var(--sage); color: var(--sage); }
+  .flow-node.action { background: var(--teal-light); border-color: var(--teal); color: var(--teal); }
+  .flow-arrow { font-size: 1.3rem; color: var(--text-muted); padding: 0 6px; align-self: center; }
+  .flow-label { font-size: 0.72rem; color: var(--text-muted); text-align: center; display: block; }
+  .flow-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .flow-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 8px; }
+  .flow-branch { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+  .flow-branch-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+
+  /* LIST STYLES */
+  ul.hl { list-style: none; padding: 0; }
+  ul.hl li { padding: 4px 0 4px 18px; position: relative; font-size: 0.88rem; }
+  ul.hl li::before { content: '→'; position: absolute; left: 0; color: var(--sage); font-weight: 700; }
+  ul.hl li.warn::before { color: var(--rose); content: '⚠'; }
+  ul.hl li.star::before { color: var(--amber); content: '★'; }
+
+  /* SECTION LABEL */
+  .sec-label {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    margin: 28px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* MCQ STYLES */
+  .mcq-card {
+    background: white;
+    border-radius: 14px;
+    padding: 22px 26px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .mcq-q { font-weight: 600; margin-bottom: 14px; font-size: 0.92rem; line-height: 1.5; }
+  .mcq-num { color: var(--teal); font-family: 'Fraunces', serif; font-size: 1.1rem; margin-right: 8px; }
+  .mcq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .mcq-opt {
+    padding: 9px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.15s;
+    background: var(--cream);
+    position: relative;
+  }
+  .mcq-opt:hover { border-color: var(--teal); background: var(--teal-light); }
+  .mcq-opt.correct { background: #e8f5e9; border-color: var(--sage); color: #2e7d32; font-weight: 600; }
+  .mcq-opt.wrong { background: #fce4ec; border-color: var(--rose); color: var(--rose); }
+  .mcq-opt.reveal-correct { background: #e8f5e9; border-color: var(--sage); }
+  .mcq-explain { 
+    display: none; 
+    background: var(--navy-light); 
+    border-radius: 8px; 
+    padding: 12px 16px; 
+    font-size: 0.84rem;
+    border-left: 3px solid var(--navy);
+    line-height: 1.6;
+  }
+  .mcq-explain.show { display: block; }
+  .mcq-explain strong { color: var(--navy); }
+
+  /* BUZZWORDS */
+  .buzz-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .buzz-item {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 0.84rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .buzz-item .buzz-key { font-weight: 700; color: var(--rose); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+  .buzz-item .buzz-val { color: var(--text-muted); }
+
+  /* MINI STAT BOX */
+  .stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .stat-box {
+    flex: 1;
+    min-width: 130px;
+    background: white;
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .stat-box .stat-val { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; }
+  .stat-box .stat-lbl { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+  .stat-box.s-teal .stat-val { color: var(--teal); }
+  .stat-box.s-amber .stat-val { color: var(--amber); }
+  .stat-box.s-rose .stat-val { color: var(--rose); }
+  .stat-box.s-sage .stat-val { color: var(--sage); }
+  .stat-box.s-navy .stat-val { color: var(--navy); }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+    .main { padding: 20px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .mcq-opts { grid-template-columns: 1fr; }
+  }
+
+  /* COLLAPSIBLE */
+  .collapsible-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    color: var(--teal);
+    font-weight: 600;
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .collapsible-content { display: none; margin-top: 10px; }
+  .collapsible-content.open { display: block; }
+
+  /* HIGHLIGHT */
+  .hl-text { background: #fff8e1; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
+  .hl-red { background: #fce4ec; padding: 1px 5px; border-radius: 4px; }
+  .hl-green { background: #e8f5e9; padding: 1px 5px; border-radius: 4px; }
+  .hl-blue { background: #e3f2fd; padding: 1px 5px; border-radius: 4px; }
+
+  /* DRUG TABLE */
+  .drug-tag {
+    display: inline-block;
+    background: var(--rose-light);
+    color: var(--rose);
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin: 1px;
+  }
+
+  small { font-size: 0.8rem; color: var(--text-muted); }
+  strong { font-weight: 600; }
+  em { font-style: italic; color: var(--text-muted); }
+
+  .two-col { columns: 2; column-gap: 20px; }
+  @media(max-width:700px) { .two-col { columns: 1; } }
+
+  .tag { display:inline-block; padding:2px 8px; border-radius:20px; font-size:0.75rem; font-weight:600; margin:1px; }
+  .tag-g { background:#e8f5e9; color:#2e7d32; }
+  .tag-r { background:#fce4ec; color:#c62828; }
+  .tag-b { background:#e3f2fd; color:#1565c0; }
+  .tag-y { background:#fffde7; color:#f57f17; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Medicine 1 — High-Yield Reviewer</h1>
+  <p>Nutrition · Endocrine Approach · Obesity · Hyper/Hypoglycemia · Thyroid · MCQ Review</p>
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showTab('nutrition101')">🥦 Nutrition 101</button>
+    <button class="tab-btn" onclick="showTab('nutsupport')">🍼 Nutrition Support</button>
+    <button class="tab-btn" onclick="showTab('endocrine')">🔬 Endocrine Approach</button>
+    <button class="tab-btn" onclick="showTab('obesity')">⚖️ Obesity</button>
+    <button class="tab-btn" onclick="showTab('glucose')">🩸 Hyper/Hypoglycemia</button>
+    <button class="tab-btn" onclick="showTab('thyroid')">🦋 Thyroid</button>
+    <button class="tab-btn" onclick="showTab('mcq')">📝 MCQ Review</button>
+    <button class="tab-btn" onclick="showTab('buzzwords')">⚡ Buzzwords</button>
+  </div>
+</header>
+
+<div class="main">
+
+<!-- ═══════════════════════════════════════════════════════ NUTRITION 101 -->
+<div class="section active" id="nutrition101">
+  <div class="section-header">
+    <h2>🥦 Nutrition 101</h2>
+    <p>Macronutrients · Vitamins · Minerals · Dietary Reference Intakes</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box s-amber"><div class="stat-val">4</div><div class="stat-lbl">kcal/g — Carbs & Protein</div></div>
+    <div class="stat-box s-rose"><div class="stat-val">9</div><div class="stat-lbl">kcal/g — Fat</div></div>
+    <div class="stat-box s-teal"><div class="stat-val">60–70%</div><div class="stat-lbl">TEE = Resting Energy (REE)</div></div>
+    <div class="stat-box s-sage"><div class="stat-val">10%</div><div class="stat-lbl">Thermic Effect of Food (TEF)</div></div>
+    <div class="stat-box s-navy"><div class="stat-val">100g</div><div class="stat-lbl">Glucose/day needed by brain</div></div>
+  </div>
+
+  <div class="alert alert-amber">
+    <span class="alert-icon">⚡</span>
+    <div><strong>AMDR (Acceptable Macronutrient Distribution Range):</strong> Carbohydrates 44–55% · Protein 10–14% · Fat &lt;30%. Philippine women need ~1600–1900 kcal/day; men ~2000–2500 kcal/day. Overweight: −500 kcal; Underweight: +300–500 kcal.</div>
+  </div>
+
+  <div class="sec-label">Fat-Soluble Vitamins (A, D, E, K) — Stored in body fat</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-amber">
+        <th>Vitamin</th><th>Key Function</th><th>Deficiency Disease / Signs</th><th>Toxicity</th><th>Notes / Sources</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>A (Retinol)</strong></td><td>Vision (retinal photoreceptors), epithelial maintenance</td><td>Night blindness, Xerophthalmia (dry eyes/corneal ulceration)</td><td>Hepatotoxicity, <span class="hl-red">Teratogenic</span></td><td>Retinol→Retinal→Retinoic acid. Liver, eggs, carrots, leafy greens</td></tr>
+        <tr><td><strong>D (Calciferol)</strong></td><td>Ca²⁺ & phosphate balance, bone metabolism</td><td>Rickets (children), Osteomalacia (adults)</td><td>Hypercalcemia</td><td>Skin synthesis via UV; sunscreen ↓ synthesis. 7-dehydrocholesterol→25(OH)D→1,25(OH)₂D (active)</td></tr>
+        <tr><td><strong>E (Tocopherol)</strong></td><td>Antioxidant — membrane protection</td><td>Rare: Peripheral neuropathy, Hemolysis</td><td>Impairs Vit K → <span class="hl-red">Bleeding risk</span></td><td>Nuts, seeds, oils</td></tr>
+        <tr><td><strong>K</strong></td><td>γ-carboxylation of clotting factors II, VII, IX, X + Protein C & S</td><td><span class="hl-red">Bleeding (↑PT)</span></td><td>Hemolysis</td><td>Leafy greens, gut bacteria. Warfarin antagonizes Vit K</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Water-Soluble Vitamins — B Complex + C</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-teal">
+        <th>Vitamin</th><th>Key Function</th><th>Classic Deficiency</th><th>Key Signs/Buzzwords</th><th>Special Notes</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>B1 Thiamine</strong></td><td>Pyruvate dehydrogenase, TCA, pentose phosphate</td><td><span class="hl-text">Beriberi</span> (wet = cardiac; dry = neuro); <span class="hl-text">Wernicke-Korsakoff</span></td><td>Wet: HF, edema | Dry: Neuropathy | WK: Ataxia + Ophthalmoplegia + Confusion</td><td>Common in alcoholism, critical illness with poor intake</td></tr>
+        <tr><td><strong>B2 Riboflavin</strong></td><td>FAD/FMN → redox reactions</td><td><span class="hl-text">Ariboflavinosis</span></td><td>Cheilosis, Angular stomatitis, <span class="hl-text">Magenta/glossy tongue</span>, Seborrheic dermatitis</td><td>Dairy, eggs, lean meats</td></tr>
+        <tr><td><strong>B3 Niacin</strong></td><td>NAD+/NADP+ coenzyme; derived from tryptophan</td><td><span class="hl-text">Pellagra — 3Ds + D</span></td><td>Dermatitis (sun-exposed), Diarrhea, Dementia, <span class="hl-red">Death</span></td><td>Excess: Flushing, hepatotoxicity. Used to ↓ cholesterol</td></tr>
+        <tr><td><strong>B5 Pantothenic Acid</strong></td><td>Coenzyme A (fatty acid metabolism)</td><td>Rare — "Burning feet syndrome"</td><td>Paresthesia, fatigue, irritability</td><td>Widespread in foods</td></tr>
+        <tr><td><strong>B6 Pyridoxine</strong></td><td>Transamination, decarboxylation; neurotransmitter synthesis</td><td>Peripheral neuropathy, Seizures, Microcytic anemia</td><td>Common with <span class="hl-text">isoniazid (INH)</span> therapy</td><td>Excess B6 → Sensory neuropathy (paradox). Give B6 with INH</td></tr>
+        <tr><td><strong>B7 Biotin</strong></td><td>Carboxylase cofactor — fatty acid synthesis, gluconeogenesis</td><td>Dermatitis, Alopecia, Conjunctivitis</td><td>Raw egg white ingestion (avidin binds biotin)</td><td>Eggs, nuts, soybeans</td></tr>
+        <tr><td><strong>B9 Folate</strong></td><td>One-carbon transfer; DNA/RNA synthesis, RBC formation</td><td><span class="hl-text">Megaloblastic anemia + Neural tube defects</span></td><td>NTDs in fetus (spina bifida)</td><td>⚠️ Folate can MASK B12 deficiency — fix neuro symptoms!</td></tr>
+        <tr><td><strong>B12 Cobalamin</strong></td><td>Myelin maintenance, DNA synthesis</td><td><span class="hl-text">Megaloblastic anemia + Subacute combined degeneration</span></td><td>Peripheral neuropathy, ↓ vibratory/position sense</td><td>Pernicious anemia (IF deficiency), vegans, gastric surgery, metformin users</td></tr>
+        <tr><td><strong>C (Ascorbic Acid)</strong></td><td>Collagen synthesis (hydroxylation Pro/Lys), antioxidant</td><td><span class="hl-text">Scurvy</span></td><td>Bleeding gums, perifollicular hemorrhage, poor wound healing</td><td>Excess → Oxalate kidney stones. Citrus fruits, peppers</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-rose">
+    <span class="alert-icon">⚠️</span>
+    <div><strong>CRITICAL:</strong> Never treat megaloblastic anemia with folate alone without ruling out B12 deficiency. Folate corrects the anemia but allows irreversible neurological damage from B12 deficiency to progress.</div>
+  </div>
+
+  <div class="sec-label">Key Minerals</div>
+  <div class="grid-3">
+    <div class="card card-teal">
+      <h3>🔩 Zinc</h3>
+      <ul class="hl">
+        <li>Enzyme cofactor: DNA synthesis, wound healing, taste</li>
+        <li star>Deficiency: Poor wound healing, taste changes, Acrodermatitis enterohepatica</li>
+        <li warn>Excess → Copper deficiency</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <h3>🟤 Copper</h3>
+      <ul class="hl">
+        <li>Cofactor for oxidases (ceruloplasmin, cytochrome oxidase)</li>
+        <li>Deficiency: Anemia, Neutropenia</li>
+        <li star>Excess → <strong>Wilson's disease</strong> (ATP7B mutation)</li>
+        <li warn>Kayser-Fleischer ring = pathognomonic for Wilson's</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <h3>🫀 Selenium</h3>
+      <ul class="hl">
+        <li>Antioxidant via glutathione peroxidase</li>
+        <li star>Deficiency → <strong>Keshan disease</strong> (cardiomyopathy)</li>
+        <li>Excess → Selenosis (hair/nail brittleness)</li>
+        <li>Sources: Brazil nuts, seafood</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Dietary Reference Intakes — Quick Reference</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-sage">
+        <th>Acronym</th><th>Full Name</th><th>Definition</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><strong>EAR</strong></td><td>Estimated Average Requirement</td><td>Meets needs of <em>50%</em> of population</td></tr>
+        <tr><td><strong>RDA</strong></td><td>Recommended Dietary Allowance</td><td>Meets needs of <em>97–98%</em> — the clinical standard</td></tr>
+        <tr><td><strong>AI</strong></td><td>Adequate Intake</td><td>Used when RDA data insufficient</td></tr>
+        <tr><td><strong>UL</strong></td><td>Tolerable Upper Limit</td><td>Maximum safe intake; above this = toxicity risk</td></tr>
+        <tr><td><strong>AMDR</strong></td><td>Acceptable Macronutrient Distribution Range</td><td>% of total energy from each macronutrient</td></tr>
+        <tr><td><strong>CDRR</strong></td><td>Chronic Disease Risk Reduction</td><td>Intake level that reduces chronic disease risk</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ NUTRITION SUPPORT -->
+<div class="section" id="nutsupport">
+  <div class="section-header">
+    <h2>🍼 Nutrition Support</h2>
+    <p>Enteral Nutrition · Parenteral Nutrition · GLIM Criteria · Algorithms</p>
+  </div>
+
+  <div class="alert alert-sage">
+    <span class="alert-icon">⭐</span>
+    <div><strong>Golden Rule:</strong> "If the gut works, USE IT." Enteral nutrition is always preferred over parenteral. Only switch to PN when the GI tract is non-functional or inaccessible.</div>
+  </div>
+
+  <div class="sec-label">GLIM Criteria for Malnutrition Diagnosis</div>
+  <div class="grid-2">
+    <div class="card card-navy">
+      <h3>📋 Phenotypic Criteria</h3>
+      <ul class="hl">
+        <li>Non-volitional weight loss</li>
+        <li>Low BMI</li>
+        <li>Reduced muscle mass</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <h3>🔬 Etiologic Criteria</h3>
+      <ul class="hl">
+        <li>Reduced food intake or assimilation</li>
+        <li>Disease burden / inflammation</li>
+      </ul>
+    </div>
+  </div>
+  <div class="alert alert-amber">
+    <span class="alert-icon">⚡</span>
+    <div><strong>Diagnosis requires: ≥1 Phenotypic + ≥1 Etiologic criterion</strong><br>
+    Moderate (Stage 1): 5–10% loss ≤6mo or 10–20% &gt;6mo | BMI &lt;20 (&lt;70yr) or &lt;22 (≥70yr) | Mild muscle loss<br>
+    Severe (Stage 2): &gt;10% loss ≤6mo or &gt;20% &gt;6mo | BMI &lt;18.5 (&lt;70yr) or &lt;20 (≥70yr) | Severe muscle loss</div>
+  </div>
+
+  <div class="sec-label">Feeding Algorithm</div>
+  <div class="flow-wrap">
+    <h3>🔄 EN vs. PN Decision Algorithm</h3>
+    <div class="flow-col" style="align-items:center;gap:10px;">
+      <div class="flow-node diamond" style="width:220px;">Can GIT be used?</div>
+      <div style="display:flex;gap:80px;align-items:flex-start;justify-content:center;">
+        <div class="flow-col">
+          <span class="flow-label">YES ✓</span>
+          <div class="flow-node action" style="width:200px;">Oral / Enteral Feeding</div>
+          <span class="flow-arrow">↓</span>
+          <div class="flow-node diamond" style="width:200px;">Oral intake adequate? (&lt;75%)</div>
+          <span class="flow-arrow">↓ No → Tube feeding</span>
+          <div style="display:flex;gap:20px;margin-top:6px;">
+            <div class="flow-col">
+              <div class="flow-node" style="width:140px;font-size:0.75rem;">Duration &lt;4 wks</div>
+              <div style="display:flex;gap:8px;margin-top:6px;">
+                <div class="flow-col"><span class="flow-label">Low aspiration</span><div class="flow-node terminal" style="width:80px;font-size:0.72rem;">NGT</div></div>
+                <div class="flow-col"><span class="flow-label">High aspiration</span><div class="flow-node terminal" style="width:100px;font-size:0.72rem;">Nasoduodenal / Nasojejunal</div></div>
+              </div>
+            </div>
+            <div class="flow-col">
+              <div class="flow-node" style="width:140px;font-size:0.75rem;">Duration &gt;4 wks</div>
+              <div style="display:flex;gap:8px;margin-top:6px;">
+                <div class="flow-col"><span class="flow-label">Low aspiration</span><div class="flow-node terminal" style="width:90px;font-size:0.72rem;">Gastrostomy</div></div>
+                <div class="flow-col"><span class="flow-label">High aspiration</span><div class="flow-node terminal" style="width:90px;font-size:0.72rem;">Jejunostomy</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flow-col">
+          <span class="flow-label">NO ✗</span>
+          <div class="flow-node diamond" style="width:180px;">Duration?</div>
+          <div style="display:flex;gap:20px;margin-top:6px;">
+            <div class="flow-col"><span class="flow-label">&lt;14 days</span><div class="flow-node terminal" style="width:130px;font-size:0.75rem;">Peripheral PN</div></div>
+            <div class="flow-col"><span class="flow-label">&gt;14 days</span><div class="flow-node terminal" style="width:130px;font-size:0.75rem;">Central PN</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-sage">
+      <h3>✅ EN Indications</h3>
+      <ul class="hl">
+        <li>Functional GI tract but unable to meet needs orally</li>
+        <li>Malnourished patients</li>
+        <li>Impaired swallowing (stroke, intubation, mechanical ventilation)</li>
+        <li>Increased metabolic demands (burns, trauma, critical illness)</li>
+        <li>Poor appetite from chronic conditions</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <h3>❌ EN Contraindications</h3>
+      <ul class="hl">
+        <li warn>Severe GI malabsorption</li>
+        <li warn>Paralytic ileus / Mechanical GI obstruction</li>
+        <li warn>Severe GI bleeding</li>
+        <li warn>Intractable vomiting/diarrhea refractory to meds</li>
+        <li warn>Severe short bowel syndrome (&lt;100 cm remaining)</li>
+        <li warn>Distal high-output fistula</li>
+        <li warn>No GIT access</li>
+        <li star>"If the gut is broken, DON'T PUT ANYTHING IN IT"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Enteral Formula Selection</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-teal"><th>Formula Type</th><th>When to Use</th><th>Key Feature</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Standard Polymeric</strong> <span class="badge badge-hl">First-line</span></td><td>Normal GI function, most patients</td><td>Intact nutrients — requires normal digestion</td></tr>
+        <tr><td><strong>Elemental / Semi-elemental</strong></td><td>Impaired GI function, malabsorption, Crohn's</td><td>Pre-digested peptides + free amino acids</td></tr>
+        <tr><td><strong>Disease-specific</strong></td><td>Organ dysfunction: renal, hepatic, diabetes</td><td>Modified macro/micro composition</td></tr>
+        <tr><td><strong>Modular</strong></td><td>Need to supplement ONE macronutrient</td><td>Single component (protein, CHO, or fat)</td></tr>
+        <tr><td><strong>Blenderized</strong></td><td>Cannot tolerate semi-synthetic; economic reasons</td><td>Real food — broader palatability</td></tr>
+        <tr><td><strong>Immune-enhanced</strong></td><td>Critically ill</td><td>Arginine, glutamine, omega-3, nucleotides</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Parenteral Nutrition (PN)</div>
+  <div class="grid-2">
+    <div class="card card-navy">
+      <h3>💉 Central PN vs. Peripheral PN</h3>
+      <div class="table-wrap" style="margin-bottom:0;box-shadow:none;">
+        <table>
+          <thead><tr class="th-navy"><th></th><th>Central PN</th><th>Peripheral PN</th></tr></thead>
+          <tbody>
+            <tr><td>Duration</td><td><span class="badge badge-hl">&gt;14 days</span></td><td>&lt;14 days</td></tr>
+            <tr><td>Osmolarity</td><td>High (can tolerate)</td><td>&lt;900 mosm/L</td></tr>
+            <tr><td>Dextrose</td><td>High %</td><td>5–12.5% only</td></tr>
+            <tr><td>Vein</td><td>Subclavian / IJ (large)</td><td>Peripheral (small)</td></tr>
+            <tr><td>Route</td><td>Subclavian / IJ</td><td>Peripheral vein</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card card-amber">
+      <h3>⚠️ Cautious Use of PN — Thresholds</h3>
+      <ul class="hl">
+        <li warn>Glucose &gt;200 mg/dL → Hyperglycemia</li>
+        <li warn>BUN &gt;80 mg/dL → Azotemia</li>
+        <li warn>Na &gt;150 → Hypernatremia | Na &lt;130 → Hyponatremia</li>
+        <li warn>K &lt;3 mEq/L → Hypokalemia</li>
+        <li warn>Mg &lt;1.2 mEq/L → Hypomagnesemia</li>
+        <li warn>P &lt;2 mg/dL → Hypophosphatemia</li>
+        <li star>Refeeding syndrome = ↓K⁺ + ↓PO₄ + ↓Mg²⁺</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">PN Complications Summary</div>
+  <div class="grid-3">
+    <div class="card card-rose">
+      <h3>🦠 Catheter-Related</h3>
+      <ul class="hl">
+        <li star>Infection = most common cause of nosocomial bloodstream infections; 12–25% mortality</li>
+        <li star>Occlusion = most common NON-infectious complication; 50% of CVCs</li>
+      </ul>
+    </div>
+    <div class="card card-teal">
+      <h3>🍬 Macronutrient-Related</h3>
+      <ul class="hl">
+        <li warn>Hyperglycemia (most common) → from dextrose load</li>
+        <li warn>Hypoglycemia → abrupt PN stop; give 5–10% dextrose for 1 hr after</li>
+        <li>Hypertriglyceridemia → rapid lipid infusion</li>
+        <li>Azotemia → excess protein</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <h3>🫀 Hepatobiliary (Long-term)</h3>
+      <ul class="hl">
+        <li>PN-associated liver disease (PALD)</li>
+        <li>Steatosis (hepatic fat)</li>
+        <li>Cholestasis (↓ bile flow)</li>
+        <li>Gallbladder sludge/stones</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert alert-teal">
+    <span class="alert-icon">📊</span>
+    <div><strong>PN Monitoring Key Parameters (Daily in critically ill):</strong> Electrolytes + BUN + Creatinine | Chemistry screen (Ca, Mg, P, Na, K) | Capillary blood glucose | Weight + I&amp;O | Serum triglycerides weekly | CBC + PT/PTT weekly</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ ENDOCRINE APPROACH -->
+<div class="section" id="endocrine">
+  <div class="section-header">
+    <h2>🔬 Approach to the Patient with Endocrine Disorder</h2>
+    <p>Pathophysiologic Triad · Hormone Classes · Feedback · Diagnostic Approach</p>
+  </div>
+
+  <div class="sec-label">The Endocrine Axis — Hierarchical System</div>
+  <div class="flow-wrap">
+    <h3>🏛️ Hypothalamic-Pituitary-End Organ Axis</h3>
+    <div class="flow-row" style="justify-content:center;gap:0;">
+      <div class="flow-col">
+        <div class="flow-node" style="width:220px;background:#eef1f8;border-color:var(--navy);">
+          <strong>Hypothalamus</strong><br><small>TRH, CRH, GnRH, Somatostatin</small>
+        </div>
+        <div class="flow-arrow">↓ releasing hormones</div>
+        <div class="flow-node" style="width:220px;background:var(--sage-light);border-color:var(--sage);">
+          <strong>Anterior Pituitary</strong><br><small>TSH, ACTH, FSH/LH, GH, PRL</small>
+        </div>
+        <div class="flow-arrow">↓ tropic hormones</div>
+        <div class="flow-node terminal" style="width:220px;">
+          <strong>End Organs</strong><br><small>T4/T3, Cortisol, Sex steroids, IGF-1</small>
+        </div>
+        <div class="flow-arrow" style="font-size:0.8rem;color:var(--rose);">↑ Negative feedback loops back to pituitary + hypothalamus</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-navy">
+    <span class="alert-icon">⭐</span>
+    <div><strong>Single Most Important Concept:</strong> Negative feedback — final hormones suppress trophic hormone secretion. Example: High T4/T3 → suppresses TSH AND TRH. Always interpret the tropic hormone WITH the final hormone to localize the lesion.</div>
+  </div>
+
+  <div class="sec-label">Pathophysiologic Triad</div>
+  <div class="grid-3">
+    <div class="card card-amber">
+      <h3>📈 Hormone EXCESS</h3>
+      <h4>Causes</h4>
+      <ul class="hl">
+        <li>Neoplastic (benign: pituitary adenoma, hyperparathyroidism; malignant: adrenocortical CA)</li>
+        <li>Autoimmune (Graves' disease — TSI mimics TSH)</li>
+        <li>Iatrogenic (Cushing's from steroids)</li>
+        <li>Activating receptor mutation (Toxic Adenoma — TSH-R always ON)</li>
+        <li>Infectious/inflammatory (hormone leak)</li>
+      </ul>
+      <h4>Lab Pattern</h4>
+      <p style="font-size:0.85rem;">Primary: ↑Final hormone + <span class="hl-red">↓Trophic hormone</span><br>Secondary (adenoma): ↑Final + Inappropriately ↑/normal trophic</p>
+    </div>
+    <div class="card card-sage">
+      <h3>📉 Hormone DEFICIENCY</h3>
+      <h4>Causes</h4>
+      <ul class="hl">
+        <li>Glandular destruction (surgery, infarction, infection, autoimmune)</li>
+        <li>Biosynthetic/enzyme defects</li>
+        <li>Nutritional deficiency (iodine, Vit D)</li>
+        <li>Pituitary apoplexy (hemorrhagic infarction)</li>
+      </ul>
+      <h4>Lab Pattern</h4>
+      <p style="font-size:0.85rem;">Primary (end-organ failure): ↓Final + <span class="hl-green">↑Trophic</span><br>Central (pituitary): ↓Final + ↓Trophic (both low)</p>
+    </div>
+    <div class="card card-lavender">
+      <h3>🔄 Hormone RESISTANCE</h3>
+      <h4>Mechanism</h4>
+      <ul class="hl">
+        <li>Defects in membrane receptors, nuclear receptors, or signaling pathways</li>
+        <li>Receptor downregulation</li>
+        <li>Post-receptor desensitization</li>
+      </ul>
+      <h4>Lab Pattern</h4>
+      <p style="font-size:0.85rem;"><span class="hl-red">Clinical features of deficiency BUT labs show HIGH hormone AND HIGH trophic hormone</span><br>Example: Pseudohypoparathyroidism → Hypocalcemia with HIGH PTH</p>
+    </div>
+  </div>
+
+  <div class="sec-label">Hormone Classes — Structure Determines Function</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-teal">
+        <th>Class</th><th>Examples</th><th>Solubility</th><th>Receptor Location</th><th>Mechanism</th><th>Speed</th><th>Admin Route</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Peptide / Protein</strong></td>
+          <td>Insulin, GH, PTH, ACTH, ADH, TRH</td>
+          <td><span class="tag tag-b">Hydrophilic</span></td>
+          <td>Cell surface (plasma membrane)</td>
+          <td>2nd messengers (cAMP, IP3, Ca²⁺) — signal amplification</td>
+          <td>⚡ Very rapid (seconds–minutes)</td>
+          <td>Must be injected (digested if oral)</td>
+        </tr>
+        <tr>
+          <td><strong>Steroid</strong></td>
+          <td>Cortisol, Aldosterone, Testosterone, Estradiol, Progesterone, Vit D</td>
+          <td><span class="tag tag-y">Lipophilic</span></td>
+          <td>Intracellular (cytoplasm/nucleus)</td>
+          <td>Hormone-receptor complex = transcription factor → new proteins</td>
+          <td>🐢 Slow (hours–days)</td>
+          <td>Can be oral (e.g., prednisone); protein-bound in circulation</td>
+        </tr>
+        <tr>
+          <td><strong>Thyroid Hormones</strong> (T3/T4)</td>
+          <td>T3, T4 (tyrosine + iodine)</td>
+          <td><span class="tag tag-y">Lipophilic</span> (despite amino acid origin)</td>
+          <td>Intracellular (nuclear)</td>
+          <td>Similar to steroids; T3 >> T4 affinity for receptor</td>
+          <td>🐢 Slow (days). T4 t½ ~7 days</td>
+          <td>Oral (levothyroxine). &gt;99% protein-bound (TBG)</td>
+        </tr>
+        <tr>
+          <td><strong>Catecholamines</strong></td>
+          <td>Epinephrine, Norepinephrine (tyrosine-derived)</td>
+          <td><span class="tag tag-b">Hydrophilic</span></td>
+          <td>Cell surface (GPCRs)</td>
+          <td>cAMP → rapid cellular effects</td>
+          <td>⚡⚡ Extremely rapid (milliseconds)</td>
+          <td>IV or SQ (e.g., EpiPen). t½ = minutes</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Systematic Diagnostic Approach — 3 Steps</div>
+  <div class="grid-3">
+    <div class="card card-teal">
+      <h3>Step 1 — Clinical Suspicion</h3>
+      <ul class="hl">
+        <li>Pattern recognition: signs of hyper- or hypofunction</li>
+        <li star>Moon facies + HTN + proximal weakness → Cushing's</li>
+        <li star>Acanthosis + central obesity → Insulin resistance</li>
+        <li>Thyromegaly + edema + fatigue → Hypothyroidism</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <h3>Step 2 — Biochemical Dx (MOST CRITICAL)</h3>
+      <ul class="hl">
+        <li star>Always interpret trophic + final hormone TOGETHER</li>
+        <li>Stimulation test → diagnoses deficiency (e.g., ACTH stim for adrenal insufficiency)</li>
+        <li>Suppression test → diagnoses excess (e.g., Dexamethasone for Cushing's)</li>
+        <li warn>If excess, SUPPRESS. If deficient, STIMULATE.</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <h3>Step 3 — Anatomic Localization</h3>
+      <ul class="hl">
+        <li warn>NEVER image before biochemical diagnosis</li>
+        <li>MRI: pituitary/sella turcica</li>
+        <li>CT: adrenals</li>
+        <li>Ultrasound: thyroid, gonads</li>
+        <li>Specific antibodies (TPO Ab, TSI), genetic testing</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Hormones Essential to Life</div>
+  <div class="grid-3">
+    <div class="card card-rose"><h3>💉 Insulin</h3><p style="font-size:0.85rem;">Death within <strong>7–14 days</strong> without it → DKA</p></div>
+    <div class="card card-amber"><h3>🧪 Cortisol</h3><p style="font-size:0.85rem;">Death within <strong>hours</strong> without it → Adrenal crisis</p></div>
+    <div class="card card-teal"><h3>🦋 Thyroid Hormones</h3><p style="font-size:0.85rem;">Death within <strong>months</strong> → coma (myxedema)</p></div>
+  </div>
+
+  <div class="sec-label">Therapeutic Principles</div>
+  <div class="grid-2">
+    <div class="card card-sage">
+      <h3>📉 Treating Deficiency</h3>
+      <p style="margin-bottom:8px;font-size:0.85rem;"><strong>Goal: Mimic physiologic secretion</strong></p>
+      <ul class="hl">
+        <li>Hypothyroidism → Levothyroxine; monitor TSH (except central hypo → monitor FT4)</li>
+        <li>Adrenal insufficiency → Glucocorticoids + mineralocorticoids; stress-dose during illness</li>
+        <li>Diabetes → Insulin (most complex)</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <h3>📈 Treating Excess</h3>
+      <ul class="hl">
+        <li>Surgery (first-line for functional adenomas)</li>
+        <li>Inhibit synthesis (thionamides for hyperthyroidism)</li>
+        <li>Inhibit secretion (somatostatin analogs for acromegaly)</li>
+        <li>Block action (spironolactone, tamoxifen)</li>
+        <li>Radiotherapy (residual/recurrent pituitary tumors)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ OBESITY -->
+<div class="section" id="obesity">
+  <div class="section-header">
+    <h2>⚖️ Evaluation of the Obese Patient</h2>
+    <p>BMI · Body Fat Distribution · Pathogenesis · Complications · Philippine CPG</p>
+  </div>
+
+  <div class="alert alert-amber">
+    <span class="alert-icon">🌏</span>
+    <div><strong>Asians (including Filipinos) develop metabolic complications at LOWER BMI.</strong> Use WHO Asia-Pacific cutoffs. Philippines 2019: 36.6% adults obese (doubled since 1998). By 2050: projected 1.95 billion obese adults globally.</div>
+  </div>
+
+  <div class="sec-label">BMI Classification — European vs. Asian Cutoffs</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-amber">
+        <th>Classification</th><th>European BMI (kg/m²)</th><th>Asian BMI (kg/m²)</th><th>Obesity-related Risk</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Underweight</td><td>&lt;18.5</td><td>&lt;17.5</td><td>Increased</td></tr>
+        <tr><td>Normal weight</td><td>18.5–24.9</td><td>17.5–22.9</td><td>Normal</td></tr>
+        <tr><td>Overweight</td><td>25.0–29.9</td><td>23.0–27.4</td><td>Increased</td></tr>
+        <tr><td>Obesity Class I</td><td>30.0–34.9</td><td>27.5–32.4</td><td><span class="tag tag-y">High</span></td></tr>
+        <tr><td>Obesity Class II</td><td>35.0–39.9</td><td>32.5–37.4</td><td><span class="tag tag-r">Very High</span></td></tr>
+        <tr><td>Extreme Obesity (Polysarkia)</td><td>≥40.0</td><td>≥37.5</td><td><span class="tag tag-r">Extremely High</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Waist Circumference & Fat Distribution</div>
+  <div class="grid-2">
+    <div class="card card-teal">
+      <h3>📏 Waist Circumference Cutoffs (Asian)</h3>
+      <div class="stat-row" style="margin-bottom:0;">
+        <div class="stat-box s-teal"><div class="stat-val">&lt;90cm</div><div class="stat-lbl">Men (Asian)</div></div>
+        <div class="stat-box s-rose"><div class="stat-val">&lt;80cm</div><div class="stat-lbl">Women (Asian)</div></div>
+      </div>
+      <p style="font-size:0.83rem;margin-top:12px;"><strong>Waist-to-Hip Ratio cutoffs (obese):</strong> Men ≥1.0 | Women ≥0.85</p>
+      <p style="font-size:0.83rem;margin-top:8px;">⭐ Waist circumference is a <em>better predictor of diabetes than BMI</em> and is measured at the horizontal plane above the iliac crest.</p>
+    </div>
+    <div class="card card-amber">
+      <h3>🔥 Visceral vs. Subcutaneous Fat</h3>
+      <ul class="hl">
+        <li star>Visceral (abdominal) fat = MOST metabolically harmful</li>
+        <li>Women tend to store fat subcutaneously (buttocks, thighs)</li>
+        <li>Men tend toward intra-abdominal/truncal fat</li>
+        <li>Visceral fat → insulin resistance, dyslipidemia, CVD, HTN</li>
+        <li warn>BMI does NOT differentiate fat type — high muscle mass = high BMI but low risk</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Energy Expenditure</div>
+  <div class="stat-row">
+    <div class="stat-box s-navy"><div class="stat-val">60–70%</div><div class="stat-lbl">REE (Resting Energy Expenditure)</div></div>
+    <div class="stat-box s-sage"><div class="stat-val">10%</div><div class="stat-lbl">TEF (Thermic Effect of Food)</div></div>
+    <div class="stat-box s-amber"><div class="stat-val">~20%</div><div class="stat-lbl">AEE (Activity — most variable)</div></div>
+  </div>
+  <div class="alert alert-teal">
+    <span class="alert-icon">⚙️</span>
+    <div><strong>Body Weight Set Point Theory:</strong> Body weight resists change. Weight loss → ↓ metabolic rate. Weight gain → ↑ metabolic rate. However, long-term maintenance of weight loss is NOT associated with persistent decrease in REE once body composition adjusts.</div>
+  </div>
+
+  <div class="sec-label">Pathogenesis — Genetic Causes</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-rose"><th>Syndrome</th><th>Genetic Defect</th><th>Key Features</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prader-Willi</strong> <span class="badge badge-hl">Most common syndromic</span></td><td>Deletion paternal chromosome 15</td><td>Hyperphagia, hypotonia, short stature, hypogonadism, GH deficiency-like; ↓oxytocin, ↓BDNF</td></tr>
+        <tr><td><strong>Bardet-Biedl</strong></td><td>Multiple BBS genes</td><td>Obesity + Polydactyly + Retinal dystrophy + Renal abnormalities</td></tr>
+        <tr><td><strong>Albright's Hereditary Osteodystrophy</strong></td><td>GNAS1 mutation</td><td>Short stature, skeletal defects; maternal = AHO + hormone resistance; paternal = AHO only</td></tr>
+        <tr><td><strong>MC4R mutation</strong> <span class="badge badge-hl">Most common monogenic</span></td><td>Melanocortin 4 receptor</td><td>~5% of early-onset obesity; accelerated linear growth</td></tr>
+        <tr><td><strong>Leptin/Leptin receptor deficiency</strong></td><td>LEP/LEPR mutations</td><td>Rapid infant weight gain, hyperphagia, hypogonadism, frequent infections</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Adverse Consequences of Obesity</div>
+  <div class="grid-2">
+    <div class="card card-rose">
+      <h3>⚠️ Cardiometabolic</h3>
+      <ul class="hl">
+        <li star>T2DM: &gt;90% obese; women with BMI &gt;35 at 18 → 70% diabetes risk by 60</li>
+        <li star>HTN: ~70% attributable to excess adiposity; mechanisms: insulin resistance, RAAS activation, ↑SNS, Na retention</li>
+        <li>Dyslipidemia: ↑TG, ↓HDL; hypertriglyceridemia → pancreatitis risk</li>
+        <li>CVD: ↑lifetime risk, especially with central obesity</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <h3>📋 Other Complications</h3>
+      <ul class="hl">
+        <li star>NAFLD (most common chronic liver disease): prevalence 90% in morbid obesity; can progress to steatosis → cirrhosis → HCC</li>
+        <li>Sleep apnea: independent risk factor for HTN, T2DM</li>
+        <li>OA of knee and gout (NOT rheumatoid arthritis)</li>
+        <li>Cancer: GI tract (liver, pancreas, colon, esophagus, stomach, gallbladder), renal, NHL, multiple myeloma; men: prostate; women: uterine, cervical, ovarian, breast (postmenopausal)</li>
+        <li>BMI ↑5 kg/m² → cancer mortality ↑10%</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">BMI Paradox</div>
+  <div class="alert alert-sage">
+    <span class="alert-icon">🔄</span>
+    <div><strong>BMI Paradox:</strong> In certain populations (elderly, chronic illness), being overweight/obese is associated with LOWER mortality than normal BMI counterparts. Example: elderly with sarcopenia — low fat but also low muscle → insulin resistance despite normal/low BMI.</div>
+  </div>
+
+  <div class="sec-label">Philippine CPG — Screening in Obese Patients (2023)</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-sage"><th>Disease</th><th>Test Used</th><th>Evidence/Strength</th></tr></thead>
+      <tbody>
+        <tr><td>Hypothyroidism</td><td>TSH (≤70 y/o)</td><td>Very low certainty; Weak recommendation</td></tr>
+        <tr><td>PCOS</td><td>Rotterdam Classification (reproductive-aged women)</td><td>Low certainty; <span class="badge badge-hl">Strong recommendation</span></td></tr>
+        <tr><td>Dysglycemia</td><td>75-g OGTT</td><td>Very low certainty; Weak recommendation</td></tr>
+        <tr><td>Dyslipidemia</td><td>Fasting lipid profile</td><td>Very low certainty; <span class="badge badge-hl">Strong recommendation</span></td></tr>
+        <tr><td>Hypertension</td><td>BP measurement</td><td>Very low certainty; <span class="badge badge-hl">Strong recommendation</span></td></tr>
+        <tr><td>NAFLD</td><td>Ultrasound</td><td>Very low certainty; Weak recommendation</td></tr>
+        <tr><td>Obstructive Sleep Apnea</td><td>STOPBANG score (polysomnography if ≥3)</td><td>Very low certainty; Weak recommendation</td></tr>
+        <tr><td>Depression</td><td>PHQ-9 (refer psychiatry if ≥10)</td><td>Very low certainty; <span class="badge badge-hl">Strong recommendation</span></td></tr>
+        <tr><td>Osteoarthritis</td><td>ACR Clinical Classification criteria</td><td>Very low certainty; <span class="badge badge-hl">Strong recommendation</span></td></tr>
+        <tr><td>Obesogenic medications</td><td>Medication review</td><td>Low certainty; <span class="badge badge-hl">Strong recommendation</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Physical Activity Recommendations</div>
+  <div class="grid-2">
+    <div class="card card-sage"><h3>🏃 Moderate Intensity</h3><p style="font-size:0.88rem;"><strong>150 minutes/week</strong> — spread across most days. "Activities that make you slightly short of breath." Exercise intervals ≤2 days apart.</p></div>
+    <div class="card card-teal"><h3>🏋️ Vigorous Intensity</h3><p style="font-size:0.88rem;"><strong>75 minutes/week</strong> — spread across most days. Less time needed for the same caloric expenditure.</p></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ GLUCOSE -->
+<div class="section" id="glucose">
+  <div class="section-header">
+    <h2>🩸 Hyperglycemia & Hypoglycemia</h2>
+    <p>Glucose Counterregulation · DM Pathophysiology · Screening · Drugs</p>
+  </div>
+
+  <div class="sec-label">Physiologic Responses to Falling Glucose</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-teal">
+        <th>Response</th><th>Threshold (mg/dL)</th><th>Role / Effect</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>↓ Insulin</td><td>80–85</td><td><strong>1st defense</strong> — ↑ glucose production (Ra), ↑ lipolysis; primary regulator</td></tr>
+        <tr><td>↑ Glucagon</td><td>65–70</td><td><strong>2nd defense</strong> — primary counterregulatory factor; ↑ hepatic glucose output (glycogenolysis, gluconeogenesis)</td></tr>
+        <tr><td>↑ Epinephrine</td><td>65–70</td><td><strong>3rd defense</strong> — critical when glucagon deficient; ↑Ra, ↓Rc (glucose utilization), ↑ lipolysis</td></tr>
+        <tr><td>↑ Cortisol + GH</td><td>65–70</td><td>Defense against prolonged hypoglycemia; not critical acutely</td></tr>
+        <tr><td>Symptoms onset</td><td>50–55</td><td>Adrenergic/autonomic symptoms → behavioral defense (food ingestion)</td></tr>
+        <tr><td>Cognitive impairment</td><td>&lt;50</td><td>Neuroglycopenia — compromises behavioral defense</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Plasma Glucose Classification</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-amber">
+        <th>Classification</th><th>Glucose (mg/dL)</th><th>Consequence / Response</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Physiologic euglycemia</td><td>~90</td><td>Normal endogenous insulin secretion</td></tr>
+        <tr><td>Start of hypoglycemia</td><td>72</td><td>Release of glucagon + epinephrine + GH + cortisol</td></tr>
+        <tr><td>Symptomatic hypoglycemia</td><td>54</td><td>Onset of autonomic symptoms (sweating, tremors, palpitations)</td></tr>
+        <tr><td>Neuroglycopenia</td><td>36</td><td>Cognitive deterioration (confusion, seizures)</td></tr>
+        <tr><td>Severe neuroglycopenia</td><td>18</td><td><span class="hl-red">Coma, seizures</span></td></tr>
+        <tr><td>Stupor</td><td>&lt;40</td><td>Sensorium begins to decrease</td></tr>
+        <tr><td>Coma</td><td>&lt;20</td><td>Usually in coma at this level</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Hyperglycemia</div>
+  <div class="grid-2">
+    <div class="card card-amber">
+      <h3>🍬 Signs & Symptoms</h3>
+      <ul class="hl">
+        <li star>Classic triad: Polyuria + Polydipsia + Polyphagia</li>
+        <li>Often asymptomatic (glucose can be 300–500 mg/dL without symptoms!)</li>
+        <li>Weight loss, fatigue, blurry vision, slow-healing wounds</li>
+      </ul>
+      <h4>Severe (DKA)</h4>
+      <ul class="hl">
+        <li warn>Fruity breath (acetone), Kussmaul breathing</li>
+        <li warn>Abdominal pain, nausea, vomiting</li>
+        <li warn>Polyuria, dehydration, tachycardia, orthostasis</li>
+        <li warn>Mental status changes</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <h3>⚠️ Long-term Consequences</h3>
+      <ul class="hl">
+        <li star>Microvascular: Retinopathy · Nephropathy · Neuropathy</li>
+        <li star>Macrovascular: CVA · CAD · Peripheral vascular disease</li>
+        <li>Non-vascular: Heart failure · Sexual dysfunction · Dementia</li>
+        <li>1% ↓ HbA1c from baseline 9 → ↓37% microvascular risk + ↓MI + ↓CV death</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Diabetes Mellitus — Types & Pathophysiology</div>
+  <div class="grid-2">
+    <div class="card card-teal">
+      <h3>🔬 Type 1 DM</h3>
+      <ul class="hl">
+        <li>Autoimmune β-cell destruction → absolute insulin deficiency</li>
+        <li>Usually young; lifelong insulin dependence</li>
+        <li>Prone to DKA</li>
+      </ul>
+    </div>
+    <div class="card card-navy">
+      <h3>🔬 Type 2 DM (90–95% of cases)</h3>
+      <ul class="hl">
+        <li>Insulin resistance + relative deficiency (post-receptor defect)</li>
+        <li>At diagnosis: 50% of β-cell function already lost</li>
+        <li>Progressive β-cell compromise over time</li>
+        <li>7–8% of Filipino adults (5 million people)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Pathophysiologic Defects in T2DM — Ominous Octet</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-navy"><th>Defect</th><th>Target Organ</th><th>Drug MOA</th><th>Medications</th></tr></thead>
+      <tbody>
+        <tr><td>↓ Insulin secretion</td><td>β-cells (pancreas)</td><td>Stimulate insulin</td><td>Insulin, Sulfonylureas, Glinides</td></tr>
+        <tr><td>Insulin resistance</td><td>Muscle</td><td>↑ insulin sensitivity</td><td>Metformin, TZD</td></tr>
+        <tr><td>↑ Hepatic glucose production</td><td>Liver</td><td>↓ gluconeogenesis/glycogenolysis</td><td>Metformin, TZD</td></tr>
+        <tr><td>↑ Glucagon secretion</td><td>α-cells</td><td>Suppress glucagon</td><td>GLP-1 agonist, DPP-4 inhibitors, Glucagon receptor antagonists</td></tr>
+        <tr><td>Deranged adipocyte metabolism</td><td>Adipose tissue</td><td>↓ lipotoxicity</td><td>TZD</td></tr>
+        <tr><td>↓ Incretin effect</td><td>Small intestine</td><td>Enhance GLP-1/GIP</td><td>GLP-1 agonists, DPP-4 inhibitors</td></tr>
+        <tr><td>↑ Renal glucose reabsorption</td><td>Kidney</td><td>Block SGLT2 → ↑ glucosuria</td><td>SGLT2 inhibitors</td></tr>
+        <tr><td>CNS appetite dysregulation</td><td>Brain</td><td>↓ appetite, ↑ satiety</td><td>GLP-1 agonists, Amylin</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-teal">
+    <span class="alert-icon">💡</span>
+    <div><strong>Incretin Effect:</strong> Oral glucose → HIGHER insulin release than IV glucose because intestinal L-cells release GLP-1 and GIP BEFORE absorption, priming the pancreas. In T2DM, this effect is blunted → ↓ insulin, ↑ glucagon → ↑ blood glucose.</div>
+  </div>
+
+  <div class="sec-label">Screening & Diagnosis of DM</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-sage"><th>Test</th><th>Diagnostic Threshold</th><th>When to Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>RBS</strong> (Random Blood Sugar)</td><td>≥200 mg/dL + classic symptoms</td><td>Symptomatic patients; single visit diagnosis</td></tr>
+        <tr><td><strong>FBS</strong> (Fasting Blood Sugar)</td><td>≥126 mg/dL (confirm with repeat)</td><td><span class="badge badge-hl">Most common/preferred diagnostic tool</span>; asymptomatic patients need confirmation</td></tr>
+        <tr><td><strong>OGTT</strong> (75g Oral Glucose Tolerance Test)</td><td>2-hour ≥200 mg/dL</td><td>Prediabetes, borderline FBS, metabolic syndrome, CVD; detects postprandial hyperglycemia</td></tr>
+        <tr><td><strong>HbA1c</strong></td><td>≥6.5% = DM; 5.7–6.4% = prediabetes</td><td>Long-term control; monitoring every 3 months; screening high-risk who can't fast</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Who to Screen?</div>
+  <div class="grid-2">
+    <div class="card card-sage">
+      <h3>✅ Screen These Patients</h3>
+      <ul class="hl">
+        <li star>ALL asymptomatic patients ≥40 years old</li>
+        <li>Anyone with classic symptoms (3Ps, acanthosis, weight loss)</li>
+        <li>1st degree family history of DM</li>
+        <li>History of: vascular disease, PCOS, hypercholesterolemia, MI, TB, hypertension, stroke</li>
+        <li>Schizophrenia (atypical antipsychotics → insulin resistance)</li>
+        <li>History of gestational DM</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <h3>🩺 HbA1c Target & Treatment Goals</h3>
+      <ul class="hl">
+        <li star>Target HbA1c: &lt;6.5% (normal) or &lt;7% (most patients with DM)</li>
+        <li star>HbA1c used for initial monitoring after DM confirmed</li>
+        <li>Lowest hypoglycemia risk: Metformin + SGLT2 inhibitors</li>
+        <li>Highest hypoglycemia risk: Insulin + Sulfonylureas</li>
+        <li>WHY screen TB patients? Hyperglycemia impairs macrophage/lymphocyte function → ↑ TB susceptibility</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Drugs Causing Hypoglycemia</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-rose"><th>Drug</th><th>Mechanism</th><th>Key Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Insulin / Sulfonylureas / Meglitinides</strong></td><td>↑ insulin secretion/action regardless of glucose</td><td>Highest hypoglycemia risk; sulfonylureas worse when fasting</td></tr>
+        <tr><td><strong>Metformin</strong></td><td>↓ hepatic glucose production; ↑ insulin sensitivity</td><td>Low risk alone; increases risk when combined with other agents</td></tr>
+        <tr><td><strong>Quinolones / Fluoroquinolones</strong></td><td>Blocks ATP-sensitive K⁺ channels in β-cells → ↑ insulin secretion</td><td>Most common in elderly diabetics on insulin/SU; can occur in non-diabetics</td></tr>
+        <tr><td><strong>ACE Inhibitors</strong></td><td>↑ circulating kinins → ↑ insulin sensitivity</td><td>Risk ↑ with hypoglycemic agents or in renal insufficiency</td></tr>
+        <tr><td><strong>Beta-blockers</strong></td><td>Inhibit hepatic glucose production via sympathetic pathways</td><td>Also MASK sympathetic hypoglycemia symptoms (tremors, tachycardia) — dangerous!</td></tr>
+        <tr><td><strong>Alcohol</strong></td><td>Inhibits gluconeogenesis</td><td>Especially dangerous in fasting, intoxicated, glycogen-depleted states</td></tr>
+        <tr><td><strong>Pentamidine</strong></td><td>Pancreatic cytolysis → ↑ insulin release initially, then ↓ long-term → hyperglycemia</td><td>Biphasic effect: hypo then hyper</td></tr>
+        <tr><td><strong>Salicylates</strong></td><td>Displace sulfonylureas from protein-binding sites</td><td>Especially dangerous with concurrent SU use</td></tr>
+        <tr><td><strong>Quinine / Quinidine</strong></td><td>↑ insulin secretion/hyperinsulinemia</td><td>Monitor blood glucose when initiating</td></tr>
+        <tr><td><strong>Bactrim (TMP-SMX)</strong></td><td>Displaces SU from protein-binding; ↓ metformin clearance</td><td>Use with caution with hypoglycemic meds</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Hypoglycemia Symptoms Classification</div>
+  <div class="grid-2">
+    <div class="card card-sage">
+      <h3>😰 Autonomic / Adrenergic</h3>
+      <ul class="hl">
+        <li>Sweating, Trembling, Pallor</li>
+        <li>Tachycardia, Palpitations</li>
+        <li>Anxiety, Hunger</li>
+        <li>Nausea, Weakness, Tingling</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <h3>🧠 Neuroglycopenic</h3>
+      <ul class="hl">
+        <li warn>Confusion, Altered behavior, Aggressiveness</li>
+        <li warn>Slurred speech, Lapses of consciousness</li>
+        <li warn>Dizziness, Headache, Blurred/double vision</li>
+        <li warn>Aphasia, Dysarthria, Motor deficits, Unsteady gait</li>
+        <li warn>Paresthesias, Seizures, COMA</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert alert-rose">
+    <span class="alert-icon">⚠️</span>
+    <div><strong>Dynamic Hypoglycemia Thresholds:</strong> In <strong>poorly controlled diabetics</strong> → threshold shifts HIGHER (feel hypoglycemic at normal glucose). In <strong>recurrent hypoglycemia / insulinoma</strong> → threshold shifts LOWER ("hypoglycemia unawareness"). Beta-blockers MASK autonomic symptoms — especially dangerous!</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ THYROID -->
+<div class="section" id="thyroid">
+  <div class="section-header">
+    <h2>🦋 Approach to the Patient with Thyroid Disorders</h2>
+    <p>TSH algorithm · Hypothyroidism · Hyperthyroidism · Graves' · Hashimoto's · Nodules</p>
+  </div>
+
+  <div class="alert alert-teal">
+    <span class="alert-icon">⭐</span>
+    <div><strong>TSH = Best initial test for thyroid function.</strong> TSH and FT4 have a log-linear relationship — small changes in T4 cause LARGE changes in TSH. TSH becomes abnormal BEFORE T4/T3 deviate in primary thyroid disease. Exception: Pituitary-hypothalamic disorders, non-thyroidal illness, medications (glucocorticoids, dopamine, somatostatin analogues).</div>
+  </div>
+
+  <div class="sec-label">Thyroid Dysfunction — Lab Summary</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-teal"><th>Condition</th><th>TSH</th><th>T3</th><th>T4</th><th>Key Points</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Primary Hypothyroidism</strong></td><td><span class="badge badge-up">↑ HIGH</span></td><td><span class="badge badge-down">↓ Low</span></td><td><span class="badge badge-down">↓ Low</span></td><td>Thyroid can't produce → pituitary drives harder</td></tr>
+        <tr><td><strong>Secondary Hypothyroidism</strong></td><td><span class="badge badge-down">↓ Low</span></td><td><span class="badge badge-down">↓ Low</span></td><td><span class="badge badge-down">↓ Low</span></td><td>Pituitary/hypothalamic failure → no TSH signal</td></tr>
+        <tr><td><strong>Primary Hyperthyroidism</strong></td><td><span class="badge badge-down">↓ Low</span></td><td><span class="badge badge-up">↑ High</span></td><td><span class="badge badge-up">↑ High</span></td><td>Excess hormone suppresses TSH via negative feedback</td></tr>
+        <tr><td><strong>Subclinical Hypothyroidism</strong></td><td><span class="badge badge-up">↑ High</span></td><td><span class="badge badge-normal">Normal</span></td><td><span class="badge badge-normal">Normal</span></td><td>TSH elevated; T4 still in range; minor/no symptoms</td></tr>
+        <tr><td><strong>Subclinical Hyperthyroidism</strong></td><td><span class="badge badge-down">↓ Low</span></td><td><span class="badge badge-normal">Normal</span></td><td><span class="badge badge-normal">Normal</span></td><td>Post-treatment; minor symptoms; watch elderly for AF</td></tr>
+        <tr><td><strong>T3 Thyrotoxicosis</strong></td><td><span class="badge badge-down">↓ Low</span></td><td><span class="badge badge-up">↑ High</span></td><td><span class="badge badge-normal">Normal</span></td><td>2–5% of patients; more common in low-iodine areas</td></tr>
+        <tr><td><strong>Thyroid Hormone Resistance</strong></td><td><span class="badge badge-normal">Not suppressed</span></td><td><span class="badge badge-up">↑ High</span></td><td><span class="badge badge-up">↑ High</span></td><td>TRβ mutation — deficiency phenotype despite high levels</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">TSH Algorithm — Step by Step</div>
+  <div class="flow-wrap">
+    <h3>📊 Approach to Patient with Thyroid Disorders</h3>
+    <div class="flow-col" style="align-items:center;gap:8px;">
+      <div class="flow-node" style="width:160px;"><strong>Check TSH First</strong></div>
+      <div style="display:flex;gap:40px;align-items:flex-start;justify-content:center;flex-wrap:wrap;">
+        <!-- ELEVATED -->
+        <div class="flow-col">
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node diamond" style="width:160px;">TSH ELEVATED</div>
+          <div class="flow-arrow">↓ Check Free T4</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <div class="flow-col">
+              <span class="flow-label">Normal FT4</span>
+              <div class="flow-node terminal" style="width:130px;font-size:0.75rem;">Subclinical<br>Hypothyroidism</div>
+            </div>
+            <div class="flow-col">
+              <span class="flow-label">Low FT4</span>
+              <div class="flow-node" style="width:130px;font-size:0.75rem;background:#fce4ec;border-color:var(--rose);color:var(--rose);">Overt<br>Hypothyroidism</div>
+            </div>
+          </div>
+        </div>
+        <!-- NORMAL -->
+        <div class="flow-col">
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node diamond" style="width:160px;">TSH NORMAL</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node terminal" style="width:160px;font-size:0.8rem;">No further evaluation or treatment needed (Euthyroid)</div>
+        </div>
+        <!-- DECREASED -->
+        <div class="flow-col">
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node diamond" style="width:160px;">TSH DECREASED</div>
+          <div class="flow-arrow">↓ Check FT4 + Total T3</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <div class="flow-col">
+              <span class="flow-label">Both normal</span>
+              <div class="flow-node terminal" style="width:120px;font-size:0.72rem;">Subclinical Hyperthyroidism</div>
+            </div>
+            <div class="flow-col">
+              <span class="flow-label">FT4 normal, T3 ↑</span>
+              <div class="flow-node terminal" style="width:120px;font-size:0.72rem;">T3 Thyrotoxicosis</div>
+            </div>
+            <div class="flow-col">
+              <span class="flow-label">Both elevated</span>
+              <div class="flow-node" style="width:120px;font-size:0.72rem;background:#fce4ec;border-color:var(--rose);color:var(--rose);">Overt Hyperthyroidism</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">RAIU Differentiation of Hyperthyroidism</div>
+  <div class="grid-2">
+    <div class="card card-amber">
+      <h3>📈 HIGH RAIU (↑ Synthesis)</h3>
+      <h4>Common</h4>
+      <ul class="hl">
+        <li star>Graves' disease</li>
+        <li>Toxic multinodular goiter</li>
+        <li>Toxic solitary adenoma</li>
+      </ul>
+      <h4>Rare</h4>
+      <ul class="hl">
+        <li>TSH-producing pituitary adenoma</li>
+        <li>hCG-producing choriocarcinoma</li>
+      </ul>
+    </div>
+    <div class="card card-teal">
+      <h3>📉 LOW RAIU (Preformed hormone release)</h3>
+      <h4>Common</h4>
+      <ul class="hl">
+        <li>Postpartum thyroiditis</li>
+        <li>Subacute thyroiditis</li>
+      </ul>
+      <h4>Rare</h4>
+      <ul class="hl">
+        <li>Painless thyroiditis</li>
+        <li>Surreptitious LT4/LT3 (factitious)</li>
+        <li>Iodine-induced (amiodarone, contrast)</li>
+        <li>Struma ovarii</li>
+      </ul>
+      <p style="font-size:0.8rem;margin-top:8px;">⚠️ Wait 3 months after iodine contrast before RAIU (excess iodine → false low)</p>
+    </div>
+  </div>
+
+  <div class="sec-label">Signs & Symptoms Comparison</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-rose"><th>System</th><th>Hyperthyroidism</th><th>Hypothyroidism</th></tr></thead>
+      <tbody>
+        <tr><td><strong>General/Metabolic</strong></td><td>Weight loss despite ↑ appetite, heat intolerance, ↑ sweating, ↑ bowel movements ("kain-poops")</td><td>Weight gain (fluid), cold intolerance, constipation, ↓ appetite</td></tr>
+        <tr><td><strong>Cardiovascular</strong></td><td>Tachycardia, palpitations, systolic HTN (↑ β-adrenergic tone), AF (elderly)</td><td><strong>Bradycardia</strong>, ↓ myocardial contractility, diastolic HTN, pericardial effusion (≤30%)</td></tr>
+        <tr><td><strong>Neuromuscular</strong></td><td>Tremors, irritability, anxiety, hyperreflexia; <em>apathetic hyperthyroidism in elderly</em></td><td>Slow reflexes (pseudomyotonia), memory/concentration ↓, carpal tunnel, hoarse voice, clumsy speech</td></tr>
+        <tr><td><strong>Skin/Hair</strong></td><td>Warm, moist skin; palmar erythema; fine hair; alopecia; onycholysis</td><td>Dry, coarse skin; ↓ sweating; non-pitting edema (myxedema); puffy face; loss of outer 1/3 eyebrow; brittle hair</td></tr>
+        <tr><td><strong>GI/Metabolic</strong></td><td>↑ stool frequency, diarrhea, ± steatorrhea; bone resorption → osteopenia</td><td>Constipation, ascites possible</td></tr>
+        <tr><td><strong>Reproductive</strong></td><td>Oligomenorrhea/amenorrhea; gynecomastia, ↓ libido (men)</td><td>Menorrhagia → amenorrhea; ↓ fertility, ↑ miscarriage; galactorrhea (hyperprolactinemia)</td></tr>
+        <tr><td><strong>Eyes</strong></td><td>Exophthalmos (Graves' specific); lid lag (any thyrotoxicosis — sympathetic mediated)</td><td>Periorbital puffiness/edema</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-amber">
+    <span class="alert-icon">⚡</span>
+    <div><strong>Lid lag vs Exophthalmos:</strong> Lid lag occurs in ANY hyperthyroid state (sympathetic overactivity). Exophthalmos (true proptosis/forward eye displacement) is SPECIFIC to Graves' disease (autoimmune orbital fibroblast stimulation). These are different!</div>
+  </div>
+
+  <div class="sec-label">Graves' Disease — High Yield</div>
+  <div class="grid-2">
+    <div class="card card-rose">
+      <h3>🔑 Key Facts</h3>
+      <ul class="hl">
+        <li star>60–80% of all thyrotoxicosis cases</li>
+        <li star>Cause: TSI (Thyroid Stimulating Immunoglobulins) — mimic TSH</li>
+        <li>2% of women; 10× less common in men</li>
+        <li>Age 20–50; rarely before adolescence</li>
+        <li star>High iodine intake → ↑ risk</li>
+        <li>Postpartum period → 3× increased risk</li>
+        <li>Can develop after HAART, alemtuzumab, checkpoint inhibitors (nivolumab, pembrolizumab)</li>
+      </ul>
+    </div>
+    <div class="card card-lavender">
+      <h3>🔬 Lab Diagnosis</h3>
+      <ul class="hl">
+        <li star>TRAb (TSH Receptor Antibodies) — present in most</li>
+        <li>TSI (subset of TRAb) — confirms Graves'</li>
+        <li>TPO + Tg antibodies — up to 80% of cases</li>
+        <li>Suppressed TSH + ↑ FT4 + ↑ T3</li>
+        <li>Diffuse high RAIU (vs. thyroiditis = low RAIU)</li>
+        <li>Color Doppler: ↑ blood flow (vs. thyroiditis = normal/↓)</li>
+        <li warn>TRAb increasingly used instead of scan (faster results)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Graves' Disease — Unique Features</div>
+  <div class="grid-3">
+    <div class="card card-amber">
+      <h3>👁️ Ophthalmopathy</h3>
+      <p style="font-size:0.83rem;margin-bottom:8px;">~1/3 of Graves' patients. Independent of thyroid disease course.</p>
+      <ul class="hl">
+        <li>Triggered by cytokines (IFN-γ, TNF, IL-1) from T-cells infiltrating extraocular muscles</li>
+        <li>Fibroblast activation → ↑ glycosaminoglycans → water retention</li>
+        <li warn>Radioiodine can WORSEN eye disease (especially smokers)</li>
+        <li star>Teprotumumab: anti-IGF-1R/TSH-R — reduces ophthalmopathy</li>
+        <li>EUGOGO system for grading</li>
+      </ul>
+    </div>
+    <div class="card card-teal">
+      <h3>🦵 Thyroid Dermopathy</h3>
+      <ul class="hl">
+        <li>&lt;5% of Graves' (usually with ophthalmopathy)</li>
+        <li>Noninflamed indurated plaques on shins</li>
+        <li>Pink/purple "orange-skin" texture</li>
+        <li>Appears 1–2 years AFTER Graves' hyperthyroidism</li>
+        <li>Tx: topical high-potency glucocorticoids under occlusion</li>
+      </ul>
+    </div>
+    <div class="card card-navy">
+      <h3>🖐️ Thyroid Acropachy</h3>
+      <ul class="hl">
+        <li>&lt;1% of Graves' patients</li>
+        <li>Digital clubbing + periosteal new bone formation</li>
+        <li warn>Very strongly associated with BOTH dermopathy AND ophthalmopathy</li>
+        <li>If no dermopathy/ophthalmopathy → look for other cause of clubbing</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Graves' Disease — Treatment Options</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-amber"><th>Treatment</th><th>Mechanism</th><th>Key Notes</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Thionamides (PTU, Methimazole, Carbimazole)</strong></td><td>Inhibit TPO → block iodide oxidation → ↓ thyroid hormone synthesis. PTU also inhibits T4→T3 conversion</td><td>Monitor FT4 q4–6 weeks. PTU limited to: 1st trimester, thyroid storm, methimazole intolerance. Agranulocytosis &lt;1% — STOP immediately</td></tr>
+        <tr><td><strong>Radioiodine (¹³¹I)</strong></td><td>Destroys thyroid cells</td><td>Avoid in pregnancy. Stop methimazole 2–3 days before; restart 3–7 days after (PTU stops longer — radioprotective). Can worsen ophthalmopathy. Post-Rx: avoid close contact with children/pregnant 5–7 days</td></tr>
+        <tr><td><strong>Surgery (Thyroidectomy)</strong></td><td>Remove thyroid tissue</td><td>Pre-op: thionamides + SSKI. Complications: hypoparathyroidism, recurrent laryngeal nerve damage, bleeding. Recurrence &lt;2%</td></tr>
+        <tr><td><strong>Beta-blockers</strong></td><td>Block β-adrenergic symptoms</td><td>Propranolol, atenolol for tachycardia, tremors, anxiety. Also for hypokalemic periodic paralysis</td></tr>
+        <tr><td><strong>Pregnancy</strong></td><td>—</td><td>PTU preferred 1st trimester → switch to methimazole after. Radioiodine CONTRAINDICATED. TRAb can cross placenta → neonatal thyrotoxicosis</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Hypothyroidism</div>
+  <div class="alert alert-sage">
+    <span class="alert-icon">🌍</span>
+    <div><strong>Causes:</strong> Worldwide = iodine deficiency (most common). Philippines = Filipinos are iodine sufficient. Most common causes in PH: <strong>Autoimmune (Hashimoto's)</strong> and <strong>iatrogenic</strong> (after hyperthyroidism treatment). T3 measurement is NOT indicated in evaluating hypothyroidism.</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-sage">
+      <h3>🔵 Hashimoto's Thyroiditis</h3>
+      <ul class="hl">
+        <li star>TPO antibodies — most sensitive (present in almost ALL cases)</li>
+        <li>Tg antibodies — less specific</li>
+        <li>Goiter: irregular, firm, usually painless</li>
+        <li>HLA-DR3, DR4, DR5 associations (Caucasians)</li>
+        <li>Associated: Vitiligo, pernicious anemia, Addison's, T1DM, alopecia areata</li>
+        <li warn>Autoimmune polyendocrine syndrome type 2: Thyroid (70–75%) + T1DM (40–60%) + Addison's (40–50%)</li>
+        <li>Ultrasound: heterogeneous echogenicity, enlarged thyroid</li>
+      </ul>
+    </div>
+    <div class="card card-navy">
+      <h3>🩺 Hypothyroidism Treatment</h3>
+      <ul class="hl">
+        <li star>Levothyroxine (LT4) — 1.6 μg/kg/day</li>
+        <li>Take 30 min before breakfast</li>
+        <li>Adults &lt;60 yo without heart disease: 50–100 μg/day</li>
+        <li>Adjust in 12.5–25 μg increments based on TSH</li>
+        <li warn>Elderly/CAD: Start 12.5–25 μg; titrate slowly</li>
+        <li warn>Pregnancy: ↑ dose ~45% (athyreotic); monitor TSH every 4 weeks 1st trimester; target TSH &lt;2.5 mIU/L preconception</li>
+        <li star>Myxedema coma: IV LT4 200–400 μg bolus + supportive care (hydrocortisone, warming, ventilatory support)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label">Congenital Hypothyroidism</div>
+  <div class="card card-lavender" style="margin-bottom:24px;">
+    <h3>👶 Congenital Hypothyroidism — Key Facts</h3>
+    <div class="grid-2">
+      <div>
+        <ul class="hl">
+          <li>Occurs in ~1/2,000–4,000 newborns</li>
+          <li star>Screening: TSH or T4 from heel-prick blood sample</li>
+          <li>Main causes: Thyroid dysgenesis 65%, Inborn errors 30%, TSH-R antibody-mediated 5%</li>
+          <li warn>Permanent neurologic damage if treatment delayed</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Clinical Signs (if present)</h4>
+        <ul class="hl">
+          <li>Prolonged jaundice, Enlarged tongue (macroglossia)</li>
+          <li>Hypotonia, Umbilical hernia</li>
+          <li>Feeding difficulties, Delayed bone maturation</li>
+        </ul>
+        <h4>Treatment</h4>
+        <ul class="hl">
+          <li star>LT4 10–15 μg/kg/day; early initiation → normal IQ</li>
+          <li>Cardiac defects 4× more common in affected infants</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Antithyroid Antibodies — Clinical Use</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-navy"><th>Antibody</th><th>Disease</th><th>Clinical Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>TRAb / TSI</strong> (TSH Receptor Antibodies)</td><td>Graves' disease</td><td>Confirms Graves' when presentation unclear; monitor in pregnancy (crosses placenta → neonatal thyrotoxicosis); high TSI → significant risk</td></tr>
+        <tr><td><strong>Anti-TPO</strong> (Antithyroid Peroxidase)</td><td>Hashimoto's / Autoimmune hypothyroidism</td><td><strong>Most sensitive</strong> — present in almost ALL autoimmune hypothyroidism; annual 4% risk of progression to overt hypo when TPO+ with subclinical hypo</td></tr>
+        <tr><td><strong>Anti-Tg</strong> (Antithyroglobulin)</td><td>Hashimoto's</td><td>Less specific than TPO; positive Tg antibodies → falsely LOW thyroglobulin levels in immunoassays</td></tr>
+        <tr><td><strong>Thyroglobulin (Tg)</strong></td><td>Thyroid cancer monitoring</td><td>Should be undetectable after thyroidectomy/radioiodine ablation; elevated = residual/recurrent disease. Anti-Tg interferes!</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Thyroid Nodules — Ultrasound Risk Stratification</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr class="th-rose"><th>Sonographic Pattern</th><th>Risk of Malignancy</th><th>Cancer Risk</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hypoechoic solid nodules</strong></td><td>Highly suggestive of malignancy</td><td>&lt;90% cancer risk</td></tr>
+        <tr><td><strong>Isoechoic solid nodules</strong></td><td>Lower likelihood of cancer</td><td>5–10% cancer risk</td></tr>
+        <tr><td><strong>Spongiform nodules / Simple cysts</strong></td><td>Benign</td><td>&lt;3% cancer risk</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-teal">
+    <span class="alert-icon">🔍</span>
+    <div><strong>Pemberton's Sign:</strong> Facial flushing when arms are raised above head → suggests thoracic inlet obstruction (large substernal goiter). ≥70% tracheal compression needed for true airway compromise.</div>
+  </div>
+
+  <div class="sec-label">Protein Binding of Thyroid Hormones</div>
+  <div class="card card-amber" style="margin-bottom:24px;">
+    <h3>🔗 Protein Binding — Why It Matters</h3>
+    <ul class="hl">
+      <li>~99.98% of T4 and 99.7% of T3 are protein-bound</li>
+      <li>70% bound to TBG (Thyroxine-Binding Globulin) | 15% albumin | &lt;15% TBPA/transthyretin</li>
+      <li star>Only the FREE (unbound) fraction is biologically active</li>
+      <li warn>Conditions altering TBG: Pregnancy/estrogens/OCP → ↑ TBG (↑ total but normal free = euthyroid); Androgens/glucocorticoids → ↓ TBG; Salicylates displace T4 from TBG</li>
+      <li>TBG deficiency → very low total T4/T3 but normal FREE T4/T3 → patient is euthyroid</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ MCQ -->
+<div class="section" id="mcq">
+  <div class="section-header">
+    <h2>📝 MCQ Practice Review</h2>
+    <p>Click an answer to check. Explanation reveals automatically.</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">1.</span> A 38-year-old woman presents with fatigue, TSH 8.2 mU/L, and free T4 within the normal range. What is the most appropriate diagnosis?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',1)">A. Overt hypothyroidism</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',1)">B. Subclinical hypothyroidism</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',1)">C. Euthyroid sick syndrome</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',1)">D. Hashitoxicosis</div>
+    </div>
+    <div class="mcq-explain" id="exp1"><strong>B is correct.</strong> Subclinical hypothyroidism = elevated TSH with NORMAL free T4. The patient has symptoms but the hormone levels don't yet show overt dysfunction. Overt hypothyroidism requires both elevated TSH AND low FT4. Key: TSH is the MORE sensitive screening test — it rises before T4 falls.</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">2.</span> A patient on isoniazid (INH) for TB develops peripheral neuropathy. Which vitamin deficiency is responsible, and what is the treatment?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',2)">A. Vitamin B1 (Thiamine) — thiamine supplementation</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',2)">B. Vitamin B9 (Folate) — folic acid supplementation</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',2)">C. Vitamin B6 (Pyridoxine) — pyridoxine supplementation</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',2)">D. Vitamin B12 (Cobalamin) — cyanocobalamin supplementation</div>
+    </div>
+    <div class="mcq-explain" id="exp2"><strong>C is correct.</strong> INH interferes with B6 (pyridoxine) metabolism. Pyridoxine is a coenzyme for transamination, decarboxylation, and neurotransmitter synthesis (serotonin, GABA). Deficiency causes peripheral neuropathy, seizures, microcytic anemia. Pyridoxine supplementation is routinely given with INH therapy.</div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">3.</span> A 55-year-old woman with fatigue, cold intolerance, bradycardia, and myxedema has TSH 18 mU/L and FT4 0.4 ng/dL. What antibiotic (if given for another indication) should be used CAUTIOUSLY due to the risk of hypoglycemia?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',3)">A. Amoxicillin</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',3)">B. Levofloxacin</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',3)">C. Azithromycin</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',3)">D. Clindamycin</div>
+    </div>
+    <div class="mcq-explain" id="exp3"><strong>B is correct.</strong> Fluoroquinolones (ciprofloxacin, levofloxacin) block ATP-sensitive K⁺ channels in β-cell membranes → ↑ insulin secretion → hypoglycemia. This is especially dangerous in elderly diabetic patients taking insulin/sulfonylureas. The clinical scenario (hypothyroid woman) is contextual — the question tests drug knowledge of fluoroquinolone-induced hypoglycemia.</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">4.</span> Which of the following is MOST SENSITIVE for the diagnosis of Hashimoto's thyroiditis?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',4)">A. Anti-thyroglobulin antibody (Anti-Tg)</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',4)">B. TSH receptor antibody (TRAb)</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',4)">C. Anti-thyroid peroxidase (Anti-TPO)</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',4)">D. Thyroid-stimulating immunoglobulin (TSI)</div>
+    </div>
+    <div class="mcq-explain" id="exp4"><strong>C is correct.</strong> Anti-TPO is the MOST SENSITIVE marker for autoimmune hypothyroidism (Hashimoto's) — present in nearly ALL cases. Anti-Tg may also be present but is less specific. TRAb/TSI are markers of Graves' disease. Remember: TPO+ subclinical hypothyroidism → 4% annual risk of progression to overt hypothyroidism.</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">5.</span> A patient on parenteral nutrition develops hypokalemia, hypophosphatemia, and hypomagnesemia. What syndrome does this represent, and what is the underlying mechanism?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',5)">A. Wernicke's encephalopathy — thiamine deficiency from carbohydrate load</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',5)">B. Refeeding syndrome — rapid glucose infusion causes insulin surge → intracellular electrolyte shift</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',5)">C. Azotemia — excessive protein administration causing BUN elevation</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',5)">D. SIADH — ADH oversecretion from central venous catheter placement</div>
+    </div>
+    <div class="mcq-explain" id="exp5"><strong>B is correct.</strong> Refeeding syndrome occurs in malnourished patients given rapid nutrition. The glucose load triggers insulin secretion → drives K⁺, PO₄, and Mg²⁺ into cells → serum levels plummet. This can cause cardiac arrhythmias, respiratory failure, and seizures. Monitoring electrolytes (especially the "PO₄ triad" of K, PO₄, Mg) is mandatory in PN.</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">6.</span> A 30-year-old woman presents with bulging eyes, goiter, tachycardia, and heat intolerance. TSH &lt;0.01, FT4 3.8 ng/dL. Which RAIU finding would BEST support the diagnosis of Graves' disease over subacute thyroiditis?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',6)">A. Low RAIU with tender thyroid</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',6)">B. High, diffuse RAIU uptake throughout the gland</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',6)">C. Normal RAIU with hot nodule</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',6)">D. Low RAIU with no thyroid uptake</div>
+    </div>
+    <div class="mcq-explain" id="exp6"><strong>B is correct.</strong> Graves' disease = DIFFUSE, HIGH RAIU (↑ synthesis throughout the gland from TSI stimulation). Subacute thyroiditis = LOW RAIU (pre-formed hormone leaks from inflamed thyroid; synthesis is suppressed). A focal hot area suggests toxic adenoma. Factitious thyrotoxicosis has very low/absent uptake.</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">7.</span> For a hospitalized obese Filipino woman, which waist circumference threshold classifies her as having ABDOMINAL OBESITY by WHO Asia-Pacific criteria?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',7)">A. ≥85 cm</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',7)">B. ≥88 cm</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',7)">C. ≥80 cm</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',7)">D. ≥90 cm</div>
+    </div>
+    <div class="mcq-explain" id="exp7"><strong>C is correct.</strong> Asian women: ≥80 cm = abdominal obesity. Asian men: ≥90 cm. These are LOWER than Western cutoffs (≥88 cm women, ≥102 cm men) because Asians develop metabolic complications at lower body fat levels. Waist circumference is a better predictor of diabetes risk than BMI alone.</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">8.</span> A patient taking PTU for hyperthyroidism develops jaundice and elevated liver enzymes. What is the best next step?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',8)">A. Reduce the dose of PTU</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',8)">B. Switch to a lower dose and monitor LFTs weekly</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',8)">C. STOP PTU immediately and consider alternative therapy</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',8)">D. Add methimazole alongside PTU at reduced doses</div>
+    </div>
+    <div class="mcq-explain" id="exp8"><strong>C is correct.</strong> Major adverse effects of antithyroid drugs require immediate discontinuation. PTU's major side effects include hepatitis/fulminant liver failure (PTU-specific) and agranulocytosis (&lt;1%). Methimazole/carbimazole can cause cholestasis, vasculitis, and agranulocytosis. These are NOT dose-dependent — even at low doses, they can occur. "Stop immediately if major side effects occur."</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">9.</span> A patient with critical illness has TSH 0.04, FT4 0.7 ng/dL (low normal), and T3 markedly low. Clinically, she does NOT appear hypothyroid. What is the most appropriate management?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',9)">A. Start levothyroxine immediately</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',9)">B. Order radioiodine scan to evaluate thyroid uptake</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',9)">C. Treat the underlying illness; this is likely sick euthyroid syndrome</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',9)">D. Start T3 replacement as deiodinase activity is impaired</div>
+    </div>
+    <div class="mcq-explain" id="exp9"><strong>C is correct.</strong> Sick Euthyroid Syndrome (Non-thyroidal illness): Abnormal TFTs in systemic illness are ADAPTIVE, not true thyroid disease. Treatment is rarely indicated — treat the underlying condition. Thyroid hormones are altered as a protective response. Do not confuse this with true hypothyroidism requiring replacement.</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">10.</span> Which condition presents with HIGH serum PTH but symptoms of HYPOCALCEMIA?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',10)">A. Primary hyperparathyroidism</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',10)">B. Hypercalcemia of malignancy</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',10)">C. Pseudohypoparathyroidism (Albright's Hereditary Osteodystrophy)</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',10)">D. Vitamin D toxicity</div>
+    </div>
+    <div class="mcq-explain" id="exp10"><strong>C is correct.</strong> This is the classic pattern of HORMONE RESISTANCE. In pseudohypoparathyroidism, the PTH receptor or post-receptor pathway is defective (GNAS1 mutation). PTH is high (pituitary correctly responds to low calcium by making more PTH) but the target organ (kidney, bone) can't respond → persistent hypocalcemia despite high PTH. This exemplifies the pathophysiologic triad of Hormone Resistance.</div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">11.</span> A 32-year-old Filipino woman has regular menstrual cycles but was found to have FBS of 5.9 mmol/L (106 mg/dL) on annual PE. She is asymptomatic with BMI 24 kg/m². What is the most appropriate next step?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',11)">A. Diagnose diabetes and start metformin</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',11)">B. Reassure and repeat in 5 years</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',11)">C. Order OGTT to evaluate for prediabetes or diabetes</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',11)">D. Repeat FBS on a separate day to confirm diabetes</div>
+    </div>
+    <div class="mcq-explain" id="exp11"><strong>C is correct.</strong> FBS 100–125 mg/dL = Impaired Fasting Glucose (prediabetes range). The OGTT is indicated for patients with prediabetes (increased fasting glucose) to detect subtle T2DM and impaired glucose tolerance. It also detects postprandial hyperglycemia that FBS alone may miss. FBS ≥126 requires repeat confirmation; for borderline/prediabetes, OGTT is the next step.</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="mcq-card">
+    <p class="mcq-q"><span class="mcq-num">12.</span> A patient receiving long-term PN develops elevated bilirubin, elevated alkaline phosphatase, and fatty changes on liver biopsy. What is this complication called, and how is it managed?</p>
+    <div class="mcq-opts">
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',12)">A. Azotemia — reduce protein in PN formula</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',12)">B. Refeeding syndrome — give IV electrolyte replacement</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'correct',12)">C. PN-associated liver disease (PALD)/Steatosis — transition to enteral feeding when possible</div>
+      <div class="mcq-opt" onclick="checkAnswer(this,'wrong',12)">D. Essential fatty acid deficiency — supplement with lipid emulsion</div>
+    </div>
+    <div class="mcq-explain" id="exp12"><strong>C is correct.</strong> PN-associated liver disease (PALD) is the most serious hepatobiliary complication of long-term PN. It includes steatosis (hepatic fat accumulation), cholestasis, and gallbladder sludge/stones. It can progress to cirrhosis and liver failure. The best management is transitioning to enteral nutrition as soon as feasible, as enteral feeding stimulates bile flow and maintains gut-liver axis integrity.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ BUZZWORDS -->
+<div class="section" id="buzzwords">
+  <div class="section-header">
+    <h2>⚡ Buzzwords & Quick-Fire Facts</h2>
+    <p>Disease → Classic Finding | If you see this → Think that</p>
+  </div>
+
+  <div class="sec-label">Thyroid</div>
+  <div class="buzz-grid">
+    <div class="buzz-item"><span class="buzz-key">Kayser-Fleischer ring</span><span class="buzz-val">Wilson's disease (copper accumulation in cornea)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Exophthalmos (proptosis)</span><span class="buzz-val">Graves' disease ONLY (not all thyrotoxicosis)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Lid lag</span><span class="buzz-val">ANY thyrotoxicosis (sympathetic mediated)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Diffuse HIGH RAIU</span><span class="buzz-val">Graves' disease</span></div>
+    <div class="buzz-item"><span class="buzz-key">LOW RAIU + thyrotoxicosis</span><span class="buzz-val">Thyroiditis (subacute, postpartum, painless)</span></div>
+    <div class="buzz-item"><span class="buzz-key">TRAb / TSI positive</span><span class="buzz-val">Graves' disease</span></div>
+    <div class="buzz-item"><span class="buzz-key">Anti-TPO positive (sensitive)</span><span class="buzz-val">Hashimoto's thyroiditis</span></div>
+    <div class="buzz-item"><span class="buzz-key">Thyroglobulin elevated after thyroidectomy</span><span class="buzz-val">Residual/recurrent thyroid cancer</span></div>
+    <div class="buzz-item"><span class="buzz-key">Apathetic hyperthyroidism</span><span class="buzz-val">Elderly patient with thyrotoxicosis presenting as fatigue/depression, not classic hyperadrenergic signs</span></div>
+    <div class="buzz-item"><span class="buzz-key">Pemberton's sign (+)</span><span class="buzz-val">Facial flushing on arm elevation → substernal goiter / thoracic inlet obstruction</span></div>
+    <div class="buzz-item"><span class="buzz-key">TSH ↑ + FT4 normal</span><span class="buzz-val">Subclinical hypothyroidism</span></div>
+    <div class="buzz-item"><span class="buzz-key">TSH ↓ + T3 ↑ + FT4 normal</span><span class="buzz-val">T3 thyrotoxicosis</span></div>
+    <div class="buzz-item"><span class="buzz-key">Myxedema coma</span><span class="buzz-val">IV LT4 200–400 μg bolus + hydrocortisone 50mg IV q6h + ventilatory support</span></div>
+    <div class="buzz-item"><span class="buzz-key">Hypoechoic solid nodule</span><span class="buzz-val">&lt;90% cancer risk — FNA indicated</span></div>
+    <div class="buzz-item"><span class="buzz-key">PTU preferred over methimazole</span><span class="buzz-val">1st trimester pregnancy / thyroid storm / methimazole intolerance</span></div>
+    <div class="buzz-item"><span class="buzz-key">Teprotumumab</span><span class="buzz-val">Treatment for Graves' ophthalmopathy (anti-IGF-1R / TSH-R)</span></div>
+  </div>
+
+  <div class="sec-label">Glucose & Diabetes</div>
+  <div class="buzz-grid">
+    <div class="buzz-item"><span class="buzz-key">Classic triad DM</span><span class="buzz-val">Polyuria + Polydipsia + Polyphagia</span></div>
+    <div class="buzz-item"><span class="buzz-key">Kussmaul breathing + fruity breath</span><span class="buzz-val">DKA (diabetic ketoacidosis)</span></div>
+    <div class="buzz-item"><span class="buzz-key">HbA1c ≥6.5%</span><span class="buzz-val">Diabetes mellitus</span></div>
+    <div class="buzz-item"><span class="buzz-key">HbA1c 5.7–6.4%</span><span class="buzz-val">Prediabetes</span></div>
+    <div class="buzz-item"><span class="buzz-key">FBS ≥126 (confirmed)</span><span class="buzz-val">DM; asymptomatic needs repeat testing</span></div>
+    <div class="buzz-item"><span class="buzz-key">RBS ≥200 + symptoms</span><span class="buzz-val">DM — single visit diagnosis</span></div>
+    <div class="buzz-item"><span class="buzz-key">Glucose &lt;54 mg/dL</span><span class="buzz-val">Symptomatic hypoglycemia (autonomic onset)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Glucose &lt;36 mg/dL</span><span class="buzz-val">Neuroglycopenia (cognitive deterioration)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Glucose &lt;20 mg/dL</span><span class="buzz-val">Usually in coma</span></div>
+    <div class="buzz-item"><span class="buzz-key">Beta-blocker + DM</span><span class="buzz-val">Masks hypoglycemia symptoms (tremors, tachycardia) — use with caution</span></div>
+    <div class="buzz-item"><span class="buzz-key">Fluoroquinolone + diabetic patient</span><span class="buzz-val">Risk of hypoglycemia (blocks β-cell K⁺ channels)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Schizophrenia + atypical antipsychotics</span><span class="buzz-val">Screen for DM — clozapine/olanzapine → insulin resistance</span></div>
+    <div class="buzz-item"><span class="buzz-key">TB + DM</span><span class="buzz-val">Screen both — hyperglycemia impairs immune defense against M. tuberculosis</span></div>
+    <div class="buzz-item"><span class="buzz-key">Lowest hypoglycemia risk drug combo</span><span class="buzz-val">Metformin + SGLT2 inhibitor (neither stimulates insulin directly)</span></div>
+    <div class="buzz-item"><span class="buzz-key">2nd defense against hypoglycemia</span><span class="buzz-val">Glucagon (1st = ↓insulin; 3rd = epinephrine)</span></div>
+  </div>
+
+  <div class="sec-label">Nutrition</div>
+  <div class="buzz-grid">
+    <div class="buzz-item"><span class="buzz-key">Pellagra (3Ds + D)</span><span class="buzz-val">Niacin (B3) deficiency — Dermatitis, Diarrhea, Dementia, Death</span></div>
+    <div class="buzz-item"><span class="buzz-key">Scurvy</span><span class="buzz-val">Vitamin C deficiency — bleeding gums, perifollicular hemorrhage, poor wound healing</span></div>
+    <div class="buzz-item"><span class="buzz-key">Beriberi (wet)</span><span class="buzz-val">Thiamine (B1) deficiency — cardiomegaly, HF, edema</span></div>
+    <div class="buzz-item"><span class="buzz-key">Beriberi (dry)</span><span class="buzz-val">Thiamine (B1) deficiency — peripheral neuropathy</span></div>
+    <div class="buzz-item"><span class="buzz-key">Wernicke-Korsakoff</span><span class="buzz-val">Thiamine deficiency — Ataxia + Ophthalmoplegia + Confusion (WKS)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Rickets (children) / Osteomalacia (adults)</span><span class="buzz-val">Vitamin D deficiency</span></div>
+    <div class="buzz-item"><span class="buzz-key">Night blindness + xerophthalmia</span><span class="buzz-val">Vitamin A deficiency</span></div>
+    <div class="buzz-item"><span class="buzz-key">Megaloblastic anemia + Neurologic symptoms</span><span class="buzz-val">B12 deficiency (NOT folate alone — folate masks neuro)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Neural tube defects (NTD)</span><span class="buzz-val">Folate deficiency during pregnancy</span></div>
+    <div class="buzz-item"><span class="buzz-key">Raw egg whites → biotin deficiency</span><span class="buzz-val">Avidin binds and prevents biotin absorption</span></div>
+    <div class="buzz-item"><span class="buzz-key">Keshan disease (cardiomyopathy)</span><span class="buzz-val">Selenium deficiency</span></div>
+    <div class="buzz-item"><span class="buzz-key">Wilson's disease</span><span class="buzz-val">Copper excess (ATP7B mutation) → Kayser-Fleischer ring, liver disease, psychiatric</span></div>
+    <div class="buzz-item"><span class="buzz-key">Acrodermatitis enterohepatica</span><span class="buzz-val">Zinc deficiency — poor wound healing, taste changes</span></div>
+  </div>
+
+  <div class="sec-label">Obesity & Nutrition Support</div>
+  <div class="buzz-grid">
+    <div class="buzz-item"><span class="buzz-key">Prader-Willi syndrome</span><span class="buzz-val">Most common SYNDROMIC cause of obesity; paternal chr 15 deletion</span></div>
+    <div class="buzz-item"><span class="buzz-key">MC4R mutation</span><span class="buzz-val">Most common MONOGENIC cause (~5% early-onset obesity)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Asian waist ≥90cm men / ≥80cm women</span><span class="buzz-val">Abdominal obesity (metabolic risk)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Visceral fat</span><span class="buzz-val">Most metabolically harmful; ↑ DM, HTN, CVD, dyslipidemia</span></div>
+    <div class="buzz-item"><span class="buzz-key">BMI Paradox</span><span class="buzz-val">Elderly/sarcopenic: low BMI ≠ healthy; high BMI ≠ unhealthy (muscle)</span></div>
+    <div class="buzz-item"><span class="buzz-key">GLIM criteria</span><span class="buzz-val">1 phenotypic (weight loss/low BMI/↓muscle) + 1 etiologic (↓intake or inflammation) = malnutrition</span></div>
+    <div class="buzz-item"><span class="buzz-key">"If the gut works, use it"</span><span class="buzz-val">Golden rule — EN always preferred over PN</span></div>
+    <div class="buzz-item"><span class="buzz-key">Refeeding syndrome hallmarks</span><span class="buzz-val">↓K⁺ + ↓PO₄ + ↓Mg²⁺ (electrolytes shift intracellularly)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Most common PN complication</span><span class="buzz-val">Catheter-related infection (nosocomial bloodstream infections; 12–25% mortality)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Most common non-infectious PN complication</span><span class="buzz-val">Catheter occlusion (50% of CVCs)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Elemental/semi-elemental formula</span><span class="buzz-val">For malabsorption / impaired GI function — pre-digested nutrients</span></div>
+    <div class="buzz-item"><span class="buzz-key">Central PN vs Peripheral PN cutoff</span><span class="buzz-val">Central &gt;14 days; Peripheral &lt;14 days; Central can handle higher osmolarity</span></div>
+  </div>
+
+  <div class="sec-label">Endocrine Approach</div>
+  <div class="buzz-grid">
+    <div class="buzz-item"><span class="buzz-key">High hormone + Low trophic</span><span class="buzz-val">Primary end-organ EXCESS (autonomy)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Low hormone + High trophic</span><span class="buzz-val">Primary end-organ FAILURE (deficiency)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Low hormone + Low trophic</span><span class="buzz-val">Central/secondary failure (pituitary or hypothalamus)</span></div>
+    <div class="buzz-item"><span class="buzz-key">High hormone + High trophic + Deficiency phenotype</span><span class="buzz-val">Hormone RESISTANCE</span></div>
+    <div class="buzz-item"><span class="buzz-key">Pituitary apoplexy</span><span class="buzz-val">Sudden headache + vision loss + ophthalmoplegia — EMERGENCY; infarction of pituitary tumor</span></div>
+    <div class="buzz-item"><span class="buzz-key">Dexamethasone suppression test</span><span class="buzz-val">Diagnoses Cushing's syndrome (excess cortisol); SUPPRESS the excess</span></div>
+    <div class="buzz-item"><span class="buzz-key">ACTH stimulation test</span><span class="buzz-val">Diagnoses adrenal insufficiency (deficiency); STIMULATE the deficient gland</span></div>
+    <div class="buzz-item"><span class="buzz-key">Never image before biochemical diagnosis</span><span class="buzz-val">Step 3 comes AFTER Step 2 biochemical confirmation</span></div>
+    <div class="buzz-item"><span class="buzz-key">Moon facies + Buffalo hump + Striae + Proximal weakness</span><span class="buzz-val">Cushing's syndrome (cortisol excess)</span></div>
+    <div class="buzz-item"><span class="buzz-key">Acanthosis nigricans + Central obesity</span><span class="buzz-val">Insulin resistance pattern</span></div>
+    <div class="buzz-item"><span class="buzz-key">MEN 1 ("3 Ps")</span><span class="buzz-val">Pituitary + Parathyroid + Pancreatic tumors</span></div>
+    <div class="buzz-item"><span class="buzz-key">MEN 2 (RET protooncogene)</span><span class="buzz-val">Medullary thyroid carcinoma + Pheochromocytoma ± Hyperparathyroidism (MEN2A)</span></div>
+  </div>
+
+  <div class="sec-label">Quick Comparison Flowcharts</div>
+  <div class="flow-wrap">
+    <h3>🔄 Quick Diagnostic Flowchart — Primary vs. Secondary vs. Resistance</h3>
+    <div style="overflow-x:auto;">
+      <table style="min-width:600px;">
+        <thead><tr class="th-navy"><th>Scenario</th><th>Final Hormone</th><th>Trophic Hormone</th><th>Clinical Features</th><th>Diagnosis</th></tr></thead>
+        <tbody>
+          <tr><td>Primary hypothyroidism</td><td><span class="badge badge-down">↓ T4</span></td><td><span class="badge badge-up">↑ TSH</span></td><td>Hypo symptoms</td><td>Thyroid gland failure</td></tr>
+          <tr><td>Central (secondary) hypothyroidism</td><td><span class="badge badge-down">↓ T4</span></td><td><span class="badge badge-down">↓ TSH</span></td><td>Hypo symptoms</td><td>Pituitary/hypothalamus failure</td></tr>
+          <tr><td>Primary hyperthyroidism</td><td><span class="badge badge-up">↑ T4</span></td><td><span class="badge badge-down">↓ TSH</span></td><td>Hyper symptoms</td><td>Thyroid autonomy (Graves', toxic nodule)</td></tr>
+          <tr><td>TSH-secreting pituitary tumor</td><td><span class="badge badge-up">↑ T4</span></td><td><span class="badge badge-up">↑ TSH (inappropriately normal/high)</span></td><td>Hyper symptoms</td><td>Secondary hyperthyroidism — HIGH RAIU</td></tr>
+          <tr><td>Thyroid hormone resistance</td><td><span class="badge badge-up">↑ T4/T3</span></td><td><span class="badge badge-normal">Normal/↑ TSH (not suppressed)</span></td><td>Apparent hypo despite high hormones</td><td>TRβ mutation (autosomal dominant)</td></tr>
+          <tr><td>Pseudohypoparathyroidism</td><td><span class="badge badge-down">↓ Calcium</span></td><td><span class="badge badge-up">↑ PTH</span></td><td>Hypocalcemia symptoms</td><td>PTH resistance (GNAS1 mutation)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function checkAnswer(el, result, qNum) {
+  const opts = el.parentElement.querySelectorAll('.mcq-opt');
+  opts.forEach(opt => {
+    opt.onclick = null;
+    opt.style.cursor = 'default';
+  });
+
+  if (result === 'correct') {
+    el.classList.add('correct');
+    el.innerHTML = '✓ ' + el.textContent;
+  } else {
+    el.classList.add('wrong');
+    el.innerHTML = '✗ ' + el.textContent;
+    // Also highlight the correct answer
+    opts.forEach(opt => {
+      if (!opt.classList.contains('wrong')) {
+        opt.classList.add('reveal-correct');
+      }
+    });
+  }
+
+  const exp = document.getElementById('exp' + qNum);
+  if (exp) exp.classList.add('show');
+}
+</script>
+
+</body>
+</html>

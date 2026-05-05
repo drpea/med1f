@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medicine 1 — Infectious Disease High-Yield Reviewer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --cream: #faf8f3;
+    --warm-white: #ffffff;
+    --card-bg: #fffef9;
+    --border: #e8e0d0;
+    --text-dark: #2c2416;
+    --text-mid: #5a4f3c;
+    --text-light: #8a7d6a;
+
+    --blue-dark: #1a4a6e;
+    --blue-mid: #2b6cb0;
+    --blue-light: #ebf5ff;
+    --blue-border: #bee3f8;
+
+    --teal-dark: #1a5c52;
+    --teal-mid: #2c8b7c;
+    --teal-light: #e6faf7;
+    --teal-border: #b2f0e8;
+
+    --red-dark: #7b1c1c;
+    --red-mid: #c53030;
+    --red-light: #fff5f5;
+    --red-border: #fed7d7;
+
+    --amber-dark: #7b4a00;
+    --amber-mid: #d97706;
+    --amber-light: #fffbeb;
+    --amber-border: #fde68a;
+
+    --green-dark: #1a5c2a;
+    --green-mid: #276749;
+    --green-light: #f0fdf4;
+    --green-border: #bbf7d0;
+
+    --purple-dark: #4a1d72;
+    --purple-mid: #7c3aed;
+    --purple-light: #faf5ff;
+    --purple-border: #ddd6fe;
+
+    --pink-dark: #701a3b;
+    --pink-mid: #b83280;
+    --pink-light: #fff5f9;
+    --pink-border: #fbcfe8;
+
+    --nav-h: 60px;
+    --tab-h: 52px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* ── TOP NAV ── */
+  .top-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    background: var(--blue-dark);
+    display: flex; align-items: center;
+    padding: 0 24px;
+    box-shadow: 0 2px 12px rgba(26,74,110,.25);
+  }
+  .top-nav h1 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-size: 1.15rem;
+    letter-spacing: .02em;
+  }
+  .top-nav span {
+    margin-left: 12px;
+    background: rgba(255,255,255,.15);
+    color: #bee3f8;
+    font-size: .72rem;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .nav-right { margin-left: auto; color: #90cdf4; font-size: .8rem; }
+
+  /* ── TAB BAR ── */
+  .tab-bar {
+    position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 99;
+    height: var(--tab-h);
+    background: #1e5a8a;
+    display: flex; align-items: stretch;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 0 18px;
+    color: #90cdf4;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: .82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    border-bottom: 3px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: #fff; background: rgba(255,255,255,.07); }
+  .tab-btn.active { color: #fff; border-bottom-color: #63b3ed; background: rgba(255,255,255,.1); }
+
+  /* ── CONTENT ── */
+  .content {
+    margin-top: calc(var(--nav-h) + var(--tab-h));
+    padding: 28px 24px 60px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .tab-content { display: none; animation: fadeIn .25s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── TYPOGRAPHY ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    color: var(--blue-dark);
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--blue-border);
+  }
+  .section-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--teal-dark);
+    margin: 22px 0 10px;
+  }
+  .section-sub3 {
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin: 16px 0 8px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.04);
+  }
+  .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .card-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  @media(max-width:700px) { .card-row, .card-row3 { grid-template-columns: 1fr; } }
+
+  /* ── CALLOUTS ── */
+  .hy { background: var(--amber-light); border-left: 4px solid var(--amber-mid); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: .92rem; }
+  .hy b { color: var(--amber-dark); }
+  .alert { background: var(--red-light); border-left: 4px solid var(--red-mid); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: .92rem; }
+  .info { background: var(--blue-light); border-left: 4px solid var(--blue-mid); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: .92rem; }
+  .tip { background: var(--green-light); border-left: 4px solid var(--green-mid); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 10px 0; font-size: .92rem; }
+  .buzz { display: inline-block; background: var(--amber-light); border: 1px solid var(--amber-border); color: var(--amber-dark); padding: 2px 8px; border-radius: 20px; font-size: .8rem; font-weight: 700; margin: 2px 2px; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .badge-blue { background: var(--blue-light); color: var(--blue-dark); border: 1px solid var(--blue-border); }
+  .badge-red { background: var(--red-light); color: var(--red-dark); border: 1px solid var(--red-border); }
+  .badge-green { background: var(--green-light); color: var(--green-dark); border: 1px solid var(--green-border); }
+  .badge-amber { background: var(--amber-light); color: var(--amber-dark); border: 1px solid var(--amber-border); }
+  .badge-purple { background: var(--purple-light); color: var(--purple-dark); border: 1px solid var(--purple-border); }
+  .badge-teal { background: var(--teal-light); color: var(--teal-dark); border: 1px solid var(--teal-border); }
+
+  /* ── TABLES ── */
+  .tbl-wrap { overflow-x: auto; margin: 10px 0 18px; border-radius: 8px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: .875rem; background: var(--card-bg); }
+  th {
+    background: var(--blue-dark); color: #fff;
+    padding: 9px 13px; text-align: left;
+    font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+  }
+  td { padding: 8px 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: rgba(235,245,255,.45); }
+  .tbl-teal th { background: var(--teal-dark); }
+  .tbl-amber th { background: var(--amber-dark); }
+  .tbl-red th { background: var(--red-dark); }
+  .tbl-purple th { background: var(--purple-dark); }
+  .tbl-green th { background: var(--green-dark); }
+  .tbl-pink th { background: var(--pink-dark); }
+
+  /* ── FLOWCHARTS ── */
+  .flow { display: flex; flex-direction: column; align-items: center; gap: 0; margin: 14px 0; }
+  .flow-box {
+    background: var(--blue-light);
+    border: 2px solid var(--blue-border);
+    border-radius: 8px;
+    padding: 10px 18px;
+    text-align: center;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--blue-dark);
+    max-width: 360px;
+    width: 100%;
+    position: relative;
+  }
+  .flow-box.amber { background: var(--amber-light); border-color: var(--amber-border); color: var(--amber-dark); }
+  .flow-box.green { background: var(--green-light); border-color: var(--green-border); color: var(--green-dark); }
+  .flow-box.red { background: var(--red-light); border-color: var(--red-border); color: var(--red-dark); }
+  .flow-box.teal { background: var(--teal-light); border-color: var(--teal-border); color: var(--teal-dark); }
+  .flow-box.purple { background: var(--purple-light); border-color: var(--purple-border); color: var(--purple-dark); }
+  .flow-arrow { font-size: 1.4rem; color: var(--text-light); line-height: 1; }
+  .flow-branch { display: flex; gap: 16px; align-items: flex-start; justify-content: center; width: 100%; }
+  .flow-branch-item { display: flex; flex-direction: column; align-items: center; gap: 0; flex: 1; max-width: 220px; }
+  .flow-label { font-size: .72rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: .06em; margin: 3px 0; }
+  .flow-h { display: flex; gap: 14px; align-items: center; width: 100%; justify-content: center; }
+
+  /* ── MCQ ── */
+  .mcq-item { margin-bottom: 18px; }
+  .mcq-q { font-weight: 600; color: var(--text-dark); margin-bottom: 8px; font-size: .93rem; }
+  .mcq-q span { background: var(--blue-dark); color: #fff; font-size: .75rem; padding: 1px 7px; border-radius: 10px; margin-right: 6px; }
+  .mcq-opts label { display: flex; align-items: flex-start; gap: 8px; padding: 6px 10px; border-radius: 6px; cursor: pointer; transition: background .15s; font-size: .88rem; }
+  .mcq-opts label:hover { background: var(--blue-light); }
+  .mcq-opts input { margin-top: 3px; accent-color: var(--blue-mid); flex-shrink: 0; }
+  .mcq-answer {
+    display: none;
+    margin-top: 8px;
+    background: var(--green-light);
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: .875rem;
+  }
+  .mcq-answer .ans-label { font-weight: 700; color: var(--green-dark); font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; }
+  .show-ans-btn {
+    margin-top: 7px;
+    background: none;
+    border: 1px solid var(--blue-border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: .8rem;
+    color: var(--blue-mid);
+    cursor: pointer;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: all .2s;
+  }
+  .show-ans-btn:hover { background: var(--blue-light); }
+
+  /* ── BUZZWORD GRID ── */
+  .buzz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin: 12px 0; }
+  .buzz-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: .875rem;
+  }
+  .buzz-card .bkey { font-weight: 700; color: var(--blue-dark); }
+  .buzz-card .bval { color: var(--text-mid); }
+
+  /* ── MISC ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width:600px) { .two-col { grid-template-columns: 1fr; } }
+  ul, ol { padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: .82rem; background: rgba(0,0,0,.04); padding: 1px 5px; border-radius: 4px; }
+  .star { color: var(--amber-mid); font-weight: 700; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  .phase-bar { display: flex; border-radius: 8px; overflow: hidden; margin: 10px 0; font-size: .8rem; }
+  .phase-seg { flex: 1; padding: 8px 6px; text-align: center; font-weight: 600; color: #fff; }
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <h1>🩺 Medicine 1 — Infectious Disease</h1>
+  <span>High-Yield Reviewer</span>
+  <div class="nav-right">A.Y. 2025–2026</div>
+</nav>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('t1')">6.01 Approach to ID</button>
+  <button class="tab-btn" onclick="showTab('t2')">6.02 Acutely Ill Febrile</button>
+  <button class="tab-btn" onclick="showTab('t3')">6.03 Fever / FUO / Rash</button>
+  <button class="tab-btn" onclick="showTab('t4')">6.04 Antimicrobials</button>
+  <button class="tab-btn" onclick="showTab('t5')">6.05 Vaccination</button>
+  <button class="tab-btn" onclick="showTab('t6')">6.06 HIV/AIDS</button>
+  <button class="tab-btn" onclick="showTab('t7')">🔑 Buzzwords</button>
+  <button class="tab-btn" onclick="showTab('t8')">📝 MCQs</button>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- TAB 1: APPROACH TO ID -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div class="content">
+<div id="t1" class="tab-content active">
+  <div class="section-title">6.01 — Approach to the Patient with Infectious Disease</div>
+
+  <div class="section-sub">Pillars of Infectious Disease (Fathers of Microbiology)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Pioneer</th><th>Key Contribution</th></tr></thead>
+      <tbody>
+        <tr><td><b>Antonie van Leeuwenhoek</b></td><td>First to <em>discover</em> microbes (invented the early microscope)</td></tr>
+        <tr><td><b>Louis Pasteur</b></td><td>Germ Theory — microbes cause disease; developed vaccines</td></tr>
+        <tr><td><b>Robert Koch</b></td><td>Koch's Postulates — specific germ → specific disease</td></tr>
+        <tr><td><b>Alexander Fleming</b></td><td>Discovered first antibiotic (penicillin)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hy"><b>⭐ Germ Theory:</b> Both Pasteur &amp; Koch credited. Microorganisms are the direct cause of infection.</div>
+
+  <div class="section-sub">History Taking — High-Yield Associations</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Exposure/Hx</th><th>Think of…</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4"><b>Exposure</b></td><td>Hospitalized within last 90 days</td><td><span class="badge badge-red">MDRO</span></td></tr>
+        <tr><td>Known colonization history</td><td>Recurrent/resistant infection</td></tr>
+        <tr><td>Healthcare worker</td><td>Occupational exposure</td></tr>
+        <tr><td>Sick contacts (14 days)</td><td>Droplet/contact transmission</td></tr>
+        <tr><td rowspan="2"><b>Social</b></td><td>Unsafe sex / multiple partners</td><td>HBV, HCV, Chlamydia, HIV</td></tr>
+        <tr><td>Gardening / thorn injury</td><td><em>Sporothrix schenckii</em> (sporotrichosis)</td></tr>
+        <tr><td rowspan="4"><b>Diet</b></td><td>Raw/undercooked meat</td><td>Helminths (parasites)</td></tr>
+        <tr><td>Unpasteurized milk</td><td><em>Brucella, Listeria</em></td></tr>
+        <tr><td>Contaminated water</td><td>GI parasites &amp; bacteria</td></tr>
+        <tr><td>Raw shellfish (oysters)</td><td><em>Vibrio vulnificus</em></td></tr>
+        <tr><td rowspan="3"><b>Animal</b></td><td>Dogs</td><td>Lyme disease</td></tr>
+        <tr><td>Cats</td><td>Bartonella</td></tr>
+        <tr><td>Rats</td><td>Leptospirosis</td></tr>
+        <tr><td rowspan="3"><b>Travel</b></td><td>Forest (Palawan)</td><td>Malaria</td></tr>
+        <tr><td>Rural areas</td><td>Japanese B Encephalitis</td></tr>
+        <tr><td>Martha's Vineyard</td><td>Tularemia ("Rabbit Fever")</td></tr>
+        <tr><td rowspan="5"><b>Host</b></td><td>Immunocompromised</td><td>Opportunistic infections</td></tr>
+        <tr><td>Organ transplant (1st 6 mo)</td><td>Highest risk — anti-rejection meds</td></tr>
+        <tr><td>Malnourished</td><td>Impaired immune response</td></tr>
+        <tr><td>Chemotherapy</td><td>Neutropenia → high infection risk</td></tr>
+        <tr><td>Chronic steroids (&gt;1 wk)</td><td>TB reactivation, fungal infections</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Physical Exam — Key Findings</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Finding</th><th>What it Means</th></tr></thead>
+      <tbody>
+        <tr><td><b>Normal fever response</b></td><td>↑1°C = ↑15–20 bpm heart rate</td></tr>
+        <tr><td><b>Relative bradycardia (Faget Sign)</b><br><span class="badge badge-amber">High-Yield</span></td><td>High fever + inappropriately NORMAL/LOW HR<br>→ <em>Typhoid, Dengue, Yellow Fever, Malaria, Lymphoma, Factitious Fever</em></td></tr>
+        <tr><td><b>Scrofula</b></td><td>Large, chronic, non-tender cervical LN → Tuberculosis Lymphadenitis (2nd most common TB type)</td></tr>
+        <tr><td><b>Face → downward rash + post-auricular LAD</b></td><td>Measles</td></tr>
+        <tr><td><b>Vesicular lesions</b></td><td>Varicella</td></tr>
+        <tr><td><b>Rose Spots (abdomen, transient)</b></td><td>Typhoid fever / Salmonellosis</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Diagnosis Hierarchy</div>
+  <div class="card">
+    <div class="section-sub3">🥇 Culture is ALWAYS #1</div>
+    <p>Culture sputum, ascitic fluid, urine, blood, CSF to identify specific organism.</p>
+    <div class="tbl-wrap" style="margin-top:10px;">
+      <table>
+        <thead><tr><th>Test</th><th>Key Points</th></tr></thead>
+        <tbody>
+          <tr><td><b>CBC</b></td><td>Neutrophil predominance → bacterial; Lymphocyte predominance / ↓WBC → viral/TB<br>Platelet ↓ in severe sepsis</td></tr>
+          <tr><td><b>Procalcitonin</b></td><td>&lt;0.5 = normal; &gt;2 = septic shock <span class="badge badge-amber">Bacterial marker</span></td></tr>
+          <tr><td><b>ESR / CRP</b></td><td>Inflammatory markers — higher = more severe; normalize with effective antibiotics</td></tr>
+          <tr><td><b>Dengue NS1 Ag</b></td><td>Days 1–5 of fever; after day 5 use IgM/IgG (best at day 5+)</td></tr>
+          <tr><td><b>Chest X-ray</b></td><td>Pneumonia; CT/MRI/US for abscesses (liver, kidney, psoas)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-sub">Treatment Concepts</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Definition</th><th>When Used</th></tr></thead>
+      <tbody>
+        <tr><td><b>Empiric</b></td><td>Broad-spectrum, covers likely pathogens</td><td>BEFORE culture results; start within 1 hr if sepsis</td></tr>
+        <tr><td><b>Pathogen-directed</b></td><td>Targets specific confirmed organism</td><td>AFTER culture + sensitivity results</td></tr>
+        <tr><td><b>De-escalation</b></td><td>Narrow from empiric to targeted therapy</td><td>When culture identifies pathogen (e.g., Pen-sensitive Strep pneumo → penicillin)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hy"><b>⭐ Classic Scenario:</b> Pneumonia → give empiric broad-spectrum WITHIN 1 HOUR → culture comes back in 3 days → de-escalate to narrow spectrum (pathogen-directed)</div>
+
+  <div class="section-sub">MDROs to Know</div>
+  <div class="tbl-wrap">
+    <table class="tbl-red">
+      <thead><tr><th>MDRO</th><th>Drug of Choice</th></tr></thead>
+      <tbody>
+        <tr><td>ESBL (Extended-spectrum β-lactamase)</td><td>Carbapenems</td></tr>
+        <tr><td>Hospital-Acquired MRSA</td><td>Vancomycin, Linezolid</td></tr>
+        <tr><td>Community-Acquired MRSA</td><td>Tetracycline, Clindamycin, Erythromycin</td></tr>
+        <tr><td>VRE (Vancomycin-resistant Enterococci)</td><td>Linezolid</td></tr>
+        <tr><td>MDR-TB (resistant to INH + RIF)</td><td>2nd-line TB drugs</td></tr>
+        <tr><td>NDM-1 (New Delhi metallo-β-lactamase)</td><td>2nd-line TB drugs</td></tr>
+        <tr><td>Carbapenemase organisms</td><td>BLBLIs (β-lactam/β-lactamase inhibitor combinations)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info"><b>Global Burden:</b> Infectious disease = 2nd leading cause of death worldwide. Most affected: &lt;1 yr old, &gt;70 yr old, low/middle-income countries. In PH: &gt;50% of FUO = tuberculosis.</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- TAB 2: ACUTELY ILL FEBRILE -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div id="t2" class="tab-content">
+  <div class="section-title">6.02 — Approach to the Acutely Ill Febrile Patient</div>
+
+  <div class="section-sub">Dengue — High-Yield Summary</div>
+  <div class="hy"><b>⭐ Case Definition DHF:</b> Fever 2–7 days + hemorrhagic manifestations (+tourniquet test, petechiae, bleeding) + thrombocytopenia + plasma leakage</div>
+
+  <div class="section-sub3">Dengue Phases</div>
+  <div class="phase-bar">
+    <div class="phase-seg" style="background:#e53e3e;">Febrile (2–7 d)<br><small style="font-weight:400">Fever, dehydration, hemorrhage</small></div>
+    <div class="phase-seg" style="background:#d97706;">Critical (24–48 h)<br><small style="font-weight:400">Plasma leak, shock risk, ↓platelet</small></div>
+    <div class="phase-seg" style="background:#276749;">Convalescence (2–4 d)<br><small style="font-weight:400">Platelets ↑, fluid reabsorption (→ overload!)</small></div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="tbl-red">
+      <thead><tr><th>DHF Grade</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td><b>Grade I</b></td><td>Fever + non-specific Sx; only (+) tourniquet test / easy bruising</td></tr>
+        <tr><td><b>Grade II</b></td><td>Grade I + spontaneous bleeding (skin, epistaxis)</td></tr>
+        <tr><td><b>Grade III</b></td><td>Circulatory failure: rapid weak pulse, narrow pulse pressure (&lt;20mmHg), hypotension, cold clammy skin</td></tr>
+        <tr><td><b>Grade IV (DSS)</b></td><td>Profound shock — undetectable BP/pulse</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub3">Dengue Diagnosis Timing</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Test</th><th>Best Window</th></tr></thead>
+      <tbody>
+        <tr><td>NS1 Antigen</td><td>Day <b>1–5</b> of illness (↓ virus as fever drops → false neg)</td></tr>
+        <tr><td>IgM antibody</td><td>Detected by <b>day 5</b>; peaks 2–3 wks; declines 2–3 months</td></tr>
+        <tr><td>IgG</td><td>High in <b>secondary infection</b>; peaks 2 wks; declines 3–6 months</td></tr>
+        <tr><td>RT-PCR</td><td>Early illness (before antibody appears)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert"><b>Dengue Triad (Harrison's):</b> Hemorrhagic manifestations + Plasma leakage + Platelets &lt;100,000/µL</div>
+
+  <div class="section-sub3">Dengvaxia Vaccine Efficacy</div>
+  <div class="card">
+    DENV4: 83.2% → DENV3: 73.6% → DENV1: 58.4% → DENV2: 47.1%<br>
+    <b>Key:</b> Test for antibodies before vaccination — poor outcomes in seronegative individuals. Interval: 0, 6, 12 months.
+  </div>
+
+  <hr>
+  <div class="section-sub">Influenza — Avian (H5N1) vs Swine (H1N1)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th></th><th>Avian H5N1</th><th>Swine H1N1</th></tr></thead>
+      <tbody>
+        <tr><td><b>Exposure</b></td><td>Contact with poultry</td><td>Human-to-human spread</td></tr>
+        <tr><td><b>Key Concept</b></td><td>HPAI = H5 &amp; H7 strains</td><td>Triple reassortment (human + swine + avian genes)</td></tr>
+        <tr><td><b>Infectiousness</b></td><td>1 day before symptoms → fever resolution</td><td>Same; contagious 7 days post-illness onset</td></tr>
+        <tr><td><b>High Risk Groups</b></td><td>Younger age = lower complication risk</td><td>Children &lt;5, elderly, pregnant, obese, immunosuppressed</td></tr>
+        <tr><td><b>Treatment</b></td><td>Neuraminidase inhibitors</td><td>Oseltamivir (Tamiflu) 75mg BID ×5 days — START WITHIN 48H</td></tr>
+        <tr><td><b>Vaccines</b></td><td>Not commercially available (govt. distributes in outbreaks)</td><td>Pandemrix (1 dose); Celvagan (2 doses, 3 wks apart)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hy"><b>Antigenic Drift:</b> Gradual point mutations → new strain → reason for new vaccines each year<br>
+  <b>Antigenic Shift:</b> Abrupt major change → new subtype → pandemic potential</div>
+
+  <hr>
+  <div class="section-sub">Rabies — Post-Exposure Management</div>
+  <div class="tbl-wrap">
+    <table class="tbl-purple">
+      <thead><tr><th>Category</th><th>Exposure Type</th><th>Management</th></tr></thead>
+      <tbody>
+        <tr><td><b>I</b></td><td>Touching/feeding animal; licking intact skin</td><td>Wash with soap &amp; water. No vaccine needed.</td></tr>
+        <tr><td><b>II</b></td><td>Nibbling uncovered skin; minor scratch without bleeding</td><td>Wash wound + Start vaccine (0, 3, 7, 14, 28 days)</td></tr>
+        <tr><td><b>III</b></td><td>Transdermal bites, licks on broken skin/mucosa</td><td>Wash + Vaccine + <b>Rabies Immune Globulin (RIG)</b> immediately</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="alert"><b>⭐ Rabies:</b> Once neurologic symptoms appear → 100% fatal. Incubation: 20–90 days. Domestic dogs/cats transmit in PH — <b>EXCEPT RATS</b>.</div>
+
+  <hr>
+  <div class="section-sub">COVID-19 High-Yield Summary</div>
+  <div class="card-row">
+    <div class="card">
+      <div class="section-sub3">Epidemiology</div>
+      <ul>
+        <li>R₀ = 1.5–3.5 (inherent transmissibility)</li>
+        <li>Incubation: 2–14 days (avg ~5 days)</li>
+        <li>Infectious: 2 days BEFORE symptoms onset</li>
+        <li>Primary transmission: Respiratory droplets (1–2 m)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="section-sub3">Disease Profile</div>
+      <ul>
+        <li>80% — mild to moderate (outpatient)</li>
+        <li>15% — lower resp tract → hospitalization</li>
+        <li>3–5% — ICU / ventilator</li>
+        <li>0.5–1% — death</li>
+        <li>18% — completely asymptomatic</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Severity</th><th>Symptoms</th><th>Treatment</th></tr></thead>
+      <tbody>
+        <tr><td>Asymptomatic/Mild</td><td>Fever, cough, taste/smell changes</td><td>Antivirals (Remdesivir historically)</td></tr>
+        <tr><td>Moderate</td><td>Pneumonia on CXR</td><td>Antivirals</td></tr>
+        <tr><td>Severe</td><td>Hypoxemia, hypercoagulability</td><td>O₂ + Antivirals + Steroids + Enoxaparin</td></tr>
+        <tr><td>Critical</td><td>Resp failure, shock, multi-organ failure</td><td>Intubation + Steroids (Dexamethasone) + Enoxaparin</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub3">COVID-19 Diagnosis</div>
+  <div class="card">
+    <b>Gold Standard: RT-PCR</b> (nucleic acid amplification test — NAAT)<br>
+    Use: Sterile Dacron/rayon swabs with <b>plastic shafts</b> (NOT cotton/wooden/calcium alginate)<br>
+    LRT specimens (BAL, ETA) have <b>higher sensitivity</b> than nasopharyngeal<br>
+    <span class="badge badge-amber">Key:</span> RT-PCR <b>can NEVER give false positive</b> but CAN give false negative<br>
+    Serology (IgG/IgM): Only for detecting past infection — NOT for active diagnosis
+  </div>
+
+  <div class="section-sub3">CT Findings</div>
+  <div class="hy">Bilateral → peripheral distribution → lower lobes → <b>"Ground-Glass" opacification</b> (classic viral pneumonia pattern)</div>
+
+  <div class="section-sub3">COVID Variants of Concern</div>
+  <div class="tbl-wrap">
+    <table class="tbl-teal">
+      <thead><tr><th>Variant</th><th>Origin</th><th>Key Feature</th></tr></thead>
+      <tbody>
+        <tr><td>Alpha (B.1.1.7)</td><td>UK (May 2020)</td><td>Spreads more easily</td></tr>
+        <tr><td>Beta (B.1.351)</td><td>South Africa</td><td>Some vaccines less effective</td></tr>
+        <tr><td>Delta (B.1.617.2)</td><td>India (Oct 2020)</td><td>5–10x more virus in airway; spreads most easily</td></tr>
+        <tr><td>Omicron (B.1.1.529)</td><td>Multiple (Nov 2021)</td><td>Spreads easily; milder disease with vaccination</td></tr>
+        <tr><td><b>Theta (P.3)</b> — Variant of Interest</td><td><b>Philippines</b> ⭐</td><td>Less transmissible than VoC</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub3">Drugs NO LONGER Used</div>
+  <div class="alert">Hydroxychloroquine, Lopinavir/Ritonavir, Convalescent plasma, Ivermectin — shown to have NO effect and discontinued.</div>
+
+  <hr>
+  <div class="section-sub">Sepsis — Key Concepts (Harrison's)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Condition</th><th>Key Points</th></tr></thead>
+      <tbody>
+        <tr><td><b>Necrotizing Fasciitis</b></td><td>Most common cause: Group A Streptococcus. <span class="badge badge-red">Emergency</span> → Surgical debridement + broad-spectrum IV abx. Sign: Sudden DECREASE in pain = nerve destruction (bad!)</td></tr>
+        <tr><td><b>Meningococcemia</b></td><td>N. meningitidis. Rash: pink → petechial → purpuric. Starts at ankles/wrists. Rapidly progressive form (10–20%) → purpura, DIC, shock → 50–60% die.</td></tr>
+        <tr><td><b>Ecthyma Gangrenosum</b></td><td>Hemorrhagic vesicles + erythematous rim → central necrosis. Classic for <b>Pseudomonas aeruginosa</b> in neutropenic patients.</td></tr>
+        <tr><td><b>Purpura Fulminans</b></td><td>DIC manifestation: petechiae → purpura → ecchymoses → gangrene. Primary pathogen: N. meningitidis. In asplenic patients: S. pneumoniae, H. influenzae, S. aureus.</td></tr>
+        <tr><td><b>Overwhelming Asplenic Sepsis</b></td><td>58-fold higher mortality vs general population. Most common: S. pneumoniae (40–70%). Also H. influenzae, N. meningitidis.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Comparison: Major Outbreaks</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th></th><th>SARS (CoV-1)</th><th>MERS (CoV)</th><th>Seasonal Flu</th><th>COVID-19 (CoV-2)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Animal Reservoir</b></td><td>Civet cats / bats</td><td>Camels / bats</td><td>Varies</td><td>Unknown (bats/pangolins)</td></tr>
+        <tr><td><b>R₀</b></td><td>1.7–1.8</td><td>0.4–0.7 (community)</td><td>1.4–1.8</td><td>1.5–3.5</td></tr>
+        <tr><td><b>Incubation</b></td><td>4–6 days</td><td>5–6 days</td><td>2 days</td><td>2–14 days</td></tr>
+        <tr><td><b>Case Fatality</b></td><td>11%</td><td>34%</td><td>0.1–0.2%</td><td>0.5–1%</td></tr>
+        <tr><td><b>Transmission</b></td><td>Respiratory droplet</td><td>Inefficient human-human</td><td>Droplet</td><td>Droplet (primary) + Airborne + Fomites</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- TAB 3: FEVER, FUO, RASH -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div id="t3" class="tab-content">
+  <div class="section-title">6.03 — Fever, Fever + Rash, and Fever of Unknown Origin</div>
+
+  <div class="section-sub">Fever Definitions — Must Know Numbers</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td><b>Core Body Temp</b></td><td>36.5–37.5°C</td></tr>
+        <tr><td><b>Mean Temp</b></td><td>36.8°C ± 0.4°C; low at 8 AM, high at 4 PM</td></tr>
+        <tr><td><b>Max Oral Temp</b></td><td>37.2°C at 6 AM; 37.7°C at 4 PM</td></tr>
+        <tr><td><b>Rectal Temp</b></td><td>0.4°C higher than oral</td></tr>
+        <tr><td><b>Lower Esophageal</b></td><td>⭐ Best reflects core temperature</td></tr>
+        <tr><td><b>Hyperpyrexia</b></td><td>&gt;41.5°C — severe infection, CNS hemorrhage</td></tr>
+        <tr><td><b>Fever Response</b></td><td>↑1°C → ↑10 bpm (normal); 15–20 bpm (per some sources)</td></tr>
+        <tr><td><b>Hyperthermia</b></td><td>Uncontrolled ↑ temp exceeding body's ability to lose heat (heat stroke)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hy"><b>⭐ Faget Sign (Relative Bradycardia):</b> High fever + inappropriately NORMAL/LOW heart rate<br>
+  → Typhoid fever, Dengue, Yellow Fever, Malaria, Lymphoma, Factitious Fever<br>
+  <b>NOT</b> associated with simple Salmonellosis (that's Rose Spots)</div>
+
+  <div class="section-sub">Pathogenesis of Fever</div>
+  <div class="flow">
+    <div class="flow-box">Infection → Endotoxins (Gram−) / Enterotoxins (Gram+)</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">Macrophages release cytokines: IL-1, IL-6, TNF</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">Cytokines → Hypothalamic endothelium</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box amber">Produces PGE₂ (via Cyclooxygenase — rate-limiting step)</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box green">PGE₂ + cAMP → ↑ Thermoregulatory set point → FEVER</div>
+  </div>
+  <div class="info"><b>Antipyretics block at:</b> Cyclooxygenase inhibitors (Paracetamol, NSAIDs, ASA) → block PGE₂ production. Glucocorticoids → block phospholipase A → ↓ arachidonic acid.</div>
+
+  <div class="section-sub">Special Populations — Who Won't Show Fever</div>
+  <div class="alert"><b>⭐ Neonates, elderly, chronic hepatic/renal failure</b> — may NOT mount fever even with severe infection!<br>
+  In <b>geriatric patients:</b> decreased sensorium (sleeping all day, difficult to rouse) may be the ONLY clue of infection.</div>
+
+  <hr>
+  <div class="section-sub">Fever of Unknown Origin (FUO)</div>
+  <div class="card">
+    <div class="section-sub3">Definition (ALL must be met)</div>
+    <ul>
+      <li>Fever &gt;38.3°C on <b>at least 2 occasions</b> (24 hrs apart)</li>
+      <li>Duration of illness &gt;<b>3 weeks</b></li>
+      <li>Patient is <b>NOT immunocompromised</b></li>
+      <li>Diagnosis <b>uncertain</b> after thorough workup</li>
+    </ul>
+  </div>
+
+  <div class="section-sub3">FUO Causes by Prevalence</div>
+  <div class="tbl-wrap">
+    <table class="tbl-amber">
+      <thead><tr><th>Category</th><th>Western Countries</th><th>Philippines / Non-Western</th></tr></thead>
+      <tbody>
+        <tr><td>Infection</td><td>~1/5 cases</td><td>&gt;50% — mostly <b>TB</b></td></tr>
+        <tr><td>Non-infectious inflammatory (collagen, vasculitis, granulomatous)</td><td>Common</td><td>Less common</td></tr>
+        <tr><td>Neoplasm (lymphoma most common)</td><td>Common</td><td>Common</td></tr>
+        <tr><td>Undiagnosed</td><td>Higher proportion</td><td>Lower (TB explains most)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hy"><b>⭐ Clinical Pearl:</b> Always suspect TB in PH patient with fever + chronic cough &gt;2 weeks (FUO). Adult-onset Still's Disease = "wastebasket" diagnosis when everything else ruled out.</div>
+
+  <div class="section-sub3">FUO Approach (Flowchart)</div>
+  <div class="flow">
+    <div class="flow-box">Fever ≥38.3°C ×2 occasions + illness &gt;3 wks + non-immunocompromised</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box amber">Stop antibiotics &amp; glucocorticoids (can mask diagnosis)</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">Obligatory investigations (ESR, CRP, CBC, LFTs, blood cultures ×3, UA, CXR, abdominal US, TST/IGRA)</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-h">
+      <div style="text-align:center; flex:1"><div class="flow-label">PDCs Present</div><div class="flow-box green">Guided diagnostic tests</div></div>
+      <div style="text-align:center; flex:1"><div class="flow-label">No PDCs</div><div class="flow-box red">FDG-PET/CT or leukocyte scintigraphy</div></div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">⭐ KEY TECHNIQUE: Repeat H&amp;P EVERY DAY until diagnostic clue found</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-h">
+      <div style="text-align:center; flex:1"><div class="flow-label">Stable</div><div class="flow-box green">Follow-up for new PDCs; consider NSAID Tx</div></div>
+      <div style="text-align:center; flex:1"><div class="flow-label">Deteriorating</div><div class="flow-box red">Further diagnostic tests; therapeutic trial</div></div>
+    </div>
+  </div>
+
+  <div class="hy"><b>FUO Treatment pearl:</b> If TB patient has fever after 6 weeks of anti-TB → Rule out TB, look for other diagnosis (unless MDR-TB suspected)</div>
+
+  <hr>
+  <div class="section-sub">Fever and Rash — High-Yield Diseases</div>
+  <div class="tbl-wrap">
+    <table class="tbl-pink">
+      <thead><tr><th>Disease</th><th>Pathognomonic/Key Feature</th><th>Rash Pattern</th></tr></thead>
+      <tbody>
+        <tr><td><b>Measles (Rubeola)</b></td><td>⭐ <b>Koplik spots</b> (buccal mucosa: bluish-white dots); 3 Cs: Cough, Coryza, Conjunctivitis</td><td>Face → downward; spares palms/soles</td></tr>
+        <tr><td><b>Rubella (German Measles)</b></td><td>⭐ Forchheimer spots (palatal petechiae); adenopathy + arthritis; Togavirus</td><td>Hairline → downward; clears as it spreads</td></tr>
+        <tr><td><b>Varicella (Chickenpox)</b></td><td>⭐ <b>Vesicle on top of erythematous base</b> ("dewdrop on rose petal"); multiple stages simultaneously; involves scalp &amp; mouth</td><td>Trunk → extremities, centripetal</td></tr>
+        <tr><td><b>Herpes Zoster (Shingles)</b></td><td>⭐ Painful <b>dermatomal</b> — ONE SIDE ONLY; vesicles on erythematous base (same as varicella but unilateral)</td><td>Unilateral dermatomal</td></tr>
+        <tr><td><b>HSV Infection</b></td><td>Painful grouped vesicles → pustules → ulcers on <b>mucosal surfaces</b>; HSV1 = oral; HSV2 = genital</td><td>Mucosal — face or genital</td></tr>
+        <tr><td><b>Stevens-Johnson Syndrome (SJS)</b></td><td>⭐ 80% drug-related (severe drug allergy); Erythema → purpuric macules → bullae; Mucosal involvement</td><td>Trunk → extremities; mucosa</td></tr>
+        <tr><td><b>Erythema Multiforme</b></td><td>⭐ <b>Target lesion</b> (circle with dot); milder drug allergy vs SJS</td><td>Elbows, knees, palms, soles</td></tr>
+        <tr><td><b>Syphilis (secondary)</b></td><td>⭐ <b>Scaly papules on PALMS and SOLES</b>; history of STD</td><td>Diffuse + palms/soles</td></tr>
+        <tr><td><b>Erythema Marginatum</b></td><td>Annular papules in waves over trunk; associated with <b>Rheumatic fever</b>; transient (disappears in hours)</td><td>Trunk; wave-like</td></tr>
+        <tr><td><b>RMSF (Rocky Mountain Spotted Fever)</b></td><td>Rickettsia rickettsii; tick bite; rash starts wrists/ankles → spreads centripetally → palms/soles; 10–15% no rash</td><td>Wrists/ankles → trunk → palms/soles</td></tr>
+        <tr><td><b>Typhoid (Rose Spots)</b></td><td>Transient blanching macules/papules 2–4mm on <b>abdomen (trunk)</b>; Salmonella typhi</td><td>Trunk (rose-colored spots)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="section-sub3">Approach to Rash — Physical Exam Framework</div>
+    <ul>
+      <li><b>Type:</b> Macular, papular, vesicular, petechial, purpuric, bullous</li>
+      <li><b>Configuration:</b> Target (EM), annular, confluent</li>
+      <li><b>Arrangement:</b> Unilateral (zoster) vs bilateral</li>
+      <li><b>Distribution:</b> Centripetal (toward trunk) vs centrifugal (toward extremities); face down vs extremities up</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- TAB 4: ANTIMICROBIALS -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div id="t4" class="tab-content">
+  <div class="section-title">6.04 — Principles of Antimicrobial Therapy</div>
+
+  <div class="section-sub">Factors in Antibiotic Selection</div>
+  <div class="card-row">
+    <div class="card">
+      <div class="section-sub3">Spectrum</div>
+      <table><tbody>
+        <tr><td><b>Broad/Wide</b></td><td>Kills Gram+, Gram−, AND anaerobes</td></tr>
+        <tr><td><b>Narrow</b></td><td>Kills only ONE type</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="section-sub3">Bactericidal vs Bacteriostatic</div>
+      <table><tbody>
+        <tr><td><b>Bactericidal</b></td><td>Kills organism → almost all beta-lactams</td></tr>
+        <tr><td><b>Bacteriostatic</b></td><td>Stops replication → TET, Sulfa, Chloramphenicol, Macrolide, Spectinomycin</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="section-sub">Antibiotic Classes — Naming Patterns ⭐</div>
+  <div class="tbl-wrap">
+    <table class="tbl-teal">
+      <thead><tr><th>Class</th><th>Naming Pattern</th><th>Examples</th><th>Mechanism</th></tr></thead>
+      <tbody>
+        <tr><td><b>NRTI</b> (analogy — antiretrovirals use this too)</td><td>-bine, -dine, -sine (except Tenofovir, Abacavir)</td><td>EmtricitaBINE, LamivuDINE, ZidovuDINE</td><td>Nucleoside reverse transcriptase inhibitor</td></tr>
+        <tr><td><b>NNRTI</b></td><td>-vir- in middle</td><td>EfaVIRenz, NeVIRapine</td><td>Non-nucleoside reverse transcriptase inhibitor</td></tr>
+        <tr><td><b>Protease Inhibitors (PI)</b></td><td>-navir</td><td>RitoNAVIR, DaruNAVIR, LopiNAVIR</td><td>Protease inhibitor</td></tr>
+        <tr><td><b>Integrase Inhibitors (INSTI)</b></td><td>-gravir</td><td>DoluteGRAVIR, RalteGRAVIR</td><td>Integrase strand transfer inhibitor</td></tr>
+        <tr><td><b>Beta-lactams</b></td><td>-cillin, ceph-, carbapenem</td><td>Ampicillin, Ceftriaxone, Meropenem</td><td>Cell wall synthesis inhibitor</td></tr>
+        <tr><td><b>Fluoroquinolones</b></td><td>-floxacin</td><td>Levofloxacin, Ciprofloxacin</td><td>DNA gyrase/topoisomerase inhibitor</td></tr>
+        <tr><td><b>Macrolides</b></td><td>-thromycin</td><td>Azithromycin, Clarithromycin</td><td>50S ribosomal subunit (bacteriostatic)</td></tr>
+        <tr><td><b>Glycopeptides</b></td><td>-vancomycin</td><td>Vancomycin, Teicoplanin</td><td>Cell wall synthesis (different site from beta-lactams)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Pharmacodynamics — Time vs Concentration Dependent</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Parameter</th><th>Drugs</th><th>Dosing Strategy</th></tr></thead>
+      <tbody>
+        <tr><td><b>Concentration-Dependent</b></td><td>Cmax/MIC ratio</td><td>Aminoglycosides, Fluoroquinolones</td><td>Once daily HIGH dose; significant post-antibiotic effect (PAE)</td></tr>
+        <tr><td><b>Time-Dependent</b></td><td>T&gt;MIC (time above MIC)</td><td>Beta-lactams, Macrolides, Clindamycin, Vancomycin</td><td>Frequent dosing or prolonged infusion; keep levels above MIC</td></tr>
+        <tr><td><b>AUC/MIC</b></td><td>AUC/MIC ratio</td><td>Vancomycin, Azithromycin, Linezolid, Tigecycline</td><td>Moderate dosing frequency</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hy"><b>⭐ Penicillin:</b> Short half-life → give every 4 hours (time-dependent). <b>Ceftriaxone:</b> Long half-life → once daily dosing. Concentration-dependent antibiotics (aminoglycosides) exhibit <b>Post-Antibiotic Effect (PAE)</b>.</div>
+
+  <div class="section-sub">Oral Bioavailability</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Drugs</th><th>Clinical Implication</th></tr></thead>
+      <tbody>
+        <tr><td><b>Excellent (&gt;90%)</b></td><td>Amoxicillin, Cotrimoxazole (TMP-SMX), Quinolones, Clindamycin, Metronidazole, INH, PZA, Ethambutol, Doxycycline, Rifampin, Chloramphenicol, Linezolid, Fluconazole</td><td>Oral = IV in stable patients; <b>prefer oral when stable</b></td></tr>
+        <tr><td><b>Poor</b></td><td>Vancomycin</td><td>Must give IV for systemic infections; oral ONLY for C. difficile (local colonic action)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">IV → Oral Switch Criteria ⭐</div>
+  <div class="card" style="background: var(--green-light); border-color: var(--green-border);">
+    Switch from IV to PO when ALL of the following:
+    <ul style="margin-top:8px;">
+      <li>✅ Afebrile for 8 hours</li>
+      <li>✅ WBC progressing toward normal</li>
+      <li>✅ Functional gut (can absorb oral medications)</li>
+      <li>✅ Patient feels well</li>
+    </ul>
+  </div>
+
+  <div class="section-sub">Duration of Therapy — Key Associations</div>
+  <div class="tbl-wrap">
+    <table class="tbl-amber">
+      <thead><tr><th>Duration</th><th>Conditions</th></tr></thead>
+      <tbody>
+        <tr><td><b>3 weeks</b></td><td>LGV, Latent syphilis, Legionella</td></tr>
+        <tr><td><b>4 weeks</b></td><td>Chronic otitis media, Chronic sinusitis, <b>Osteomyelitis</b>, Chronic pyelonephritis, <b>Brain abscess</b></td></tr>
+        <tr><td><b>2–4 weeks</b></td><td>Bacterial endocarditis</td></tr>
+        <tr><td><b>3 months</b></td><td>Chronic prostatitis, Lung abscess</td></tr>
+        <tr><td><b>6 months</b></td><td><b>TB</b>, Nocardia</td></tr>
+        <tr><td><b>&gt;12 months</b></td><td>Lepromatous leprosy; HIV (lifetime)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Mechanisms of Antibiotic Resistance</div>
+  <div class="tbl-wrap">
+    <table class="tbl-red">
+      <thead><tr><th>Mechanism</th><th>How it Works</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><b>Modified Target Site</b></td><td>Bacteria alter binding protein — antibiotic can't attach</td><td>MRSA (PBP2a — altered penicillin-binding protein via mecA gene)</td></tr>
+        <tr><td><b>Altered Uptake</b><br>(↓ Permeability / ↑ Efflux)</td><td>Efflux pumps expel antibiotics from cell</td><td>Pseudomonas aeruginosa</td></tr>
+        <tr><td><b>Enzymatic Inactivation</b> ⭐ <span class="badge badge-red">Most Common</span></td><td>Enzymes produced by bacteria destroy antibiotic BEFORE it enters cell</td><td>β-lactamases, ESBL, Carbapenemases, AmpC β-lactamases</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Antibiotic Failure — Causes</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td>Inadequate coverage</td><td>Wrong dose (250 mg instead of 500 mg); wrong spectrum for polymicrobial infection</td></tr>
+        <tr><td>Inadequate blood levels</td><td>Poor adherence, malabsorption, rapid drug metabolism</td></tr>
+        <tr><td>Inadequate tissue levels</td><td>Undrained abscess; foreign body; poor perfusion (shock)</td></tr>
+        <tr><td>Drug interaction</td><td>Antagonism: anti-epileptics ↓ rifampicin levels; inactivation: β-lactamase destroys drug</td></tr>
+        <tr><td>Wrong cause</td><td>Viral/fungal infection — antibiotics ineffective. NOT all fevers = bacterial!</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Drug Fever — Clinical Features</div>
+  <div class="card" style="background: var(--amber-light);">
+    <ul>
+      <li>History of recent drug initiation</li>
+      <li>Fever may be low- or high-grade; relative bradycardia</li>
+      <li>Patient appears <b>clinically stable</b> despite persistent fever</li>
+      <li>Labs: ↑WBC, mild eosinophilia, ↑ESR, mildly ↑transaminases, <b>negative blood culture</b></li>
+      <li>⭐ Diagnosis confirmed when fever resolves within <b>48–72 hours</b> after stopping the offending drug</li>
+    </ul>
+  </div>
+
+  <div class="section-sub">Pitfalls in Antibiotic Prescribing</div>
+  <div class="tbl-wrap">
+    <table class="tbl-red">
+      <thead><tr><th>Pitfall</th><th>Why It's Wrong</th></tr></thead>
+      <tbody>
+        <tr><td>Antibiotics for viral/non-infectious fever</td><td>Ineffective; promotes resistance</td></tr>
+        <tr><td>Overuse of combination therapy (3 drugs for 1 bug)</td><td>Toxicity (renal failure, diarrhea)</td></tr>
+        <tr><td>Continuing antibiotics for persistent fever</td><td>Likely not infectious — reassess diagnosis</td></tr>
+        <tr><td>Inadequate source control</td><td>Foreign body/undrained abscess → infection persists regardless of antibiotics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">ESKAPE Organisms (Priority for New Antibiotic Development)</div>
+  <div class="card" style="background: var(--red-light); border-color: var(--red-border);">
+    <b>E</b>nterococcus faecium | <b>S</b>taphylococcus aureus | <b>C</b>lostridium difficile | <b>A</b>cinetobacter baumannii | <b>P</b>seudomonas aeruginosa | <b>E</b>nterobacter
+    <div class="hy" style="margin-top:8px;"><b>Key:</b> Antibiotic development is DECLINING while resistance is INCREASING. Since 1988, only 10 new antibiotics approved.</div>
+  </div>
+
+  <div class="section-sub">Isolation Precautions Summary ⭐</div>
+  <div class="tbl-wrap">
+    <table class="tbl-green">
+      <thead><tr><th></th><th>Airborne</th><th>Droplet</th><th>Contact</th></tr></thead>
+      <tbody>
+        <tr><td><b>Particle Size</b></td><td>&lt;5 µm</td><td>&gt;5 µm (falls within 3–6 ft)</td><td>Direct/indirect contact</td></tr>
+        <tr><td><b>Mask</b></td><td>HCW: N95; Patient: Surgical mask during transport</td><td>HCW: Surgical mask within 3 ft</td><td>Not routinely required</td></tr>
+        <tr><td><b>Room</b></td><td><b>Negative pressure</b>; door CLOSED always</td><td>Private room preferred; door may be open</td><td>Private room or cohorting</td></tr>
+        <tr><td><b>PPE</b></td><td>N95 at ALL times (fit-tested)</td><td>Surgical mask within 3 ft</td><td>Gloves + Gown on room entry</td></tr>
+        <tr><td><b>Diseases</b></td><td>TB (pulm/laryngeal), Measles, Varicella, Disseminated Zoster, SARS</td><td>Influenza, Meningococcal, Pertussis, Mumps, Rubella, H. influenzae</td><td>MRSA, VRE, C. difficile, Scabies, Varicella, MDRO, Norovirus</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hy"><b>PPE Donning Order:</b> Gown → Mask → Goggles/Face Shield → Gloves<br>
+  <b>PPE Doffing Order:</b> Gloves → Goggles/Face Shield → Gown → Mask (remove mask LAST, outside room)<br>
+  <b>Hand hygiene ALWAYS after each step of doffing!</b></div>
+
+  <div class="section-sub">5 Moments of Hand Hygiene</div>
+  <div class="card-row3">
+    <div class="card" style="text-align:center;"><b>1</b> Before touching a patient</div>
+    <div class="card" style="text-align:center;"><b>2</b> Before clean/aseptic procedure</div>
+    <div class="card" style="text-align:center;"><b>3</b> After fluid exposure risk</div>
+    <div class="card" style="text-align:center;"><b>4</b> After touching a patient</div>
+    <div class="card" style="text-align:center;"><b>5</b> After touching patient surroundings</div>
+    <div class="card" style="background:var(--amber-light);"><b>C. difficile / Norovirus:</b> Soap &amp; water ONLY (alcohol has NO sporicidal activity)</div>
+  </div>
+
+  <div class="section-sub">Waste Segregation (PH)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Bag Color</th><th>Type</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr style="background:#f0f0f0;"><td>⬛ Black</td><td>Recyclable</td><td>Papers, plastics, styrofoam, tissue</td></tr>
+        <tr style="background:#f0fff4;"><td>🟩 Green</td><td>Biodegradable</td><td>Food waste, fruit/vegetable peelings</td></tr>
+        <tr style="background:#fffbeb;"><td>🟨 Yellow</td><td>Infectious Waste</td><td>Used gauze, gloves, cotton, catheter, diaper</td></tr>
+        <tr style="background:#fff8e1;"><td>🟨⬛ Yellow + Black Band</td><td>Chemical/Pharmaceutical</td><td>Empty antiseptic bottles, lab reagents, expired drugs, <b>chemotherapy drugs</b>, batteries</td></tr>
+        <tr style="background:#fff0f0;"><td>🟠 Orange</td><td>Radioactive/Nuclear</td><td>I-131, Tc-99m, FDG, contaminated gloves/syringes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- TAB 5: VACCINATION -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div id="t5" class="tab-content">
+  <div class="section-title">6.05 — Adult Vaccination</div>
+
+  <div class="section-sub">Active vs Passive Immunity</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th></th><th>Active (Acquired)</th><th>Passive</th></tr></thead>
+      <tbody>
+        <tr><td><b>Source</b></td><td>Person's own immune system (infection or vaccination)</td><td>Transferred from another person or animal</td></tr>
+        <tr><td><b>Duration</b></td><td>Permanent (immunologic memory)</td><td>Temporary</td></tr>
+        <tr><td><b>Examples</b></td><td>All vaccines</td><td>Transplacental IgG, HTIG, RIG, blood products</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Types of Vaccines — Classification</div>
+  <div class="tbl-wrap">
+    <table class="tbl-teal">
+      <thead><tr><th>Type</th><th>Key Features</th><th>Examples</th></tr></thead>
+      <tbody>
+        <tr><td><b>Live Attenuated</b></td><td>Weakened organism; must replicate; <b>usually 1 dose effective</b>; can cause disease in immunocompromised; cannot give to pregnant women</td><td>MMR, Varicella, Herpes Zoster (ZVL), Yellow Fever, OPV, BCG, Rotavirus, Dengvaxia, Influenza (intranasal spray)</td></tr>
+        <tr><td><b>Inactivated Whole Cell</b></td><td>Killed organism; multiple doses needed; safe for immunocompromised</td><td>Influenza (injectable), IPV, Rabies, Hepatitis A, Japanese encephalitis, Pertussis, Typhoid, Cholera</td></tr>
+        <tr><td><b>Fractional (Subunit/Protein)</b></td><td>Only part of the pathogen</td><td>Hepatitis B, Influenza (acellular), HPV, Acellular Pertussis, Typhoid vaccine</td></tr>
+        <tr><td><b>Toxoids</b></td><td>Inactivated toxins</td><td>Diphtheria toxoid, Tetanus toxoid</td></tr>
+        <tr><td><b>Conjugate Polysaccharide</b></td><td>Polysaccharide linked to protein carrier → better immunogenicity</td><td>PCV13 (pneumococcal), Meningococcal, Haemophilus influenzae</td></tr>
+        <tr><td><b>mRNA Vaccine</b></td><td>Nucleic acid-based; may cause allergic reaction (nanoparticles)</td><td>Pfizer (95% mild, 89% severe), Moderna (94% mild, 100% severe)</td></tr>
+        <tr><td><b>Recombinant Viral Vector</b></td><td>Uses harmless adenovirus; non-replicating; caution in immunocompromised</td><td>AstraZeneca (Ad26), J&amp;J, Gamaleya</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Important Vaccine Rules ⭐</div>
+  <div class="card" style="background: var(--amber-light);">
+    <ul>
+      <li>⭐ 2 live vaccines → give on <b>same day</b>, OR at least <b>4 weeks apart</b></li>
+      <li>Exception: Yellow Fever can be given &lt;4 weeks after MMR or Varicella</li>
+      <li>Antibody-containing products → can be given simultaneously with <b>inactivated</b> antigen</li>
+      <li>Antibody-containing products → <b>CANNOT</b> be given with live vaccines EXCEPT: Yellow Fever, Zoster, Rotavirus, Oral TY21a, Live attenuated influenza</li>
+      <li>In asplenia: <b>PCV13 FIRST</b>, then meningococcal conjugate after 4 weeks</li>
+    </ul>
+  </div>
+
+  <div class="section-sub">Individual Vaccines — High-Yield Details</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Vaccine</th><th>Schedule</th><th>Key Points &amp; Contraindications</th></tr></thead>
+      <tbody>
+        <tr><td><b>DPT (Peds) / Tdap (Adults)</b></td><td>Primary: 0, 4–8 wks, then 6–12 months; Td booster every 10 years; Tdap during EVERY pregnancy</td><td>Tdap = more tetanus, less diphtheria/acellular pertussis; pertussis immunity wanes after childhood; Tdap is the FIRST adult dose</td></tr>
+        <tr><td><b>MMR</b></td><td>1 dose routinely; 2 doses 28 days apart; PEP within 72 hours; women: vaccinate 3 months before pregnancy</td><td>CI: Pregnancy, Immunocompromised, PLHIV CD4&lt;200; MMR may interfere with TST (wait 3–4 wks)</td></tr>
+        <tr><td><b>Varicella</b></td><td>2 doses 4 weeks apart; PEP within 72 hrs; avoid pregnancy 4 wks after</td><td>CI: Pregnancy, HIV regardless of CD4; Treatment: Acyclovir, Valacyclovir, Famciclovir; Incubation 14–16 days</td></tr>
+        <tr><td><b>Pneumococcal</b></td><td>PCV13 first → PPSV23 at least 1 year later</td><td>PCV13 then PPSV23 = complete immunity; those vaccinated with PPSV23 before 50 y/o → now &gt;50: give PCV13, then PPSV23 after 1 year</td></tr>
+        <tr><td><b>Influenza</b></td><td>Yearly IM (serotype changes annually)</td><td>Can give to: cancer patients, HIV CD4&gt;100, COPD, asthma, CVD, ESRD patients; CI (live attenuated intranasal): Pregnancy, Immunosuppressed</td></tr>
+        <tr><td><b>Herpes Zoster</b></td><td>RZV (preferred): 2 doses 0.5mL each; ZVL: 1 dose at ≥60 yr old</td><td>RZV: for immunocompetent adults ≥50 y/o; for those who had previous zoster; CI: Pregnancy; ZVL CI: Immunocompromised</td></tr>
+        <tr><td><b>Hepatitis A</b></td><td>2 doses (0 and 6–12 months); if combined with HBV: 0, 1, 6 months</td><td>Indications: MSM, IVDU, chronic liver disease, travelers to endemic areas, food handlers, healthcare workers</td></tr>
+        <tr><td><b>Hepatitis B</b></td><td>0, 1, 6 months; booster 5 yrs after; accelerated: 0–2–6 wks then booster 1 yr</td><td>Indications: Chronic renal failure, HIV, healthcare workers; CI: Hypersensitivity to yeast</td></tr>
+        <tr><td><b>Japanese Encephalitis</b></td><td>Single dose</td><td>Endemic in rural Philippines</td></tr>
+        <tr><td><b>Meningococcal</b></td><td>1–2 doses 2 months apart for high risk</td><td>High risk: asplenia, HIV, medical technologists, close contacts of meningococcal disease</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Contraindications — Absolute vs Precaution</div>
+  <div class="tbl-wrap">
+    <table class="tbl-red">
+      <thead><tr><th>Status</th><th>Definition</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><b>Contraindication</b></td><td>Increases risk of SERIOUS adverse reaction (e.g., anaphylaxis to previous dose/component)</td><td><b>DO NOT VACCINATE</b></td></tr>
+        <tr><td><b>Precaution</b></td><td>May ↑ risk of adverse event or compromise immune response (e.g., recent blood transfusion)</td><td><b>Vaccinate only if BENEFITS outweigh RISKS</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hy"><b>NOT contraindications:</b> Mild acute illness with or without fever; History of mild to moderate local reaction; Breastfeeding (breastfeeding is NOT a CI for any vaccine). Natural rubber latex allergy is NOT a vaccine component — only contact hypersensitivity to synthetic latex is not a CI.</div>
+
+  <div class="section-sub">Pregnancy &amp; Vaccination</div>
+  <div class="card" style="background:var(--pink-light); border-color:var(--pink-border);">
+    <ul>
+      <li>✅ Recommended in pregnancy: <b>Tdap</b> (every pregnancy), <b>Inactivated influenza</b></li>
+      <li>❌ Contraindicated: <b>MMR, Varicella</b> (live vaccines — theoretical risk of congenital infection)</li>
+      <li>⏳ Delay until after pregnancy: HPV, Recombinant Zoster (RZV)</li>
+      <li>Breastfeeding is NOT a contraindication for any vaccine</li>
+    </ul>
+  </div>
+
+  <div class="section-sub">Vaccine Storage ⭐</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Storage</th><th>Vaccines</th></tr></thead>
+      <tbody>
+        <tr><td><b>Refrigerator (2–8°C)</b></td><td>Inactivated influenza, PPSV23, Meningococcal conjugate, live attenuated influenza nasal spray (liquid)</td></tr>
+        <tr><td><b>Freezer (≤−15°C)</b></td><td>Varicella, Live Zoster (ZVL), MMR (lyophilized live vaccines)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Reconstituted Vaccine</th><th>Light Protection</th><th>Use Within</th></tr></thead>
+      <tbody>
+        <tr><td>Varicella</td><td>Yes</td><td>30 min</td></tr>
+        <tr><td>Recombinant Zoster</td><td>Yes</td><td>6 hrs</td></tr>
+        <tr><td>MMR</td><td>Yes</td><td>8 hrs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Post-Vaccination Safety</div>
+  <div class="card">
+    <b>Syncope:</b> Common in adolescents/young adults → Have patient sit/lie down; observe 15 min after vaccination<br>
+    <b>Anaphylaxis:</b> Rare but possible → ALL vaccination sites must have epinephrine emergency kit
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- TAB 6: HIV -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div id="t6" class="tab-content">
+  <div class="section-title">6.06 — HIV/AIDS, Philippine Laws &amp; Infection Control</div>
+
+  <div class="section-sub">Philippine Laws Summary</div>
+  <div class="tbl-wrap">
+    <table class="tbl-teal">
+      <thead><tr><th></th><th>RA 8504 (1998)</th><th>RA 11166 (New)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Name</b></td><td>Philippine AIDS Prevention and Control Act</td><td>Philippines HIV and AIDS Policy Act</td></tr>
+        <tr><td><b>Key Provisions</b></td><td>Education campaigns; confidential HIV testing; anti-discrimination; established PNAC</td><td>Repeals RA 8504; expands access; free treatment</td></tr>
+        <tr><td><b>Age for Testing</b></td><td>With parental consent required</td><td>⭐ <b>15 years and above WITHOUT parental consent</b></td></tr>
+        <tr><td><b>Rationale for age change</b></td><td>—</td><td>Youth = 62% of new HIV infections in PH</td></tr>
+        <tr><td><b>Prenatal</b></td><td>—</td><td>HIV testing = routine prenatal care</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">HIV Classification (CDC Staging)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Stage</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td><b>Stage 0</b></td><td>Negative HIV test within 6 months of diagnosis; remains stage 0 until 6 months after</td></tr>
+        <tr><td><b>Stage 1</b></td><td>Acute HIV; CD4 &gt;<b>500</b> cells/µL</td></tr>
+        <tr><td><b>Stage 2</b></td><td>Chronic/asymptomatic; CD4 200–499 cells/µL; clinical latency (6–10 years)</td></tr>
+        <tr><td><b>Stage 3 (AIDS)</b></td><td>CD4 &lt;<b>200</b> cells/µL <b>OR</b> any AIDS-defining opportunistic illness (regardless of CD4 count!)</td></tr>
+        <tr><td><b>Unknown (U)</b></td><td>None of above criteria apply</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hy"><b>⭐ Remember:</b> CD4 &gt;500 = Stage 1; CD4 &lt;200 = Stage 3. AIDS-defining illness (e.g., Burkitt lymphoma with CD4=220) = automatically Stage 3/AIDS regardless of CD4.</div>
+
+  <div class="section-sub">AIDS-Defining Illnesses (High-Yield List)</div>
+  <div class="card">
+    Toxoplasmosis of brain, Kaposi's sarcoma, Burkitt's lymphoma, Immunoblastic lymphoma, Cryptosporidiosis &gt;1 month, <b>Pulmonary TB</b>, <b>Pneumocystis jirovecii pneumonia (PJP/PCP)</b>, Cryptococcosis, CMV retinitis, MAI (disseminated), Recurrent pneumonia, Invasive cervical cancer, Wasting syndrome, Encephalopathy attributed to HIV, Candidiasis of bronchi/esophagus
+    <div class="alert" style="margin-top:10px;">Any one of these → AUTOMATICALLY classified as AIDS — regardless of CD4 count!</div>
+  </div>
+
+  <div class="section-sub">HIV Virology</div>
+  <div class="card-row">
+    <div class="card">
+      <div class="section-sub3">Key Facts</div>
+      <ul>
+        <li>Family: Retroviridae, Subfamily: Lentiviruses</li>
+        <li>⭐ Hallmark: <b>Reverse transcription</b> of RNA → DNA by reverse transcriptase</li>
+        <li>HIV-1 (worldwide, most common) and HIV-2</li>
+        <li>Major target cell: CD4+ T lymphocytes</li>
+        <li>⭐ Major target organ: Gut-Associated Lymphoid Tissue (GALT)</li>
+        <li>Viral replication: within first 72 hrs post-exposure</li>
+        <li>Golden period for PEP: <b>first 48 hours</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="section-sub3">HIV Structural Genes</div>
+      <ul>
+        <li><b>gag</b> = core proteins (includes p24 antigen)</li>
+        <li><b>pol</b> = enzymes (reverse transcriptase, integrase, protease)</li>
+        <li><b>env</b> = envelope glycoproteins (gp120, gp41)</li>
+      </ul>
+      <div class="hy" style="margin-top:8px;"><b>ELISA 4th Gen:</b> Detects antibodies + p24 antigen (gag)</div>
+    </div>
+  </div>
+
+  <div class="section-sub">Clinical Course of HIV ⭐</div>
+  <div class="tbl-wrap">
+    <table class="tbl-purple">
+      <thead><tr><th>Stage</th><th>Timeline</th><th>Key Features</th></tr></thead>
+      <tbody>
+        <tr><td><b>Early (Acute HIV Syndrome)</b></td><td>3–6 wks post-exposure</td><td>Flu-like: fever, pharyngitis, rash, myalgia, lymphadenopathy; massive viremia; CD4 transiently ↓; HIV RNA peaks 0–3 wks</td></tr>
+        <tr><td><b>Chronic (Clinical Latency)</b> ⭐ Hallmark of HIV disease</td><td>6–10 years</td><td>Asymptomatic; virus actively replicating; CD4 declines ~50/µL per year; viral set point = strong predictor of progression rate</td></tr>
+        <tr><td><b>Advanced HIV (AIDS)</b></td><td>When CD4 &lt;200 or OI develops</td><td>Opportunistic infections (PJP, toxoplasmosis); Neoplasms (Kaposi's, lymphoma); Wasting syndrome; death if untreated</td></tr>
+        <tr><td><b>Long-term Nonprogressors (LTNP)</b></td><td>Clinically stable without ART</td><td>Some spontaneously control viral replication; 10% have fulminant course after primary infection</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Transmission — Key Facts ⭐</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Route</th><th>Key Points</th></tr></thead>
+      <tbody>
+        <tr><td><b>Unprotected Receptive Anal Sex (URAI)</b></td><td>⭐ HIGHEST risk of all sexual routes (thin, fragile rectal mucosa)</td></tr>
+        <tr><td><b>Vaginal sex</b></td><td>Male-to-female &gt; female-to-male (prolonged mucosal exposure)</td></tr>
+        <tr><td><b>Oral sex</b></td><td>Much lower risk but NOT zero</td></tr>
+        <tr><td><b>Genital ulcer disease (STIs)</b></td><td>⭐ Strongly associated with HIV transmission (Treponema, H. ducreyi, HSV)</td></tr>
+        <tr><td><b>Viral load</b></td><td>⭐ Primary determinant of transmission risk. Higher load = higher risk. Goal: undetectable = untransmittable (U=U)</td></tr>
+        <tr><td><b>Male circumcision</b></td><td>Associated with LOWER risk of acquiring HIV</td></tr>
+        <tr><td><b>NOT transmitted via</b></td><td>Saliva, tears, sweat, urine, feces (unless bloody), casual contact</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">HIV Diagnosis Algorithm</div>
+  <div class="card" style="background: var(--blue-light);">
+    <div class="section-sub3">Gold Standard = ELISA (screening) + Western Blot (confirmatory)</div>
+    <div class="section-sub3">National HIV Diagnostic Algorithm — Philippines (DOH 2019)</div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-box">Pre-test Counseling &amp; Informed Consent<br><small style="font-weight:400">HIV testing is VOLUNTARY</small></div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-box">First HIV Rapid/IA Test (Screening)</div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-h">
+      <div class="flow-branch-item">
+        <div class="flow-label">Negative</div>
+        <div class="flow-box green">Counsel for negative; HIV prevention education<br>⚠️ If high-risk &amp; recent exposure → retest in 3–6 months</div>
+      </div>
+      <div class="flow-branch-item">
+        <div class="flow-label">Positive</div>
+        <div class="flow-box amber">Refer to NRL-SACCL<br>2 Parallel Tests (2 IA or IA + Rapid)</div>
+      </div>
+    </div>
+    <div class="flow-arrow">↓ (if 2 parallel tests)</div>
+    <div class="flow-h">
+      <div class="flow-branch-item">
+        <div class="flow-label">Both Negative</div>
+        <div class="flow-box green">Release; Counsel negative</div>
+      </div>
+      <div class="flow-branch-item">
+        <div class="flow-label">Both Positive OR Discordant</div>
+        <div class="flow-box amber">Confirmatory Test: Western Blot</div>
+      </div>
+    </div>
+    <div class="flow-arrow">↓ (Western Blot)</div>
+    <div class="flow-h">
+      <div class="flow-branch-item">
+        <div class="flow-label">Positive</div>
+        <div class="flow-box red">HIV Positive<br>Offer ART; psychosocial support</div>
+      </div>
+      <div class="flow-branch-item">
+        <div class="flow-label">Negative</div>
+        <div class="flow-box green">Counsel negative</div>
+      </div>
+      <div class="flow-branch-item">
+        <div class="flow-label">Indeterminate</div>
+        <div class="flow-box amber">Repeat after 6 weeks</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hy"><b>⭐ Practical Pearl:</b> Western Blot confirmatory results may take 3–6 months. ART can be initiated based on REACTIVE SCREENING result (~99% accurate) even before official confirmation — to avoid delay in treatment and loss to follow-up.</div>
+
+  <div class="section-sub">rHIVda Confirmatory Testing (Philippines)</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Test</th><th>Kit</th><th>If Reactive → Next Step</th></tr></thead>
+      <tbody>
+        <tr><td>T0 (Screening)</td><td>Initial rapid/IA</td><td>Proceed to T1</td></tr>
+        <tr><td>T1</td><td>Sysmex HISCL HIV Ag+Ab Assay</td><td>Reactive → T2; Non-reactive → Repeat 2–6 wks</td></tr>
+        <tr><td>T2</td><td>Vidas HIV Duo Ultra / SD HIV-1/2 3.0 / Alere</td><td>Reactive → T3; Non-reactive → Inconclusive, repeat 2–6 wks</td></tr>
+        <tr><td>T3</td><td>Geenius HIV 1/2 Confirmatory Assay (differentiates HIV 1 vs 2)</td><td>⭐ <b>All 3 reactive → Release as HIV POSITIVE</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Treatment — ART Principles ⭐</div>
+  <div class="card" style="background: var(--green-light); border-color: var(--green-border);">
+    <ul>
+      <li>⭐ Cornerstone: Combination ART (cART/HAART) — <b>NEVER MONOTHERAPY</b></li>
+      <li>⭐ Start ART in ALL adults with HIV, regardless of CD4 count or clinical stage</li>
+      <li>Start <b>IMMEDIATELY</b> after diagnosis (HIV)</li>
+      <li>Exception: TB or cryptococcal meningitis → delay ART 2–4 weeks (prevent IRIS)</li>
+      <li>If simultaneous OI + HIV → treat OI FIRST, then start ART 2–4 weeks later</li>
+      <li>Viral genotyping before therapy to optimize ARV selection</li>
+    </ul>
+  </div>
+
+  <div class="tbl-wrap">
+    <table class="tbl-purple">
+      <thead><tr><th>Class</th><th>Naming</th><th>Key Drugs</th></tr></thead>
+      <tbody>
+        <tr><td><b>NRTI</b> (Nucleoside/tide RTI)</td><td>-bine, -dine, -sine (EXCEPT Tenofovir, Abacavir)</td><td>Tenofovir (TDF), Lamivudine (3TC), Zidovudine (AZT), Emtricitabine, Abacavir</td></tr>
+        <tr><td><b>NNRTI</b> (Non-nucleoside RTI)</td><td>-vir- in middle</td><td>Efavirenz, Nevirapine, Dolutegravir (actually INSTI), Rilpivirine</td></tr>
+        <tr><td><b>PI</b> (Protease Inhibitor)</td><td>-navir</td><td>Ritonavir, Darunavir, Lopinavir, Atazanavir</td></tr>
+        <tr><td><b>INSTI</b> (Integrase Inhibitor)</td><td>-gravir</td><td>Dolutegravir, Raltegravir, Elvitegravir</td></tr>
+        <tr><td><b>Entry Inhibitors</b></td><td>—</td><td>Maraviroc (CCR5 inhibitor), Enfuvirtide (fusion inhibitor)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="hy"><b>⭐ Current 1st-line PH Regimen (TLD):</b> Tenofovir + Lamivudine + Dolutegravir<br>
+  Replaced Efavirenz-based regimens due to fewer CNS side effects (dizziness was major problem with EFV)</div>
+
+  <div class="section-sub">HIV Epidemiology — Philippines</div>
+  <div class="alert">HIV cases in the Philippines are RISING — unlike many countries where they are declining.<br>
+  ~17,540 new cases in 2024 (~48/day). Decline in 2020–2021 was ARTIFICIAL (due to COVID-19 reducing testing, not actual reduction).<br>
+  HIV/AIDS testing dropped during pandemic → underdiagnosis, not true epidemiologic improvement.</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- TAB 7: BUZZWORDS -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div id="t7" class="tab-content">
+  <div class="section-title">🔑 High-Yield Buzzwords &amp; Associations</div>
+
+  <div class="section-sub">Classic Associations — "See X, Think Y"</div>
+  <div class="buzz-grid">
+    <div class="buzz-card"><div class="bkey">Faget Sign (Rel. Bradycardia)</div><div class="bval">Typhoid, Dengue, Yellow Fever, Malaria, Lymphoma, Factitious</div></div>
+    <div class="buzz-card"><div class="bkey">Rose Spots (abdomen)</div><div class="bval">Typhoid fever / Salmonellosis</div></div>
+    <div class="buzz-card"><div class="bkey">Koplik Spots (buccal mucosa)</div><div class="bval">Measles (Rubeola) — pathognomonic</div></div>
+    <div class="buzz-card"><div class="bkey">Forchheimer Spots (palate)</div><div class="bval">Rubella (German measles)</div></div>
+    <div class="buzz-card"><div class="bkey">Vesicle on erythematous base</div><div class="bval">Varicella (chickenpox) AND Herpes Zoster</div></div>
+    <div class="buzz-card"><div class="bkey">Unilateral dermatomal vesicles</div><div class="bval">Herpes Zoster (shingles)</div></div>
+    <div class="buzz-card"><div class="bkey">Target lesion (circle with dot)</div><div class="bval">Erythema multiforme (mild drug allergy)</div></div>
+    <div class="buzz-card"><div class="bkey">Bullae from drug allergy (80%)</div><div class="bval">Stevens-Johnson Syndrome (SJS)</div></div>
+    <div class="buzz-card"><div class="bkey">Scaly papules on PALMS/SOLES</div><div class="bval">Secondary Syphilis</div></div>
+    <div class="buzz-card"><div class="bkey">Annular trunk rash in waves</div><div class="bval">Erythema marginatum → Rheumatic fever</div></div>
+    <div class="buzz-card"><div class="bkey">Scrofula (non-tender cervical LN)</div><div class="bval">TB lymphadenitis (extrapulmonary TB)</div></div>
+    <div class="buzz-card"><div class="bkey">Pseudomembrane in throat</div><div class="bval">Diphtheria (Corynebacterium)</div></div>
+    <div class="buzz-card"><div class="bkey">Paroxysmal cough 3 stages</div><div class="bval">Pertussis (Catarrhal → Paroxysmal → Convalescent)</div></div>
+    <div class="buzz-card"><div class="bkey">Hemorrhagic vesicles + rim of erythema + central necrosis</div><div class="bval">Ecthyma gangrenosum → Pseudomonas aeruginosa (neutropenic)</div></div>
+    <div class="buzz-card"><div class="bkey">Petechiae → purpura → gangrene (DIC)</div><div class="bval">Purpura fulminans → N. meningitidis (primary); S. pneumo/H. influenza (asplenic)</div></div>
+    <div class="buzz-card"><div class="bkey">Thorn injury / gardening</div><div class="bval">Sporothrix schenckii (Sporotrichosis)</div></div>
+    <div class="buzz-card"><div class="bkey">Oyster ingestion + liver disease</div><div class="bval">Vibrio vulnificus (bullous skin lesions, sepsis)</div></div>
+    <div class="buzz-card"><div class="bkey">Dog bite + sepsis/DIC + asplenic patient</div><div class="bval">Capnocytophaga canimorsus</div></div>
+    <div class="buzz-card"><div class="bkey">Jugular septic thrombophlebitis</div><div class="bval">Lemierre's Syndrome (Fusobacterium necrophorum)</div></div>
+    <div class="buzz-card"><div class="bkey">Low-grade fever + necrotic palate lesions + proptosis + uncontrolled DM</div><div class="bval">Rhinocerebral Mucormycosis</div></div>
+    <div class="buzz-card"><div class="bkey">Janeway lesions (hemorrhagic macules palms/soles)</div><div class="bval">Acute Bacterial Endocarditis (S. aureus)</div></div>
+    <div class="buzz-card"><div class="bkey">Sudden decrease in pain in NF</div><div class="bval">Nerve destruction = BAD sign (necrotizing fasciitis)</div></div>
+  </div>
+
+  <div class="section-sub">Drug-Organism Associations</div>
+  <div class="buzz-grid">
+    <div class="buzz-card"><div class="bkey">H. pylori</div><div class="bval">Gastric cancer, peptic ulcer disease</div></div>
+    <div class="buzz-card"><div class="bkey">HPV</div><div class="bval">Cervical cancer</div></div>
+    <div class="buzz-card"><div class="bkey">HBV + HCV</div><div class="bval">Liver (hepatocellular) cancer</div></div>
+    <div class="buzz-card"><div class="bkey">Francisella tularensis</div><div class="bval">Tularemia — wild rabbits, ticks; potential bioterrorism agent</div></div>
+    <div class="buzz-card"><div class="bkey">Yersinia pestis</div><div class="bval">Plague — bioterrorism concern</div></div>
+    <div class="buzz-card"><div class="bkey">Bacillus anthracis</div><div class="bval">Anthrax — bioterrorism; hemorrhagic meningitis in 38%</div></div>
+    <div class="buzz-card"><div class="bkey">Babesia (tick, Ixodes scapularis)</div><div class="bval">Hemolysis + jaundice + renal failure; asplenic hosts most severe; &gt;40% mortality (B. divergens)</div></div>
+    <div class="buzz-card"><div class="bkey">Rickettsia rickettsii</div><div class="bval">RMSF; doxycycline = treatment of choice</div></div>
+    <div class="buzz-card"><div class="bkey">Orientia tsutsugamushi</div><div class="bval">Scrub typhus; chiggers; SE Asia; eschar at bite site</div></div>
+    <div class="buzz-card"><div class="bkey">Plasmodium falciparum</div><div class="bval">Fulminant malaria; cerebral malaria; temp &gt;40°C, jaundice, ARDS</div></div>
+  </div>
+
+  <div class="section-sub">Numbers to Memorize</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Value</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>36.5–37.5°C</td><td>Normal core body temperature</td></tr>
+        <tr><td>37.2°C at 6 AM</td><td>Max oral temp at 6 AM (above this = fever at 6 AM)</td></tr>
+        <tr><td>41.5°C</td><td>Hyperpyrexia threshold</td></tr>
+        <tr><td>38.3°C × 2 occasions + 3 weeks</td><td>FUO definition</td></tr>
+        <tr><td>Procalcitonin: &lt;0.5</td><td>Normal</td></tr>
+        <tr><td>Procalcitonin: &gt;2</td><td>Septic shock</td></tr>
+        <tr><td>CD4 &gt;500 / CD4 &lt;200</td><td>HIV Stage 1 / Stage 3 (AIDS)</td></tr>
+        <tr><td>90 days (hospitalization)</td><td>MDRO risk period</td></tr>
+        <tr><td>48–72 hours</td><td>Drug fever resolves after stopping offending drug</td></tr>
+        <tr><td>Within 1 hour</td><td>Start empiric antibiotics in suspected sepsis</td></tr>
+        <tr><td>&lt;20 mmHg</td><td>Narrow pulse pressure in dengue shock syndrome</td></tr>
+        <tr><td>Day 1–5</td><td>Dengue NS1 antigen window</td></tr>
+        <tr><td>Day 5+</td><td>Best time for dengue IgM detection</td></tr>
+        <tr><td>15 years old</td><td>HIV testing without parental consent (RA 11166)</td></tr>
+        <tr><td>2–4 weeks</td><td>Delay ART in TB/cryptococcal meningitis (prevent IRIS)</td></tr>
+        <tr><td>Afebrile 8 hours</td><td>One criterion for IV → oral antibiotic switch</td></tr>
+        <tr><td>58-fold</td><td>Increased sepsis mortality in asplenic patients</td></tr>
+        <tr><td>0.23%</td><td>Risk of HIV transmission from needle-stick injury</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-sub">Don't Confuse These!</div>
+  <div class="tbl-wrap">
+    <table class="tbl-red">
+      <thead><tr><th>Common Confusion</th><th>Clarification</th></tr></thead>
+      <tbody>
+        <tr><td>Faget Sign vs Rose Spots</td><td>Faget = fever + bradycardia (Typhoid, Dengue, etc.); Rose Spots = transient abdominal rash (Typhoid)</td></tr>
+        <tr><td>Varicella vs Herpes Zoster rash</td><td>Both = vesicle on erythematous base; Zoster is UNILATERAL dermatomal; Varicella is bilateral/generalized, multi-stage</td></tr>
+        <tr><td>SJS vs Erythema Multiforme</td><td>Both drug-related; SJS = SEVERE (bullae, mucosa); EM = milder (target lesions)</td></tr>
+        <tr><td>Measles vs Rubella rash</td><td>Measles: Koplik spots, face→down, stays confluent; Rubella: Forchheimer spots, clears as it spreads</td></tr>
+        <tr><td>Empiric vs De-escalation</td><td>Empiric = before cultures (broad); De-escalation = after cultures (narrow) — they are sequential, not alternatives</td></tr>
+        <tr><td>ELISA vs Western Blot</td><td>ELISA = SCREENING (high sensitivity); Western Blot = CONFIRMATORY; Gold standard = both positive</td></tr>
+        <tr><td>Purpura Fulminans pathogen (asplenic vs general)</td><td>General: N. meningitidis; Asplenic: S. pneumoniae, H. influenzae, S. aureus</td></tr>
+        <tr><td>DPT vs Tdap</td><td>DPT = children (full dose all 3); Tdap = adults (more T, less d, less aP); Td = adults booster every 10 years</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════ -->
+<!-- TAB 8: MCQs -->
+<!-- ════════════════════════════════════════════════════════════════ -->
+<div id="t8" class="tab-content">
+  <div class="section-title">📝 MCQ Practice — Mixed Topics</div>
+  <div class="info" style="margin-bottom:16px;">Click "Reveal Answer" after answering each question.</div>
+
+  <!-- Q1 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>1</span>A 40-year-old farmer presents with 40°C fever and a heart rate of 78 bpm. He recently returned from Palawan. He has faint salmon-colored spots on his abdomen. What is the most likely diagnosis?</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q1"> A. Dengue fever</label>
+      <label><input type="radio" name="q1"> B. Typhoid fever</label>
+      <label><input type="radio" name="q1"> C. Malaria</label>
+      <label><input type="radio" name="q1"> D. Japanese encephalitis</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B — Typhoid Fever</div>
+      <b>Rationale:</b> Relative bradycardia (Faget sign: 40°C + normal HR 78 bpm) + Rose spots on abdomen + travel to Palawan (not specific, but rural area) = classic typhoid. Dengue also causes Faget sign but typically presents with thrombocytopenia and retro-orbital pain. Rose spots are pathognomonic for Salmonella typhi.
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>2</span>A patient develops fever of 38.8°C while on Day 10 of ampicillin therapy. He appears well despite the persistent fever. Blood cultures are negative. CBC shows mild eosinophilia. The MOST appropriate next step is:</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q2"> A. Add broad-spectrum antibiotics to cover resistant organisms</label>
+      <label><input type="radio" name="q2"> B. Discontinue the suspected drug and monitor for 48–72 hours</label>
+      <label><input type="radio" name="q2"> C. Obtain cultures and continue the same antibiotic regimen</label>
+      <label><input type="radio" name="q2"> D. Start antifungal therapy</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B</div>
+      <b>Rationale:</b> Drug fever is confirmed when fever resolves within 48–72 hours of discontinuing the offending drug. Key clues: patient appears clinically stable despite fever, negative blood cultures, mild eosinophilia. Adding antibiotics or antifungals would be inappropriate without evidence of new infection.
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>3</span>Which of the following is the MOST COMMON mechanism of antibacterial resistance?</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q3"> A. Structurally modified antibiotic target site</label>
+      <label><input type="radio" name="q3"> B. Efflux pump activation (altered uptake)</label>
+      <label><input type="radio" name="q3"> C. Enzymatic inactivation of the antibiotic</label>
+      <label><input type="radio" name="q3"> D. Decreased membrane permeability</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: C — Enzymatic Inactivation</div>
+      <b>Rationale:</b> The most common mechanism of antibiotic resistance is enzymatic inactivation, where bacteria produce enzymes (like β-lactamases, ESBL, carbapenemases) that destroy the antibiotic before it can enter the cell. Example: ESBL-producing E. coli destroys β-lactam antibiotics → treat with carbapenems.
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>4</span>A 28-year-old patient is newly diagnosed with HIV (CD4=320). He is also diagnosed with cryptococcal meningitis. What is the correct order of management?</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q4"> A. Start ART immediately to boost CD4 count</label>
+      <label><input type="radio" name="q4"> B. Treat cryptococcal meningitis first, then start ART after 2–4 weeks</label>
+      <label><input type="radio" name="q4"> C. Start ART and antifungal therapy simultaneously</label>
+      <label><input type="radio" name="q4"> D. Delay all treatment until CD4 falls below 200</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B</div>
+      <b>Rationale:</b> In the setting of cryptococcal meningitis (or TB), delay ART by 2–4 weeks to reduce the risk of Immune Reconstitution Inflammatory Syndrome (IRIS). IRIS is a paradoxical worsening of the infection as the immune system recovers with ART. Treat the opportunistic infection first.
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>5</span>A 55-year-old woman who underwent splenectomy 3 years ago presents with fever, chills, and rapidly progressive hypotension. Blood cultures are pending. Which organism is MOST LIKELY responsible?</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q5"> A. Pseudomonas aeruginosa</label>
+      <label><input type="radio" name="q5"> B. Streptococcus pneumoniae</label>
+      <label><input type="radio" name="q5"> C. Staphylococcus aureus</label>
+      <label><input type="radio" name="q5"> D. E. coli</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B — Streptococcus pneumoniae</div>
+      <b>Rationale:</b> Overwhelming post-splenectomy sepsis (OPSS) is most commonly caused by encapsulated bacteria. S. pneumoniae accounts for 40–70% of cases. The spleen is critical for opsonizing encapsulated organisms. Asplenic patients have 58-fold higher sepsis mortality. Vaccinate before splenectomy: PCV13 → PPSV23 → meningococcal.
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>6</span>Under RA 11166 in the Philippines, at what minimum age can a person undergo HIV testing WITHOUT parental or guardian consent?</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q6"> A. 12 years old</label>
+      <label><input type="radio" name="q6"> B. 15 years old</label>
+      <label><input type="radio" name="q6"> C. 18 years old</label>
+      <label><input type="radio" name="q6"> D. 21 years old</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B — 15 years old</div>
+      <b>Rationale:</b> RA 11166 lowered the age for HIV testing without parental consent to 15 years old. This is because youth (15–24 years) constitute 62% of new HIV infections in the Philippines. HIV testing is also now a routine part of prenatal care under this law.
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>7</span>A patient with fever is found to have FUO. Obligatory investigations are all normal. Antibiotics and glucocorticoids have been stopped. Physical examination shows no potential diagnostic clues (PDCs). According to the FUO approach, the NEXT appropriate step is:</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q7"> A. Start empiric broad-spectrum antibiotics</label>
+      <label><input type="radio" name="q7"> B. Perform FDG-PET/CT or labeled leukocyte scintigraphy</label>
+      <label><input type="radio" name="q7"> C. Immediately perform temporal artery biopsy</label>
+      <label><input type="radio" name="q7"> D. Start empiric corticosteroids</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B — FDG-PET/CT</div>
+      <b>Rationale:</b> Per the FUO diagnostic algorithm: when obligatory investigations are negative and no PDCs are found, proceed to advanced imaging (FDG-PET/CT or labeled leukocyte scintigraphy) to localize occult infection, inflammation, or malignancy. Empiric antibiotics/steroids would mask the diagnosis.
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>8</span>A 72-year-old patient is diagnosed with pulmonary tuberculosis. During transport to the radiology department for a chest X-ray, what mask should the PATIENT wear?</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q8"> A. N95 respirator (fit-tested)</label>
+      <label><input type="radio" name="q8"> B. Surgical mask</label>
+      <label><input type="radio" name="q8"> C. No mask is needed during brief transport</label>
+      <label><input type="radio" name="q8"> D. Double surgical mask</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B — Surgical mask</div>
+      <b>Rationale:</b> Airborne precautions for TB: Healthcare workers wear N95 (fit-tested); Patients wear SURGICAL MASK (not N95) during transport. The room requires negative pressure with door closed at all times. The N95 is for the healthcare worker who is being protected from the patient's aerosols.
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>9</span>A 6-year-old with fever, cough, coryza, conjunctivitis develops a rash. Before the rash appears, you notice tiny blue-white spots on the buccal mucosa. The rash appears at the hairline and spreads downward. Most likely diagnosis:</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q9"> A. Rubella</label>
+      <label><input type="radio" name="q9"> B. Measles</label>
+      <label><input type="radio" name="q9"> C. Varicella</label>
+      <label><input type="radio" name="q9"> D. Roseola</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B — Measles (Rubeola)</div>
+      <b>Rationale:</b> Koplik spots (blue-white on buccal mucosa) are PATHOGNOMONIC for measles. The 3 Cs (Cough, Coryza, Conjunctivitis) are the prodromal features. Rash starts at hairline/face and spreads downward, sparing palms/soles. Rubella has Forchheimer spots (palatal) and adenopathy. Varicella presents with vesicles.
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>10</span>Which of the following vaccines should be given FIRST in a patient with functional asplenia who needs both pneumococcal and meningococcal vaccines?</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q10"> A. PPSV23 first, then meningococcal conjugate after 4 weeks</label>
+      <label><input type="radio" name="q10"> B. PCV13 first, then meningococcal conjugate after 4 weeks</label>
+      <label><input type="radio" name="q10"> C. Give both simultaneously in the same injection</label>
+      <label><input type="radio" name="q10"> D. Meningococcal conjugate first, then PCV13 after 4 weeks</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B — PCV13 first, then meningococcal conjugate after 4 weeks</div>
+      <b>Rationale:</b> In asplenic patients, PCV13 (pneumococcal conjugate vaccine) is given FIRST because S. pneumoniae causes 40–70% of overwhelming post-splenectomy sepsis. Conjugate vaccines induce better immunologic memory. Meningococcal conjugate vaccine is given 4 weeks later.
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>11</span>A patient with known HIV infection presents with severe bilateral pneumonia, cachexia, and CD4 count of 180 cells/µL. He has no prior AIDS-defining illness documented. His current clinical stage is:</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q11"> A. Stage 1 HIV</label>
+      <label><input type="radio" name="q11"> B. Stage 2 HIV</label>
+      <label><input type="radio" name="q11"> C. Stage 3 (AIDS)</label>
+      <label><input type="radio" name="q11"> D. Cannot be staged without Western blot confirmation</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: C — Stage 3 (AIDS)</div>
+      <b>Rationale:</b> CD4 count &lt;200 cells/µL = automatically Stage 3 (AIDS). Additionally, the severe pneumonia in the context of HIV may represent PJP (AIDS-defining illness). Either criterion alone qualifies for AIDS staging. Wasting syndrome in this context also points to Stage 3.
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>12</span>A patient admitted for C. difficile diarrhea requires hand hygiene before the healthcare worker leaves the room. Which is the MOST appropriate method?</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q12"> A. Alcohol-based hand rub (70% ethanol)</label>
+      <label><input type="radio" name="q12"> B. Chlorhexidine solution</label>
+      <label><input type="radio" name="q12"> C. Soap and water (antimicrobial or non-antimicrobial)</label>
+      <label><input type="radio" name="q12"> D. Isopropyl alcohol gel</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: C — Soap and water</div>
+      <b>Rationale:</b> C. difficile produces SPORES that are NOT killed by alcohol-based hand rubs. Alcohol lacks sporicidal activity. Soap and water physically REMOVES spores from the hands. Same applies to Norovirus. This is a critical exception to the "alcohol rub preferred" rule.
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>13</span>The Dengue NS1 antigen is best measured during which window?</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q13"> A. Day 7–10 of illness</label>
+      <label><input type="radio" name="q13"> B. Day 1–5 of illness</label>
+      <label><input type="radio" name="q13"> C. After fever resolves</label>
+      <label><input type="radio" name="q13"> D. Day 5 only (peak)</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B — Day 1–5</div>
+      <b>Rationale:</b> NS1 antigen is detected during the early/viremic phase (Days 1–5). When fever goes down (critical phase), virus levels drop and the antigen may no longer be detectable → false negative. After Day 5, use IgM/IgG antibodies (IgM best detected by Day 5+; IgG elevated in secondary infections).
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>14</span>Expired chemotherapy drugs should be disposed in which waste bag?</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q14"> A. Yellow bag (infectious waste)</label>
+      <label><input type="radio" name="q14"> B. Yellow bag with black band (chemical/pharmaceutical)</label>
+      <label><input type="radio" name="q14"> C. Orange bag (radioactive)</label>
+      <label><input type="radio" name="q14"> D. Black bag (recyclable)</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: B — Yellow bag with black band</div>
+      <b>Rationale:</b> Chemotherapy drugs = cytotoxic hazard = Chemical/Pharmaceutical waste → Yellow bag with BLACK BAND. Expired/adulterated drugs also go here, along with lab reagents, disinfectants, and empty antiseptic bottles. Radioactive waste (I-131, Tc-99m, FDG) = Orange bag.
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="card mcq-item">
+    <div class="mcq-q"><span>15</span>The current preferred first-line ART regimen in the Philippines for treatment-naive HIV-positive adults is:</div>
+    <div class="mcq-opts">
+      <label><input type="radio" name="q15"> A. Zidovudine + Lamivudine + Nevirapine</label>
+      <label><input type="radio" name="q15"> B. Tenofovir + Lamivudine + Efavirenz</label>
+      <label><input type="radio" name="q15"> C. Tenofovir + Lamivudine + Dolutegravir (TLD)</label>
+      <label><input type="radio" name="q15"> D. Abacavir + Zidovudine + Efavirenz</label>
+    </div>
+    <button class="show-ans-btn" onclick="toggleAnswer(this)">Reveal Answer</button>
+    <div class="mcq-answer">
+      <div class="ans-label">✅ Answer: C — TLD (Tenofovir + Lamivudine + Dolutegravir)</div>
+      <b>Rationale:</b> TLD is the current DOH-recommended 1st-line regimen (adopted September 2021). It replaced Efavirenz-based regimens due to superior viral suppression and fewer CNS side effects. Components: 2 NRTIs (Tenofovir + Lamivudine) + 1 INSTI (Dolutegravir). Efavirenz caused significant dizziness and CNS disturbances.
+    </div>
+  </div>
+
+  <div class="tip" style="margin-top:20px;"><b>📌 Study Tips:</b> Pay special attention to: (1) Faget Sign associations, (2) Dengue phases/grading, (3) FUO definition, (4) Isolation precaution mask types, (5) HIV staging using CD4, (6) TLD regimen, (7) Antibiotic resistance mechanisms, (8) Rash patterns and their diagnoses. These appear most frequently in clinical exams.</div>
+</div>
+
+</div> <!-- end .content -->
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleAnswer(btn) {
+  const ans = btn.nextElementSibling;
+  if (ans.style.display === 'block') {
+    ans.style.display = 'none';
+    btn.textContent = 'Reveal Answer';
+  } else {
+    ans.style.display = 'block';
+    btn.textContent = 'Hide Answer';
+  }
+}
+</script>
+</body>
+</html>
